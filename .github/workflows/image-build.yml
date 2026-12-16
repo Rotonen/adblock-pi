@@ -179,3 +179,113 @@ jobs:
           done
           gh attestation verify "$IMAGE" --repo "$GITHUB_REPOSITORY" \
             --source-ref "$GITHUB_REF" --predicate-type https://spdx.dev/Document/v2.3
+
+  submit-image-dependencies:
+    if: >-
+      ${{ github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository }}
+    needs: build-and-test-image
+    runs-on: ubuntu-slim
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require an up-to-date branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: image-sbom
+          path: ${{ runner.temp }}/sbom
+      - name: Read Syft version
+        id: versions
+        run: |
+          cd "$RUNNER_TEMP/sbom"
+          sha256sum --check ./*.spdx.json.sha256
+          set -- ./*.spdx.json
+          test "$#" -eq 1
+          test -f "$1"
+          version="$(jq -er '[.creationInfo.creators[] | select(startswith("Tool: syft-")) |
+            ltrimstr("Tool: syft-")] | first | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' "$1")"
+          echo "syft=v$version" >> "$GITHUB_OUTPUT"
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
+        id: syft
+        with:
+          syft-version: ${{ steps.versions.outputs.syft }}
+      - name: Submit image dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYFT: ${{ steps.syft.outputs.cmd }}
+          SYFT_CHECK_FOR_APP_UPDATE: "false"
+          SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          cd "$RUNNER_TEMP/sbom"
+          set -- ./*.spdx.json
+          test "$#" -eq 1
+          test -f "$1"
+          "$SYFT" convert "$1" -o "github-json=$RUNNER_TEMP/dependencies.json"
+          jq --slurpfile sbom "$1" --arg sha "$SHA" --arg id "$GITHUB_RUN_ID" \
+            --arg ref "refs/pull/$PR_NUMBER/head" '
+            .job = {id: $id, correlator: "released-image"} |
+            .sha = $sha |
+            .ref = $ref |
+            .scanned = $sbom[0].creationInfo.created |
+            .detector = {
+              name: "syft",
+              version: ([$sbom[0].creationInfo.creators[] | select(startswith("Tool: syft-")) |
+                ltrimstr("Tool: syft-")] | first // error("missing Syft version")),
+              url: "https://github.com/anchore/syft"
+            } |
+            .manifests = (.manifests | to_entries |
+              if length == 1 then
+                {"image.spdx.json": (.[0].value | .name = "image.spdx.json" |
+                  .file = {source_location: "versions.txt"})}
+              else error("expected one manifest") end)
+          ' "$RUNNER_TEMP/dependencies.json" > "$RUNNER_TEMP/snapshot.json"
+          gh api "repos/$GITHUB_REPOSITORY/dependency-graph/snapshots" \
+            --input "$RUNNER_TEMP/snapshot.json" | jq -e '.result == "SUCCESS" or .result == "ACCEPTED"'
+
+  dependency-review-security:
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: submit-image-dependencies
+    permissions:
+      contents: read
+      pull-requests: write
+    runs-on: ubuntu-slim
+    steps:
+      - name: Require image dependency submission
+        if: >-
+          ${{ github.event.pull_request.head.repo.full_name == github.repository &&
+          needs.submit-image-dependencies.result != 'success' }}
+        run: exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Report security vulnerabilities
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
+        with:
+          config-file: ./.github/dependency-review-security.yml
+          comment-summary-in-pr: ${{ github.event.pull_request.head.repo.fork && 'never' || 'always' }}
+          retry-on-snapshot-warnings: true
+
+  dependency-review-licenses:
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: submit-image-dependencies
+    runs-on: ubuntu-slim
+    steps:
+      - name: Require image dependency submission
+        if: >-
+          ${{ github.event.pull_request.head.repo.full_name == github.repository &&
+          needs.submit-image-dependencies.result != 'success' }}
+        run: exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Enforce license policy
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
+        with:
+          config-file: ./.github/dependency-review-licenses.yml
+          retry-on-snapshot-warnings: true

@@ -191,6 +191,9 @@ GitHub App installed on this repository with [Renovate's permissions][renovate-a
 the `RENOVATE_APP_CLIENT_ID` Actions variable, and the `RENOVATE_APP_PRIVATE_KEY`
 Actions secret. Its configuration is checked on pull requests; GitHub auto-merges
 Renovate PRs after required checks pass.
+PRs must be up to date with `main` before merging. Without access to a merge
+queue, merging one PR leaves others needing a rebase and fresh checks. Hourly
+runs help Renovate keep those PRs moving; scheduled starts are best effort.
 Routine updates have a 14-day release-age hold; vulnerability fixes from GitHub
 alerts or experimental OSV alerts bypass it. Package managers can resolve newer
 transitive packages during lockfile updates.

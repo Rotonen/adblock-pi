@@ -1,5 +1,6 @@
 .rumdl_cache/
 .venv/
+node_modules/
 
 adblock-pi-*.img.xz
 adblock-pi-*.img.xz.sha256

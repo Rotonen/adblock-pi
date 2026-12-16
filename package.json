@@ -1,0 +1,11 @@
+{
+  "name": "adblock-pi",
+  "private": true,
+  "scripts": {
+    "renovate": "renovate",
+    "renovate:validate": "renovate-config-validator --strict"
+  },
+  "devDependencies": {
+    "renovate": "45.12.1"
+  }
+}

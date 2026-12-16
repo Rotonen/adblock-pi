@@ -1,5 +1,4 @@
-warn-only: true
-comment-summary-in-pr: always
+vulnerability-check: false
 fail-on-scopes:
   - runtime
   - development

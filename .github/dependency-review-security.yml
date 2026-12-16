@@ -1,0 +1,7 @@
+license-check: false
+warn-only: true
+comment-summary-in-pr: always
+fail-on-scopes:
+  - runtime
+  - development
+  - unknown

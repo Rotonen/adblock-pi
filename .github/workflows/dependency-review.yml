@@ -16,14 +16,12 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
+      - name: Report vulnerabilities
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
         with:
-          config-file: ./.github/dependency-review-config.yml
+          config-file: ./.github/dependency-review-security.yml
           comment-summary-in-pr: ${{ github.event.pull_request.head.repo.fork && 'never' || 'always' }}
       - name: Enforce license policy
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
         with:
-          config-file: ./.github/dependency-review-config.yml
-          warn-only: false
-          vulnerability-check: false
-          comment-summary-in-pr: never
+          config-file: ./.github/dependency-review-licenses.yml

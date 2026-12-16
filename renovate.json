@@ -32,17 +32,8 @@
       "versioning": "regex:^(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})/.*$"
     },
     {
-      "matchPackageNames": ["astral-sh/setup-uv", "astral-sh/uv"],
-      "groupName": "uv"
-    },
-    {
-      "matchPackageNames": [
-        "renovate",
-        "actions/setup-node",
-        "actions/node-versions",
-        "actions/create-github-app-token"
-      ],
-      "groupName": "Renovate"
+      "matchDatasources": ["npm", "pypi"],
+      "groupName": "{{{depName}}}"
     }
   ],
   "platformCommit": "enabled"

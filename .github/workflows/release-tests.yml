@@ -1,0 +1,27 @@
+name: release-tests
+
+"on":
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-tests-${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  release-tests:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Require main for releases
+        if: github.event_name != 'pull_request' && github.ref != 'refs/heads/main'
+        run: |
+          echo "Release builds must run on main." >&2
+          exit 1
+      - name: Test release publication
+        run: bash tests/test-publish-release.sh
+      - name: Test license policy
+        run: python3 tests/test-license-policy.py

@@ -4,5 +4,6 @@
 - Keep code and documentation clear to a new reader.
 - Group related configuration settings by context before alphabetizing; preserve order where behavior depends on it.
 - Run the checks in the README's Development section.
-- After the initial commit, use clean, self-contained atomic commits; avoid WIP and snapshot commits.
+- Use a pull request for each self-contained change; pull requests are squash-merged.
+- Sign commits and keep them atomic; avoid WIP and snapshot commits.
 - Rebase pull request branches as needed to keep their history clean.

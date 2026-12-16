@@ -10,8 +10,8 @@ repos:
       - id: shellcheck
         name: shellcheck
         entry: >-
-          uv run --locked shellcheck -x build.sh create-release-draft.sh
-          generate-sbom.sh generate-sources.sh tests/test-image.sh tests/test-release-draft.sh
+          uv run --locked shellcheck -x build.sh publish-release.sh
+          generate-sbom.sh generate-sources.sh tests/test-image.sh tests/test-publish-release.sh
         language: system
         always_run: true
         pass_filenames: false

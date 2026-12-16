@@ -2,7 +2,7 @@
 # Publish a verified image release using an incomplete-marked draft.
 set -euo pipefail
 
-ASSETS="$(realpath "${1:?usage: create-release-draft.sh <artifact-dir>}")"
+ASSETS="$(realpath "${1:?usage: publish-release.sh <artifact-dir>}")"
 : "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is required}"
 : "${GITHUB_SHA:?GITHUB_SHA is required}"
 : "${GITHUB_OUTPUT:?GITHUB_OUTPUT is required}"

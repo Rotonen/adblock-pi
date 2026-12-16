@@ -157,8 +157,8 @@ Run the [rumdl][rumdl], [ShellCheck][shellcheck], [yamllint][yamllint] and
 
 ```sh
 uv run --locked rumdl check .
-uv run --locked shellcheck -x build.sh create-release-draft.sh generate-sbom.sh generate-sources.sh \
-  tests/test-image.sh tests/test-release-draft.sh
+uv run --locked shellcheck -x build.sh publish-release.sh generate-sbom.sh generate-sources.sh \
+  tests/test-image.sh tests/test-publish-release.sh
 uv run --locked yamllint .yamllint .pre-commit-config.yaml .github rootfs
 uv run --locked ec .
 npm ci
@@ -169,7 +169,7 @@ On Linux, also run the release checks:
 
 ```sh
 python3 tests/test-license-policy.py
-bash tests/test-release-draft.sh
+bash tests/test-publish-release.sh
 ```
 
 After initializing Git, install the [pre-commit][pre-commit] hook with
@@ -179,6 +179,9 @@ Use a pull request for each self-contained change. Sign commits and keep them
 atomic, without WIP or snapshot commits; rebase the branch as needed. Pull
 requests are squash-merged without a required approval; GitHub signs the
 resulting commit.
+
+The image workflow's `build-and-test-image` job creates and tests the image.
+The required `image-build` check verifies its artifacts and attestations.
 
 Renovate runs nightly at 02:00 UTC and can also be started manually. It needs a
 GitHub App installed on this repository with [Renovate's permissions][renovate-app],

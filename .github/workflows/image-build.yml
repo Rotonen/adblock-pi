@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build-image:
+  build-and-test-image:
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -110,7 +110,7 @@ jobs:
 
   image-build:
     if: always()
-    needs: build-image
+    needs: build-and-test-image
     runs-on: ubuntu-slim
     permissions:
       actions: read
@@ -119,11 +119,11 @@ jobs:
       id-token: write
     steps:
       - name: Require successful image build
-        if: needs.build-image.result != 'success'
+        if: needs.build-and-test-image.result != 'success'
         run: exit 1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         if: >-
-          ${{ needs.build-image.result == 'success' && (github.event_name != 'pull_request' ||
+          ${{ needs.build-and-test-image.result == 'success' && (github.event_name != 'pull_request' ||
           github.event.pull_request.head.repo.full_name == github.repository) }}
         with:
           pattern: image*
@@ -132,7 +132,7 @@ jobs:
       - name: Check image artifacts
         id: artifacts
         if: >-
-          ${{ needs.build-image.result == 'success' && (github.event_name != 'pull_request' ||
+          ${{ needs.build-and-test-image.result == 'success' && (github.event_name != 'pull_request' ||
           github.event.pull_request.head.repo.full_name == github.repository) }}
         run: |
           cd "$RUNNER_TEMP/attest"
@@ -147,7 +147,7 @@ jobs:
           echo "sbom=$RUNNER_TEMP/attest/${1#./}.spdx.json" >> "$GITHUB_OUTPUT"
       - name: Attest build provenance
         if: >-
-          ${{ needs.build-image.result == 'success' && (github.event_name != 'pull_request' ||
+          ${{ needs.build-and-test-image.result == 'success' && (github.event_name != 'pull_request' ||
           github.event.pull_request.head.repo.full_name == github.repository) }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
         with:
@@ -159,7 +159,7 @@ jobs:
             ${{ steps.artifacts.outputs.image }}.notices.tar.xz
       - name: Attest image SBOM
         if: >-
-          ${{ needs.build-image.result == 'success' && (github.event_name != 'pull_request' ||
+          ${{ needs.build-and-test-image.result == 'success' && (github.event_name != 'pull_request' ||
           github.event.pull_request.head.repo.full_name == github.repository) }}
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
         with:
@@ -167,7 +167,7 @@ jobs:
           sbom-path: ${{ steps.artifacts.outputs.sbom }}
       - name: Verify image attestations
         if: >-
-          ${{ needs.build-image.result == 'success' && (github.event_name != 'pull_request' ||
+          ${{ needs.build-and-test-image.result == 'success' && (github.event_name != 'pull_request' ||
           github.event.pull_request.head.repo.full_name == github.repository) }}
         env:
           GH_TOKEN: ${{ github.token }}

@@ -9,12 +9,12 @@ name: release
       - .github/workflows/release.yml
       - .github/workflows/image-build.yml
       - .github/workflows/release-dependencies.yml
-      - create-release-draft.sh
+      - publish-release.sh
       - generate-sources.sh
       - license-policy.py
       - license-policy.json
       - tests/test-license-policy.py
-      - tests/test-release-draft.sh
+      - tests/test-publish-release.sh
 
 permissions:
   contents: read
@@ -29,8 +29,8 @@ jobs:
         run: |
           echo "Release builds must run on main." >&2
           exit 1
-      - name: Test release draft creation
-        run: bash tests/test-release-draft.sh
+      - name: Test release publication
+        run: bash tests/test-publish-release.sh
       - name: Test license policy
         run: python3 tests/test-license-policy.py
 
@@ -43,7 +43,7 @@ jobs:
       attestations: write
       id-token: write
 
-  draft:
+  publish:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-slim
@@ -72,12 +72,12 @@ jobs:
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash create-release-draft.sh "$RUNNER_TEMP/release"
+        run: bash publish-release.sh "$RUNNER_TEMP/release"
 
   dependencies:
-    needs: draft
+    needs: publish
     uses: ./.github/workflows/release-dependencies.yml
     permissions:
       contents: write
     with:
-      tag: ${{ needs.draft.outputs.tag }}
+      tag: ${{ needs.publish.outputs.tag }}

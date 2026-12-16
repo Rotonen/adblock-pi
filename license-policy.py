@@ -16,7 +16,10 @@ def digest(data):
 
 
 def notice_name(name):
-    return bool(re.match(r"^(licen[cs]e|copying|notice|copyright|patents)([._-].*)?$", name, re.I))
+    return bool(re.match(
+        r"^(?:third[-_. ]?party[-_. ]?)?(?:licen[cs]es?|copying|notices?|copyrights?|patents)(?:[._ -].*)?$",
+        name, re.I,
+    ))
 
 
 def module_path(module):
@@ -83,7 +86,9 @@ def inventory(root, notice_dir=None):
                 if not entry.filename.startswith(prefix):
                     raise ValueError(f"unexpected path in {module}: {entry.filename}")
                 name = entry.filename[len(prefix):]
-                if not entry.is_dir() and notice_name(name.rsplit("/", 1)[-1]):
+                parts = name.split("/")
+                license_dir = any(part.lower() in ("licenses", "licences") for part in parts[:-1])
+                if not entry.is_dir() and (notice_name(parts[-1]) or license_dir):
                     if entry.file_size > 1024 * 1024:
                         raise ValueError(f"oversized notice in {module}: {name}")
                     if name in notices:

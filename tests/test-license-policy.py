@@ -34,6 +34,8 @@ class LicensePolicyTests(unittest.TestCase):
         (self.root / "go/blocky-build-info.txt").write_text("/blocky: go1.23.1\n")
         with zipfile.ZipFile(self.root / "go/modules/example.org/module/@v/v1.0.0.zip", "w") as archive:
             archive.writestr("example.org/module@v1.0.0/LICENSE", "Go module terms")
+            archive.writestr("example.org/module@v1.0.0/THIRD_PARTY_NOTICES.md", "Third-party terms")
+            archive.writestr("example.org/module@v1.0.0/LICENSES/MIT", "Bundled terms")
             archive.writestr("example.org/module@v1.0.0/code.go", "// SPDX-License-Identifier: MIT\npackage example")
         with tarfile.open(self.root / "go/go1.23.1.src.tar.gz", "w:gz") as archive:
             data = b"Go toolchain terms"
@@ -75,6 +77,8 @@ class LicensePolicyTests(unittest.TestCase):
         approved = {"schema": 1, "approved": True, "evidence": current["evidence"]}
         with zipfile.ZipFile(self.root / "go/modules/example.org/module/@v/v1.0.0.zip", "w") as archive:
             archive.writestr("example.org/module@v1.0.0/LICENSE", "Go module terms")
+            archive.writestr("example.org/module@v1.0.0/THIRD_PARTY_NOTICES.md", "Third-party terms")
+            archive.writestr("example.org/module@v1.0.0/LICENSES/MIT", "Bundled terms")
             archive.writestr(
                 "example.org/module@v1.0.0/code.go", "// SPDX-License-Identifier: AGPL-3.0\npackage example"
             )
@@ -103,6 +107,13 @@ class LicensePolicyTests(unittest.TestCase):
         policy.inventory(self.root, destination)
         self.assertEqual(
             (destination / "go-modules/example.org/module@v1.0.0/LICENSE").read_text(), "Go module terms"
+        )
+        self.assertEqual(
+            (destination / "go-modules/example.org/module@v1.0.0/THIRD_PARTY_NOTICES.md").read_text(),
+            "Third-party terms",
+        )
+        self.assertEqual(
+            (destination / "go-modules/example.org/module@v1.0.0/LICENSES/MIT").read_text(), "Bundled terms"
         )
         self.assertEqual((destination / "go-toolchain/LICENSE").read_text(), "Go toolchain terms")
 

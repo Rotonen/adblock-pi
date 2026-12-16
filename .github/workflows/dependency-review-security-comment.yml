@@ -1,4 +1,4 @@
-name: dependency-review-comment
+name: dependency-review-security-comment
 
 "on":
   pull_request_target:
@@ -8,11 +8,11 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: dependency-review-comment-${{ github.event.pull_request.number }}
+  group: dependency-review-security-comment-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  dependency-review-comment:
+  dependency-review-security-comment:
     if: github.event.pull_request.head.repo.fork
     runs-on: ubuntu-slim
     steps:

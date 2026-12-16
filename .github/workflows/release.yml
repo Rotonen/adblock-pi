@@ -4,18 +4,6 @@ name: release
   schedule:
     - cron: "0 5 * * 0"
   workflow_dispatch:
-  pull_request:
-    paths:
-      - .github/workflows/release.yml
-      - .github/workflows/release-tests.yml
-      - .github/workflows/image-build.yml
-      - .github/workflows/release-dependencies.yml
-      - publish-release.sh
-      - generate-sources.sh
-      - license-policy.py
-      - license-policy.json
-      - tests/test-license-policy.py
-      - tests/test-publish-release.sh
 
 permissions:
   contents: read

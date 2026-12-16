@@ -183,7 +183,8 @@ resulting commit.
 The image workflow's `build-and-test-image` job creates and tests the image.
 The required `verify-image-and-attestations` check verifies its artifacts and
 attestations. The required `release-tests` check runs the publication and
-license-policy tests on every pull request.
+license-policy tests on every pull request. The release workflow reuses these
+checks for releases, but does not run on pull requests.
 
 Renovate runs nightly at 02:00 UTC and can also be started manually. It needs a
 GitHub App installed on this repository with [Renovate's permissions][renovate-app],

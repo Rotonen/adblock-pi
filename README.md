@@ -74,8 +74,8 @@ builds also upload the SBOM and image checksum as the `image-sbom` Actions
 artifact. The inventory describes the image at build time; unattended upgrades
 can change installed packages afterward.
 
-Pull request builds from this repository also publish the image and signed
-build-provenance and SBOM attestations. The image artifact is kept for seven
+Pull request builds from this repository and release builds also publish signed
+build-provenance and SBOM attestations. Pull request artifacts are kept for seven
 days. Fork pull requests still build, but do not receive write permissions for
 attestations. Verify an attested image with [GitHub CLI][gh]:
 
@@ -85,9 +85,9 @@ gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi \
   --predicate-type https://spdx.dev/Document/v2.3
 ```
 
-These attestations identify the pull request build, not a future release build.
 To restrict verification to a particular PR, add
-`--source-ref refs/pull/PR_NUMBER/merge`.
+`--source-ref refs/pull/PR_NUMBER/merge`; for a release build, use
+`--source-ref refs/heads/main`.
 
 To collect the image's exact APT source packages, Blocky and its Go modules,
 Go's source, project source and installed package notices, use a clean checkout
@@ -151,7 +151,8 @@ Run the [rumdl][rumdl], [ShellCheck][shellcheck], [yamllint][yamllint] and
 
 ```sh
 uv run --locked rumdl check .
-uv run --locked shellcheck -x build.sh generate-sbom.sh generate-sources.sh tests/test-image.sh
+uv run --locked shellcheck -x build.sh create-release-draft.sh generate-sbom.sh generate-sources.sh \
+  tests/test-image.sh tests/test-release-draft.sh
 uv run --locked yamllint .yamllint .pre-commit-config.yaml .github rootfs
 uv run --locked ec .
 npm ci
@@ -177,6 +178,21 @@ transitive packages during lockfile updates.
 Pi OS tracking sees only the latest image, so it must remain latest long enough
 to pass the hold.
 
+## Releases
+
+The release workflow starts a build each Sunday at 05:00 UTC and can also be
+started manually from `main`. Scheduled starts are best effort. It builds and
+tests a fresh image, generates and verifies its attestations, and creates a
+draft with the image, SBOM, source archive and their checksums. The version is
+`YYYY.MM.DD.N`, using the UTC date when the draft is created and a sequence
+starting at zero. Existing tags and releases reserve their sequence numbers.
+
+Publishing is currently manual: complete the compliance review below before
+publishing the draft. Published releases are immutable. If an asset is missing
+or at least 2 GiB, the workflow fails before creating a draft. If uploading or
+verification fails, an `incomplete` draft remains; do not publish it. Correct
+the problem and run the workflow again.
+
 ## Third-party compliance
 
 The image includes software and firmware under their own licenses. The SBOM is
@@ -191,15 +207,21 @@ an inventory, not proof of compliance. Before publishing each image:
    patches and build and installation information. Resolve missing material
    before publishing; upstream links may stop serving older versions.
 
+The source archive includes installed package notices under `notices/` and Go
+module source archives under `go/modules/`. Blocky's dependencies include
+`github.com/ThinkChaos/parcour`, which is AGPL-3.0-licensed. The current SBOM
+does not identify most embedded Go modules' licenses. Review the combined
+binary's obligations and downstream rights; do not rely on the SBOM alone.
+Raspberry Pi firmware also has its own redistribution and hardware-use terms.
+
 The repository license applies only to original content and does not replace
 third-party terms. Firmware and binary-only components need particular review.
 
 Published releases submit their image SBOM to GitHub's dependency graph for
 Dependabot alerts in supported ecosystems. Alerts do not cover every component.
-The release-dependencies workflow can also be called by a release workflow:
-releases published using `GITHUB_TOKEN` do not trigger the `release` event.
-The eventual release build must call that workflow and generate its own build
-and SBOM attestations; this repository does not yet have a release build.
+If publication is automated in future, it must explicitly call the
+release-dependencies workflow: releases published using `GITHUB_TOKEN` do not
+trigger the `release` event.
 
 ## License
 

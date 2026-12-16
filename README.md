@@ -12,9 +12,10 @@ not included, and Pi 5 is not supported.
 
 ## Use
 
-Flash the `.img.xz` image with [balenaEtcher][etcher], connect Ethernet, and
-power on the Pi. Find its DHCP address on your router, reserve it, and configure
-your network to use it for DNS. The hostname is `adblock`.
+Download the `.img.xz` image from the [latest release][releases] and flash it
+with [balenaEtcher][etcher]. Connect Ethernet and power on the Pi. Find its DHCP
+address on your router, reserve it, and configure your network to use it for
+DNS. The hostname is `adblock`.
 
 Only DNS and ping from private IPv4 networks are accepted. There is no SSH or
 web interface.
@@ -30,7 +31,7 @@ On [Debian 13][debian], install the host tools with:
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y bash coreutils curl findutils grep gzip mount nftables sed tar util-linux xz-utils
+sudo apt-get install -y bash coreutils curl findutils grep gzip mount nftables python3 sed tar util-linux xz-utils
 ```
 
 On a non-ARM64 host, install [QEMU][qemu] user-mode emulation and register
@@ -74,8 +75,8 @@ builds also upload the SBOM and image checksum as the `image-sbom` Actions
 artifact. The inventory describes the image at build time; unattended upgrades
 can change installed packages afterward.
 
-Pull request builds from this repository also publish the image and signed
-build-provenance and SBOM attestations. The image artifact is kept for seven
+Pull request builds from this repository and release builds also publish signed
+build-provenance and SBOM attestations. Pull request artifacts are kept for seven
 days. Fork pull requests still build, but do not receive write permissions for
 attestations. Verify an attested image with [GitHub CLI][gh]:
 
@@ -83,11 +84,14 @@ attestations. Verify an attested image with [GitHub CLI][gh]:
 gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi
 gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi \
   --predicate-type https://spdx.dev/Document/v2.3
+gh attestation verify /path/to/image.img.xz.sources.tar.xz --repo Rotonen/adblock-pi
+gh attestation verify /path/to/image.img.xz.notices.tar.xz --repo Rotonen/adblock-pi
+gh attestation verify /path/to/image.img.xz.licenses.json --repo Rotonen/adblock-pi
 ```
 
-These attestations identify the pull request build, not a future release build.
 To restrict verification to a particular PR, add
-`--source-ref refs/pull/PR_NUMBER/merge`.
+`--source-ref refs/pull/PR_NUMBER/merge`; for a release build, use
+`--source-ref refs/heads/main`.
 
 To collect the image's exact APT source packages, Blocky and its Go modules,
 Go's source, project source and installed package notices, use a clean checkout
@@ -98,11 +102,13 @@ the Linux host, then run:
 sudo bash generate-sources.sh /path/to/image.img.xz /path/to/go
 ```
 
-This writes `.img.xz.sources.tar.xz` beside the image and fails if a required
-source version cannot be retrieved or a recorded Go module checksum differs.
-It needs network access and substantial temporary disk space. The archive is
-an input to the compliance review below, not a guarantee of compliance. Pull
-request builds upload it as the `image-sources` Actions artifact for seven days.
+This writes `.img.xz.sources.tar.xz`, `.img.xz.notices.tar.xz` and a
+`.img.xz.licenses.json` inventory beside the image. It fails if a required
+source version or license file cannot be retrieved, or a recorded Go module
+checksum differs. It needs network access and substantial temporary disk
+space. These files are inputs to the compliance review below, not a guarantee
+of compliance. Pull request builds upload them as the `image-sources` Actions
+artifact for seven days.
 
 ### macOS
 
@@ -151,11 +157,19 @@ Run the [rumdl][rumdl], [ShellCheck][shellcheck], [yamllint][yamllint] and
 
 ```sh
 uv run --locked rumdl check .
-uv run --locked shellcheck -x build.sh generate-sbom.sh generate-sources.sh tests/test-image.sh
+uv run --locked shellcheck -x build.sh create-release-draft.sh generate-sbom.sh generate-sources.sh \
+  tests/test-image.sh tests/test-release-draft.sh
 uv run --locked yamllint .yamllint .pre-commit-config.yaml .github rootfs
 uv run --locked ec .
 npm ci
 npm run renovate:validate
+```
+
+On Linux, also run the release checks:
+
+```sh
+python3 tests/test-license-policy.py
+bash tests/test-release-draft.sh
 ```
 
 After initializing Git, install the [pre-commit][pre-commit] hook with
@@ -177,10 +191,30 @@ transitive packages during lockfile updates.
 Pi OS tracking sees only the latest image, so it must remain latest long enough
 to pass the hold.
 
+## Releases
+
+The release workflow starts a build each Sunday at 05:00 UTC and can also be
+started manually from `main`. Scheduled starts are best effort. It builds and
+tests a fresh image and verifies its attestations. After the reviewed license
+policy passes, it creates a draft with the image, SBOM, source and notice
+archives, license inventory and their checksums. It verifies every asset, then
+publishes the immutable release and submits the SBOM to GitHub's dependency
+graph. The version is `YYYY.MM.DD.N`, using the UTC date when the draft is
+created and a sequence starting at zero. Existing tags and releases reserve
+their sequence numbers.
+
+If the license policy is unapproved or its evidence changes, publication stops.
+If an asset is missing or at least 2 GiB, the workflow fails before creating a
+draft. If uploading or verification fails, an `incomplete` draft remains; do
+not publish it. Correct the problem and run the workflow again. If dependency
+submission fails after publication, rerun the `release-dependencies` workflow
+manually with the published tag.
+
 ## Third-party compliance
 
 The image includes software and firmware under their own licenses. The SBOM is
-an inventory, not proof of compliance. Before publishing each image:
+an inventory, not proof of compliance. Before approving or updating the release
+license policy:
 
 1. Review the SBOM's detected and unknown licenses against the installed
    packages, firmware, Blocky and its embedded Go modules.
@@ -191,15 +225,41 @@ an inventory, not proof of compliance. Before publishing each image:
    patches and build and installation information. Resolve missing material
    before publishing; upstream links may stop serving older versions.
 
-The repository license applies only to original content and does not replace
-third-party terms. Firmware and binary-only components need particular review.
+The source archive includes installed package notices under `notices/` and Go
+module source archives under `go/modules/`. The smaller notice archive contains
+Debian, Go module and Go toolchain notices directly. Blocky's dependencies include
+`github.com/ThinkChaos/parcour`, which is AGPL-3.0-licensed. The current SBOM
+does not identify most embedded Go modules' licenses. Review the combined
+binary's obligations and downstream rights; do not rely on the SBOM alone.
+Raspberry Pi firmware also has its own redistribution and hardware-use terms.
+
+The release build inventories installed Debian copyright and common license
+files and license and notice files in every embedded Go module and the Go
+toolchain, plus recognizable source headers. Pull request image builds enforce
+the same policy. To prepare a policy for review, download the `image-sources`
+artifact from a build and use its `.img.xz.licenses.json` file:
+
+```sh
+jq '{schema, approved: false, evidence, versions}' image.img.xz.licenses.json > license-policy.json
+```
+
+Review the corresponding source archive and obligations above, then set
+`approved` to `true` in a reviewed pull request. Builds publish automatically
+only if component names, collected notice hashes and recognizable source headers
+match the approved policy; version changes alone do not block release. New
+components, missing notices or changed evidence require another policy review.
+The header scan covers only recognizable declarations near the start of Go, C
+and assembly files; it cannot detect every license obligation and does not
+replace legal review.
+
+The repository license applies only to original content and does not restrict
+rights granted by third-party licenses. Firmware and binary-only components need
+particular review.
 
 Published releases submit their image SBOM to GitHub's dependency graph for
 Dependabot alerts in supported ecosystems. Alerts do not cover every component.
-The release-dependencies workflow can also be called by a release workflow:
+The release workflow explicitly calls the release-dependencies workflow:
 releases published using `GITHUB_TOKEN` do not trigger the `release` event.
-The eventual release build must call that workflow and generate its own build
-and SBOM attestations; this repository does not yet have a release build.
 
 ## License
 
@@ -214,6 +274,7 @@ are not accepted.
 [resolved]: https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html
 [hblock]: https://github.com/hectorm/hblock
 [etcher]: https://etcher.balena.io/
+[releases]: https://github.com/Rotonen/adblock-pi/releases/latest
 [linux]: https://www.kernel.org/
 [debian]: https://www.debian.org/
 [qemu]: https://www.qemu.org/

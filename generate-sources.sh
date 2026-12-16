@@ -6,10 +6,12 @@ IMAGE="$(realpath "${1:?usage: generate-sources.sh <image.img.xz> [go]}")"
 GO="${2:-go}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUTPUT="$IMAGE.sources.tar.xz"
-[ ! -e "$OUTPUT" ] && [ ! -L "$OUTPUT" ] || {
-  echo "error: $OUTPUT already exists" >&2
-  exit 1
-}
+for output in "$OUTPUT" "$IMAGE.licenses.json" "$IMAGE.notices.tar.xz"; do
+  [ ! -e "$output" ] && [ ! -L "$output" ] || {
+    echo "error: $output already exists" >&2
+    exit 1
+  }
+done
 if ! git -c safe.directory="$HERE" -C "$HERE" diff --quiet HEAD -- ||
   [ -n "$(git -c safe.directory="$HERE" -C "$HERE" ls-files --others -- rootfs)" ]; then
   echo "error: source checkout must be clean" >&2
@@ -117,6 +119,11 @@ mkdir -p "$SOURCES/notices/usr/share"
 cp -a "$ROOT/usr/share/doc" "$ROOT/usr/share/common-licenses" "$SOURCES/notices/usr/share/"
 git -c safe.directory="$HERE" -C "$HERE" rev-parse HEAD > "$SOURCES/project/commit.txt"
 git -c safe.directory="$HERE" -C "$HERE" archive HEAD > "$SOURCES/project/adblock-pi.tar"
+python3 "$HERE/license-policy.py" inventory "$SOURCES" --notices "$SOURCES/notices" > "$WORK/license-inventory.json"
+cp "$WORK/license-inventory.json" "$SOURCES/license-inventory.json"
+tar -C "$SOURCES" -cJf "$WORK/notices.tar.xz" notices
 tar -C "$SOURCES" -cJf "$WORK/sources.tar.xz" .
 mv "$WORK/sources.tar.xz" "$OUTPUT"
+mv "$WORK/license-inventory.json" "$IMAGE.licenses.json"
+mv "$WORK/notices.tar.xz" "$IMAGE.notices.tar.xz"
 echo "==> $OUTPUT"

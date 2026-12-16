@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: renovate
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   renovate:

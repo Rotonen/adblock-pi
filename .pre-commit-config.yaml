@@ -9,7 +9,7 @@ repos:
         pass_filenames: false
       - id: shellcheck
         name: shellcheck
-        entry: uv run --locked shellcheck build.sh tests/test-image.sh
+        entry: uv run --locked shellcheck -x build.sh tests/test-image.sh
         language: system
         always_run: true
         pass_filenames: false
@@ -22,6 +22,12 @@ repos:
       - id: editorconfig
         name: editorconfig-checker
         entry: uv run --locked ec .
+        language: system
+        always_run: true
+        pass_filenames: false
+      - id: renovate-config
+        name: renovate-config
+        entry: npm run renovate:validate
         language: system
         always_run: true
         pass_filenames: false

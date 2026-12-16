@@ -74,6 +74,21 @@ builds also upload the SBOM and image checksum as the `image-sbom` Actions
 artifact. The inventory describes the image at build time; unattended upgrades
 can change installed packages afterward.
 
+Pull request builds from this repository also publish the image and signed
+build-provenance and SBOM attestations. The image artifact is kept for seven
+days. Fork pull requests still build, but do not receive write permissions for
+attestations. Verify an attested image with [GitHub CLI][gh]:
+
+```sh
+gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi
+gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi \
+  --predicate-type https://spdx.dev/Document/v2.3
+```
+
+These attestations identify the pull request build, not a future release build.
+To restrict verification to a particular PR, add
+`--source-ref refs/pull/PR_NUMBER/merge`.
+
 To collect the image's exact APT source packages, Blocky and its Go modules,
 Go's source, project source and installed package notices, use a clean checkout
 of the same commit that built the image. Install [Go][go], `git`, and `jq` on
@@ -218,3 +233,4 @@ are not accepted.
 [renovate-app]: https://docs.renovatebot.com/modules/platform/github/#running-as-a-github-app
 [syft]: https://github.com/anchore/syft
 [go]: https://go.dev/
+[gh]: https://cli.github.com/

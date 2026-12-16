@@ -124,7 +124,7 @@ resulting commit.
 
 Renovate runs nightly at 02:00 UTC and can also be started manually. It needs a
 GitHub App installed on this repository with [Renovate's permissions][renovate-app],
-the `RENOVATE_APP_ID` Actions variable, and the `RENOVATE_APP_PRIVATE_KEY`
+the `RENOVATE_APP_CLIENT_ID` Actions variable, and the `RENOVATE_APP_PRIVATE_KEY`
 Actions secret. Its configuration is checked on pull requests; automerge is off.
 To validate the configuration locally, run:
 

@@ -3,3 +3,6 @@ RASPI_OS_IMAGE="2026-12-16/2026-12-16-raspios-trixie-arm64-lite.img"
 
 # renovate: datasource=github-releases depName=0xERR0R/blocky
 BLOCKY_VER="v0.38.0"
+
+# renovate: datasource=github-releases depName=anchore/syft
+SYFT_VERSION="v1.57.2"

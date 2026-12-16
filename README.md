@@ -62,6 +62,48 @@ To inspect a finished image without modifying it:
 sudo bash tests/test-image.sh /path/to/image.img.xz
 ```
 
+To inventory the installed packages and Blocky's embedded Go modules, install
+[Syft][syft] and generate an SPDX SBOM from the finished image:
+
+```sh
+sudo bash generate-sbom.sh /path/to/image.img.xz /path/to/syft
+```
+
+The SBOM is written beside the image as `.img.xz.spdx.json`. Pull request image
+builds also upload the SBOM and image checksum as the `image-sbom` Actions
+artifact. The inventory describes the image at build time; unattended upgrades
+can change installed packages afterward.
+
+Pull request builds from this repository also publish the image and signed
+build-provenance and SBOM attestations. The image artifact is kept for seven
+days. Fork pull requests still build, but do not receive write permissions for
+attestations. Verify an attested image with [GitHub CLI][gh]:
+
+```sh
+gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi
+gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi \
+  --predicate-type https://spdx.dev/Document/v2.3
+```
+
+These attestations identify the pull request build, not a future release build.
+To restrict verification to a particular PR, add
+`--source-ref refs/pull/PR_NUMBER/merge`.
+
+To collect the image's exact APT source packages, Blocky and its Go modules,
+Go's source, project source and installed package notices, use a clean checkout
+of the same commit that built the image. Install [Go][go], `git`, and `jq` on
+the Linux host, then run:
+
+```sh
+sudo bash generate-sources.sh /path/to/image.img.xz /path/to/go
+```
+
+This writes `.img.xz.sources.tar.xz` beside the image and fails if a required
+source version cannot be retrieved or a recorded Go module checksum differs.
+It needs network access and substantial temporary disk space. The archive is
+an input to the compliance review below, not a guarantee of compliance. Pull
+request builds upload it as the `image-sources` Actions artifact for seven days.
+
 ### macOS
 
 A [Podman][podman] machine provides a Linux VM. Create one with
@@ -109,7 +151,7 @@ Run the [rumdl][rumdl], [ShellCheck][shellcheck], [yamllint][yamllint] and
 
 ```sh
 uv run --locked rumdl check .
-uv run --locked shellcheck -x build.sh tests/test-image.sh
+uv run --locked shellcheck -x build.sh generate-sbom.sh generate-sources.sh tests/test-image.sh
 uv run --locked yamllint .yamllint .pre-commit-config.yaml .github rootfs
 uv run --locked ec .
 npm ci
@@ -134,6 +176,30 @@ alerts or experimental OSV alerts bypass it. Package managers can resolve newer
 transitive packages during lockfile updates.
 Pi OS tracking sees only the latest image, so it must remain latest long enough
 to pass the hold.
+
+## Third-party compliance
+
+The image includes software and firmware under their own licenses. The SBOM is
+an inventory, not proof of compliance. Before publishing each image:
+
+1. Review the SBOM's detected and unknown licenses against the installed
+   packages, firmware, Blocky and its embedded Go modules.
+2. Check redistribution terms and retain all required copyright notices,
+   license texts and `NOTICE` files. The source archive includes installed
+   package documentation and Go module archives; check them for gaps.
+3. Confirm that the archive contains the exact required corresponding source,
+   patches and build and installation information. Resolve missing material
+   before publishing; upstream links may stop serving older versions.
+
+The repository license applies only to original content and does not replace
+third-party terms. Firmware and binary-only components need particular review.
+
+Published releases submit their image SBOM to GitHub's dependency graph for
+Dependabot alerts in supported ecosystems. Alerts do not cover every component.
+The release-dependencies workflow can also be called by a release workflow:
+releases published using `GITHUB_TOKEN` do not trigger the `release` event.
+The eventual release build must call that workflow and generate its own build
+and SBOM attestations; this repository does not yet have a release build.
 
 ## License
 
@@ -165,3 +231,6 @@ are not accepted.
 [ec]: https://github.com/editorconfig-checker/editorconfig-checker
 [pre-commit]: https://pre-commit.com/
 [renovate-app]: https://docs.renovatebot.com/modules/platform/github/#running-as-a-github-app
+[syft]: https://github.com/anchore/syft
+[go]: https://go.dev/
+[gh]: https://cli.github.com/

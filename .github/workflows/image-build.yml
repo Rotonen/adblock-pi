@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  image-build:
+  build-image:
     runs-on: ubuntu-26.04-arm
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -31,3 +31,121 @@ jobs:
           test "$#" -eq 1
           test -f "$1"
           sudo bash "$GITHUB_WORKSPACE/tests/test-image.sh" "$1"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+      - name: Collect and test image sources
+        run: |
+          cd "$RUNNER_TEMP/image"
+          set -- ./*.img.xz
+          sudo env GOTOOLCHAIN=local bash "$GITHUB_WORKSPACE/generate-sources.sh" "$1" "$(command -v go)"
+          tar -tJf "$1.sources.tar.xz" > /dev/null
+          sha256sum "$1.sources.tar.xz" > "$1.sources.tar.xz.sha256"
+      - name: Read Syft version
+        id: versions
+        run: |
+          source versions.txt
+          echo "syft=$SYFT_VERSION" >> "$GITHUB_OUTPUT"
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
+        id: syft
+        with:
+          syft-version: ${{ steps.versions.outputs.syft }}
+      - name: Generate and check image SBOM
+        env:
+          SYFT: ${{ steps.syft.outputs.cmd }}
+          SYFT_CHECK_FOR_APP_UPDATE: "false"
+        run: |
+          cd "$RUNNER_TEMP/image"
+          set -- ./*.img.xz
+          sudo --preserve-env=SYFT_CHECK_FOR_APP_UPDATE bash "$GITHUB_WORKSPACE/generate-sbom.sh" "$1" "$SYFT"
+          source "$GITHUB_WORKSPACE/versions.txt"
+          jq -e --arg version "$BLOCKY_VER" '
+            .spdxVersion == "SPDX-2.3" and
+            any(.packages[]; .name == "raspi-firmware") and
+            any(.packages[]; .name == "github.com/0xERR0R/blocky" and .versionInfo == $version) and
+            any(.packages[]; .name != "github.com/0xERR0R/blocky" and
+              ((.sourceInfo // "") | contains("/usr/local/bin/blocky")))
+          ' "$1.spdx.json" > /dev/null
+          sha256sum "$1.spdx.json" > "$1.spdx.json.sha256"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: image
+          path: ${{ runner.temp }}/image/*.img.xz
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: image-sbom
+          path: |
+            ${{ runner.temp }}/image/*.img.xz.sha256
+            ${{ runner.temp }}/image/*.img.xz.spdx.json
+            ${{ runner.temp }}/image/*.img.xz.spdx.json.sha256
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: image-sources
+          path: |
+            ${{ runner.temp }}/image/*.img.xz.sources.tar.xz
+            ${{ runner.temp }}/image/*.img.xz.sources.tar.xz.sha256
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  image-build:
+    if: always()
+    needs: build-image
+    runs-on: ubuntu-slim
+    permissions:
+      actions: read
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - name: Require successful image build
+        if: needs.build-image.result != 'success'
+        run: exit 1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        if: needs.build-image.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+        with:
+          pattern: image*
+          path: ${{ runner.temp }}/attest
+          merge-multiple: true
+      - name: Check image artifacts
+        id: artifacts
+        if: needs.build-image.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          cd "$RUNNER_TEMP/attest"
+          sha256sum --check ./*.sha256
+          set -- ./*.img.xz
+          test "$#" -eq 1
+          test -f "$1.spdx.json"
+          test -f "$1.sources.tar.xz"
+          echo "image=$RUNNER_TEMP/attest/${1#./}" >> "$GITHUB_OUTPUT"
+          echo "sbom=$RUNNER_TEMP/attest/${1#./}.spdx.json" >> "$GITHUB_OUTPUT"
+      - name: Attest build provenance
+        if: needs.build-image.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
+        with:
+          subject-path: |
+            ${{ steps.artifacts.outputs.image }}
+            ${{ steps.artifacts.outputs.sbom }}
+            ${{ steps.artifacts.outputs.image }}.sources.tar.xz
+      - name: Attest image SBOM
+        if: needs.build-image.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
+        with:
+          subject-path: ${{ steps.artifacts.outputs.image }}
+          sbom-path: ${{ steps.artifacts.outputs.sbom }}
+      - name: Verify image attestations
+        if: needs.build-image.result == 'success' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE: ${{ steps.artifacts.outputs.image }}
+        run: |
+          for file in "$IMAGE" "$IMAGE.spdx.json" "$IMAGE.sources.tar.xz"; do
+            gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --source-ref "$GITHUB_REF"
+          done
+          gh attestation verify "$IMAGE" --repo "$GITHUB_REPOSITORY" \
+            --source-ref "$GITHUB_REF" --predicate-type https://spdx.dev/Document/v2.3

@@ -1,4 +1,4 @@
-fail-on-severity: low
+vulnerability-check: false
 fail-on-scopes:
   - runtime
   - development

@@ -15,7 +15,7 @@ repos:
         pass_filenames: false
       - id: yamllint
         name: yamllint
-        entry: uv run --locked yamllint .yamllint .pre-commit-config.yaml rootfs
+        entry: uv run --locked yamllint .yamllint .pre-commit-config.yaml .github rootfs
         language: system
         always_run: true
         pass_filenames: false

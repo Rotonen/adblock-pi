@@ -38,10 +38,13 @@ class LicensePolicyTests(unittest.TestCase):
             archive.writestr("example.org/module@v1.0.0/LICENSES/MIT", "Bundled terms")
             archive.writestr("example.org/module@v1.0.0/code.go", "// SPDX-License-Identifier: MIT\npackage example")
         with tarfile.open(self.root / "go/go1.23.1.src.tar.gz", "w:gz") as archive:
-            data = b"Go toolchain terms"
-            entry = tarfile.TarInfo("go/LICENSE")
-            entry.size = len(data)
-            archive.addfile(entry, io.BytesIO(data))
+            for name, data in (
+                ("go/LICENSE", b"Go toolchain terms"),
+                ("go/src/vendor/example/LICENSE", b"Go vendored terms"),
+            ):
+                entry = tarfile.TarInfo(name)
+                entry.size = len(data)
+                archive.addfile(entry, io.BytesIO(data))
 
     def test_requires_explicit_approval_and_matching_evidence(self):
         current = policy.inventory(self.root)
@@ -102,6 +105,20 @@ class LicensePolicyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "notices:debian-common-licenses"):
             policy.check(approved, policy.inventory(self.root))
 
+    def test_changed_vendored_toolchain_license_is_rejected(self):
+        current = policy.inventory(self.root)
+        approved = {"schema": 1, "approved": True, "evidence": current["evidence"]}
+        with tarfile.open(self.root / "go/go1.23.1.src.tar.gz", "w:gz") as archive:
+            for name, data in (
+                ("go/LICENSE", b"Go toolchain terms"),
+                ("go/src/vendor/example/LICENSE", b"Changed vendored terms"),
+            ):
+                entry = tarfile.TarInfo(name)
+                entry.size = len(data)
+                archive.addfile(entry, io.BytesIO(data))
+        with self.assertRaisesRegex(ValueError, "go:stdlib"):
+            policy.check(approved, policy.inventory(self.root))
+
     def test_notice_bundle_contains_module_and_toolchain_licenses(self):
         destination = self.root / "output-notices"
         policy.inventory(self.root, destination)
@@ -116,6 +133,9 @@ class LicensePolicyTests(unittest.TestCase):
             (destination / "go-modules/example.org/module@v1.0.0/LICENSES/MIT").read_text(), "Bundled terms"
         )
         self.assertEqual((destination / "go-toolchain/LICENSE").read_text(), "Go toolchain terms")
+        self.assertEqual(
+            (destination / "go-toolchain/src/vendor/example/LICENSE").read_text(), "Go vendored terms"
+        )
 
 
 if __name__ == "__main__":

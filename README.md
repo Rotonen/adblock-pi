@@ -233,10 +233,10 @@ does not identify most embedded Go modules' licenses. Review the combined
 binary's obligations and downstream rights; do not rely on the SBOM alone.
 Raspberry Pi firmware also has its own redistribution and hardware-use terms.
 
-The release build inventories installed Debian copyright and common license files
-and license and notice files in every embedded Go module and the Go toolchain,
-plus recognizable module source headers. Pull request image builds enforce the
-same policy. To prepare a policy for review, download the `image-sources`
+The release build inventories installed Debian copyright and common license
+files and license and notice files in every embedded Go module and the Go
+toolchain, plus recognizable source headers. Pull request image builds enforce
+the same policy. To prepare a policy for review, download the `image-sources`
 artifact from a build and use its `.img.xz.licenses.json` file:
 
 ```sh

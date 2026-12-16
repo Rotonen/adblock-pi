@@ -117,19 +117,34 @@ def inventory(root, notice_dir=None):
     if not re.fullmatch(r"go[0-9]+\.[0-9]+(?:\.[0-9]+)?", go_version):
         raise ValueError("invalid Go toolchain version")
     notices = {}
+    headers = set()
     with tarfile.open(root / "go" / (go_version + ".src.tar.gz"), "r:gz") as source:
         for entry in source:
-            if entry.isfile() and entry.name.startswith("go/") and "/" not in entry.name[3:]:
-                if notice_name(entry.name[3:]):
-                    if entry.size > 1024 * 1024:
-                        raise ValueError(f"oversized Go toolchain notice: {entry.name}")
-                    data = source.extractfile(entry).read()
-                    notices[entry.name[3:]] = digest(data)
-                    if notice_dir is not None:
-                        save_notice(notice_dir, Path("go-toolchain") / entry.name[3:], data)
+            if not entry.isfile() or not entry.name.startswith("go/"):
+                continue
+            name = entry.name[3:]
+            parts = name.split("/")
+            license_dir = any(part.lower() in ("licenses", "licences") for part in parts[:-1])
+            if notice_name(parts[-1]) or license_dir:
+                if entry.size > 1024 * 1024:
+                    raise ValueError(f"oversized Go toolchain notice: {entry.name}")
+                if name in notices:
+                    raise ValueError(f"duplicate Go toolchain notice: {name}")
+                data = source.extractfile(entry).read()
+                notices[name] = digest(data)
+                if notice_dir is not None:
+                    save_notice(notice_dir, Path("go-toolchain") / name, data)
+            elif name.startswith("src/") and name.endswith((".go", ".c", ".h", ".s", ".S")):
+                with source.extractfile(entry) as code:
+                    for line in code.read(8192).decode("utf-8", errors="replace").splitlines():
+                        if source_notice(line):
+                            headers.add(line.strip())
     if "LICENSE" not in notices:
         raise ValueError("missing Go toolchain license")
-    evidence["go:stdlib"] = dict(sorted(notices.items()))
+    evidence["go:stdlib"] = {
+        "notices": [{"path": name, "sha256": sha} for name, sha in sorted(notices.items())],
+        "source_headers": digest("\n".join(sorted(headers)).encode()),
+    }
     versions["go:stdlib"] = {"version": go_version}
     if not evidence or not any(key.startswith("deb:") for key in evidence):
         raise ValueError("no installed packages")

@@ -2,9 +2,6 @@ name: editorconfig-checker
 
 "on":
   pull_request:
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read

@@ -5,6 +5,7 @@
 - Group related configuration settings by context before alphabetizing; preserve order where behavior depends on it.
 - Give each linter its own workflow and pull request, using the project's locked dependencies.
 - Try `ubuntu-slim` for GitHub Actions; if unsuitable, use the latest available explicitly versioned Ubuntu runner.
+- Cancel superseded GitHub Actions runs for the same pull request without cancelling runs on `main`.
 - Set explicit least-privilege workflow permissions.
 - Use the latest stable actions, pinned to full commit SHAs with release versions in comments.
 - Run the checks in the README's Development section.

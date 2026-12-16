@@ -9,6 +9,10 @@ name: editorconfig-checker
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   editorconfig-checker:
     runs-on: ubuntu-slim

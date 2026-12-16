@@ -6,6 +6,10 @@ name: image-build
 permissions:
   contents: read
 
+concurrency:
+  group: image-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   image-build:
     runs-on: ubuntu-26.04-arm
@@ -19,7 +23,11 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/image"
           sudo bash build.sh "$RUNNER_TEMP/image"
-      - name: Verify checksum
+      - name: Test image
         run: |
           cd "$RUNNER_TEMP/image"
           sha256sum --check ./*.sha256
+          set -- ./*.img.xz
+          test "$#" -eq 1
+          test -f "$1"
+          sudo bash "$GITHUB_WORKSPACE/tests/test-image.sh" "$1"

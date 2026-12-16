@@ -9,7 +9,7 @@ repos:
         pass_filenames: false
       - id: shellcheck
         name: shellcheck
-        entry: uv run --locked shellcheck build.sh
+        entry: uv run --locked shellcheck build.sh tests/test-image.sh
         language: system
         always_run: true
         pass_filenames: false

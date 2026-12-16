@@ -46,6 +46,7 @@ case "$1" in
       edit)
         [ "$FAIL_EDIT" = 0 ] || exit 1
         [[ " $* " == *" --draft=false "* ]] || exit 1
+        [[ " $* " == *" --latest=true "* ]] || exit 1
         echo "$3" > "$STATE/ready"
         ;;
       *) exit 1 ;;

@@ -6,9 +6,6 @@
   "minimumReleaseAge": "14 days",
   "osvVulnerabilityAlerts": true,
   "separateMajorMinor": false,
-  "npm": {
-    "minimumReleaseAgePackageManagerSync": true
-  },
   "customManagers": [
     {
       "customType": "regex",

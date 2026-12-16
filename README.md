@@ -129,8 +129,8 @@ GitHub App installed on this repository with [Renovate's permissions][renovate-a
 the `RENOVATE_APP_CLIENT_ID` Actions variable, and the `RENOVATE_APP_PRIVATE_KEY`
 Actions secret. Its configuration is checked on pull requests; automerge is off.
 Routine updates have a 14-day release-age hold; vulnerability fixes from GitHub
-alerts or experimental OSV alerts bypass it. Renovate applies the hold during npm
-lockfile updates where possible, but uv can resolve newer transitive packages.
+alerts or experimental OSV alerts bypass it. Package managers can resolve newer
+transitive packages during lockfile updates.
 Pi OS tracking sees only the latest image, so it must remain latest long enough
 to pass the hold.
 

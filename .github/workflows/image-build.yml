@@ -108,7 +108,7 @@ jobs:
           test -f "$1"
           python3 "$GITHUB_WORKSPACE/license-policy.py" check "$GITHUB_WORKSPACE/license-policy.json" "$1"
 
-  image-build:
+  verify-image-and-attestations:
     if: always()
     needs: build-and-test-image
     runs-on: ubuntu-slim

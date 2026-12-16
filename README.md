@@ -181,7 +181,8 @@ requests are squash-merged without a required approval; GitHub signs the
 resulting commit.
 
 The image workflow's `build-and-test-image` job creates and tests the image.
-The required `image-build` check verifies its artifacts and attestations.
+The required `verify-image-and-attestations` check verifies its artifacts and
+attestations.
 
 Renovate runs nightly at 02:00 UTC and can also be started manually. It needs a
 GitHub App installed on this repository with [Renovate's permissions][renovate-app],

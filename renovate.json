@@ -3,6 +3,15 @@
   "extends": ["config:best-practices"],
   "automerge": false,
   "minimumReleaseAge": "14 days",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^build\\.sh$/"],
+      "matchStrings": ["(?:^|\\n)BLOCKY_VER=\"(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)\""],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "0xERR0R/blocky"
+    }
+  ],
   "packageRules": [
     {
       "matchDatasources": ["npm"],

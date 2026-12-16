@@ -252,8 +252,9 @@ The header scan covers only recognizable declarations near the start of Go, C
 and assembly files; it cannot detect every license obligation and does not
 replace legal review.
 
-The repository license applies only to original content and does not replace
-third-party terms. Firmware and binary-only components need particular review.
+The repository license applies only to original content and does not restrict
+rights granted by third-party licenses. Firmware and binary-only components need
+particular review.
 
 Published releases submit their image SBOM to GitHub's dependency graph for
 Dependabot alerts in supported ecosystems. Alerts do not cover every component.

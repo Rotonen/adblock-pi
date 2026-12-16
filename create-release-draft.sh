@@ -65,7 +65,9 @@ actual="$(gh release view "$version" --repo "$GITHUB_REPOSITORY" --json isDraft,
     end' | LC_ALL=C sort)"
 [ "$actual" = "$expected" ] || { echo "error: uploaded assets do not match" >&2; exit 1; }
 
+notes="Built from $GITHUB_SHA. Third-party components have their own licenses;"
+notes="$notes corresponding sources and notices are attached."
 gh release edit "$version" --repo "$GITHUB_REPOSITORY" --draft=false --latest=true --title "$version" \
-  --notes "Built from $GITHUB_SHA. Corresponding sources and third-party notices are included in the release assets."
+  --notes "$notes"
 echo "tag=$version" >> "$GITHUB_OUTPUT"
 echo "==> Published $version"

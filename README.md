@@ -56,6 +56,12 @@ their checksums, and produces a timestamped `.img.xz` and checksum. Existing
 images are not overwritten. Builds use `/var/tmp/adblock-pi`; a second build
 exits if one is already running.
 
+To inspect a finished image without modifying it:
+
+```sh
+sudo bash tests/test-image.sh /path/to/image.img.xz
+```
+
 ### macOS
 
 A [Podman][podman] machine provides a Linux VM. Create one with

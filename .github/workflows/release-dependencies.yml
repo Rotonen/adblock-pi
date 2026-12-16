@@ -1,0 +1,63 @@
+name: release-dependencies
+
+"on":
+  release:
+    types: [published]
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  submit:
+    runs-on: ubuntu-slim
+    steps:
+      - name: Download release SBOM
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name }}
+        run: |
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = false
+          mkdir "$RUNNER_TEMP/sbom"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*.img.xz.spdx.json' --dir "$RUNNER_TEMP/sbom"
+          set -- "$RUNNER_TEMP"/sbom/*.img.xz.spdx.json
+          test "$#" -eq 1
+          test -f "$1"
+          mv "$1" "$RUNNER_TEMP/image.spdx.json"
+          sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
+        id: syft
+      - name: Submit image dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYFT: ${{ steps.syft.outputs.cmd }}
+          SYFT_CHECK_FOR_APP_UPDATE: "false"
+          SHA: ${{ steps.release.outputs.sha }}
+        run: |
+          "$SYFT" convert "$RUNNER_TEMP/image.spdx.json" -o "github-json=$RUNNER_TEMP/dependencies.json"
+          jq --slurpfile sbom "$RUNNER_TEMP/image.spdx.json" --arg sha "$SHA" --arg id "$GITHUB_RUN_ID" '
+            .job = {id: $id, correlator: "released-image"} |
+            .sha = $sha |
+            .ref = "refs/heads/main" |
+            .scanned = $sbom[0].creationInfo.created |
+            .detector = {
+              name: "syft",
+              version: ([$sbom[0].creationInfo.creators[] | select(startswith("Tool: syft-")) |
+                ltrimstr("Tool: syft-")] | first // error("missing Syft version")),
+              url: "https://github.com/anchore/syft"
+            } |
+            .manifests = (.manifests | to_entries |
+              if length == 1 then
+                {"image.spdx.json": (.[0].value | .name = "image.spdx.json" |
+                  .file = {source_location: "versions.txt"})}
+              else error("expected one manifest") end)
+          ' "$RUNNER_TEMP/dependencies.json" > "$RUNNER_TEMP/snapshot.json"
+          gh api "repos/$GITHUB_REPOSITORY/dependency-graph/snapshots" \
+            --input "$RUNNER_TEMP/snapshot.json" | jq -e '.result == "SUCCESS" or .result == "ACCEPTED"'

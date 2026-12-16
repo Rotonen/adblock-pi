@@ -31,3 +31,57 @@ jobs:
           test "$#" -eq 1
           test -f "$1"
           sudo bash "$GITHUB_WORKSPACE/tests/test-image.sh" "$1"
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+      - name: Collect and test image sources
+        run: |
+          cd "$RUNNER_TEMP/image"
+          set -- ./*.img.xz
+          sudo env GOTOOLCHAIN=local bash "$GITHUB_WORKSPACE/generate-sources.sh" "$1" "$(command -v go)"
+          tar -tJf "$1.sources.tar.xz" > /dev/null
+          sha256sum "$1.sources.tar.xz" > "$1.sources.tar.xz.sha256"
+      - name: Read Syft version
+        id: versions
+        run: |
+          source versions.txt
+          echo "syft=$SYFT_VERSION" >> "$GITHUB_OUTPUT"
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
+        id: syft
+        with:
+          syft-version: ${{ steps.versions.outputs.syft }}
+      - name: Generate and check image SBOM
+        env:
+          SYFT: ${{ steps.syft.outputs.cmd }}
+          SYFT_CHECK_FOR_APP_UPDATE: "false"
+        run: |
+          cd "$RUNNER_TEMP/image"
+          set -- ./*.img.xz
+          sudo --preserve-env=SYFT_CHECK_FOR_APP_UPDATE bash "$GITHUB_WORKSPACE/generate-sbom.sh" "$1" "$SYFT"
+          source "$GITHUB_WORKSPACE/versions.txt"
+          jq -e --arg version "$BLOCKY_VER" '
+            .spdxVersion == "SPDX-2.3" and
+            any(.packages[]; .name == "raspi-firmware") and
+            any(.packages[]; .name == "github.com/0xERR0R/blocky" and .versionInfo == $version) and
+            any(.packages[]; .name != "github.com/0xERR0R/blocky" and
+              ((.sourceInfo // "") | contains("/usr/local/bin/blocky")))
+          ' "$1.spdx.json" > /dev/null
+          sha256sum "$1.spdx.json" > "$1.spdx.json.sha256"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: image-sbom
+          path: |
+            ${{ runner.temp }}/image/*.img.xz.sha256
+            ${{ runner.temp }}/image/*.img.xz.spdx.json
+            ${{ runner.temp }}/image/*.img.xz.spdx.json.sha256
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: image-sources
+          path: |
+            ${{ runner.temp }}/image/*.img.xz.sources.tar.xz
+            ${{ runner.temp }}/image/*.img.xz.sources.tar.xz.sha256
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

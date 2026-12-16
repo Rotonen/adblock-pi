@@ -63,7 +63,7 @@ for file in "$image" "$image.spdx.json" "$image.sources.tar.xz" "$image.licenses
   sha256sum "$file" > "$file.sha256"
 done
 
-run() { bash "$ROOT/create-release-draft.sh" "$WORK/assets"; }
+run() { bash "$ROOT/publish-release.sh" "$WORK/assets"; }
 reset_state() { rm -f "$STATE/calls" "$STATE/created" "$STATE/ready" "$STATE/release.json" "$STATE/output"; }
 
 run
@@ -100,4 +100,4 @@ reset_state
 rm "$image.spdx.json"
 run && { echo "missing asset was ignored" >&2; exit 1; }
 [ ! -e "$STATE/calls" ]
-echo "Release draft tests passed"
+echo "Release publication tests passed"

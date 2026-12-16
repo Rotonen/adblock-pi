@@ -1,0 +1,25 @@
+name: image-build
+
+"on":
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  image-build:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nftables qemu-user-binfmt
+      - name: Build image
+        run: |
+          mkdir -p "$RUNNER_TEMP/image"
+          sudo bash build.sh "$RUNNER_TEMP/image"
+      - name: Verify checksum
+        run: |
+          cd "$RUNNER_TEMP/image"
+          sha256sum --check ./*.sha256

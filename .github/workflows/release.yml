@@ -8,7 +8,12 @@ name: release
     paths:
       - .github/workflows/release.yml
       - .github/workflows/image-build.yml
+      - .github/workflows/release-dependencies.yml
       - create-release-draft.sh
+      - generate-sources.sh
+      - license-policy.py
+      - license-policy.json
+      - tests/test-license-policy.py
       - tests/test-release-draft.sh
 
 permissions:
@@ -26,6 +31,8 @@ jobs:
           exit 1
       - name: Test release draft creation
         run: bash tests/test-release-draft.sh
+      - name: Test license policy
+        run: python3 tests/test-license-policy.py
 
   build:
     needs: check
@@ -46,6 +53,8 @@ jobs:
     concurrency:
       group: release-draft
       queue: max
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
@@ -53,7 +62,22 @@ jobs:
           pattern: image*
           path: ${{ runner.temp }}/release
           merge-multiple: true
-      - name: Create draft release
+      - name: Check reviewed license evidence
+        run: |
+          set -- "$RUNNER_TEMP"/release/*.img.xz.licenses.json
+          test "$#" -eq 1
+          test -f "$1"
+          python3 license-policy.py check license-policy.json "$1"
+      - name: Publish release
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash create-release-draft.sh "$RUNNER_TEMP/release"
+
+  dependencies:
+    needs: draft
+    uses: ./.github/workflows/release-dependencies.yml
+    permissions:
+      contents: write
+    with:
+      tag: ${{ needs.draft.outputs.tag }}

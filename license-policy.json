@@ -1,0 +1,2671 @@
+{
+  "schema": 1,
+  "approved": true,
+  "evidence": {
+    "deb:adduser": {
+      "copyright": "46a62796c410dd88c0df99066519127a29ddca803078f7a8554fc779c30101bb"
+    },
+    "deb:alsa-utils": {
+      "copyright": "0a609c0ef2f6ebc7a73169dac66b11d736430ce2971bb7818ecd8b7e0a9afb17"
+    },
+    "deb:apt": {
+      "copyright": "77ab918ade9bce20b07524572fc8eab3f8c0cab4d246f282043892aaa9538803"
+    },
+    "deb:base-files": {
+      "copyright": "c84c664bce3a83eaa327bb9e354c0df588bc535b5e95474aab7ca3cce74937cd"
+    },
+    "deb:base-passwd": {
+      "copyright": "0f1cde79bd80a75f9029ae9a8c252b642223027ef36f6989c63a8230aae576a7"
+    },
+    "deb:bash": {
+      "copyright": "06319d84c3e5ed096036f6a9310a030c7e84e50dff2b8a6792285c83ec0ada73"
+    },
+    "deb:bsdextrautils": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:bsdutils": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:ca-certificates": {
+      "copyright": "e85e1bcad3a915dc7e6f41412bc5bdeba275cadd817896ea0451f2140a93967c"
+    },
+    "deb:coreutils": {
+      "copyright": "3a63d4b11a7ba4c1c17175072ea28e07b0f80c7bc1ca042b27431fe65a14755b"
+    },
+    "deb:cpio": {
+      "copyright": "c6a43a1599ea98a98293f4aead057c5e37cabdb623c8c804902ac7d25e060297"
+    },
+    "deb:dash": {
+      "copyright": "d98c53f281321baad38164aa9ae6e368a9253be6ec51bd26a759b5e72b326f4a"
+    },
+    "deb:dbus": {
+      "copyright": "f5fd0bfcceb21f4c23a517368abcbfe8a4c1cfb3b521757b50fae4898840fe35"
+    },
+    "deb:dbus-bin": {
+      "copyright": "f5fd0bfcceb21f4c23a517368abcbfe8a4c1cfb3b521757b50fae4898840fe35"
+    },
+    "deb:dbus-daemon": {
+      "copyright": "f5fd0bfcceb21f4c23a517368abcbfe8a4c1cfb3b521757b50fae4898840fe35"
+    },
+    "deb:dbus-session-bus-common": {
+      "copyright": "f5fd0bfcceb21f4c23a517368abcbfe8a4c1cfb3b521757b50fae4898840fe35"
+    },
+    "deb:dbus-system-bus-common": {
+      "copyright": "f5fd0bfcceb21f4c23a517368abcbfe8a4c1cfb3b521757b50fae4898840fe35"
+    },
+    "deb:dconf-cli": {
+      "copyright": "a9d427b6a6e5cb665da3b4115039750c9d1092f558d6dee391d20800fb5c850e"
+    },
+    "deb:debconf": {
+      "copyright": "57163c71bd8a5289660892827dd0dfaa7fef47f89deedc9dc6711ced7d0a28d7"
+    },
+    "deb:debian-archive-keyring": {
+      "copyright": "8f918c0bebd1454a084698a95c09d9a03cec8453dad1fc6eab9e6427da9d33a9"
+    },
+    "deb:debianutils": {
+      "copyright": "aeb68ea374f488431b8963df24f05482692edfa70d7556d7e528dd06d255461c"
+    },
+    "deb:diffutils": {
+      "copyright": "ac6fcf18142bab7569188ae75b204a9e1c73c050c0f9467adaf080759e516123"
+    },
+    "deb:distro-info-data": {
+      "copyright": "e35d07d62f83999bf3d16c6b0d4d6b21e98254f48796084f1cfdd49a762473df"
+    },
+    "deb:dmsetup": {
+      "copyright": "85275778bfeeb4461375e42feb6a52343e521286ef7ba073e98a37a8c6f5143c"
+    },
+    "deb:dosfstools": {
+      "copyright": "e97b0b837a88c06b64986e8d5856bc5f208cca28ee9a0f8225ed0ffa8a049b1c"
+    },
+    "deb:dpkg": {
+      "copyright": "3376ec6f7bebf6b1e55da9d5dc591c73e752b45dccb0488e8365d2cf216a1746"
+    },
+    "deb:dracut-install": {
+      "copyright": "78e3e8ab6c2601297026d1d67e017c34932d109910f659bac1a94c3958ce5c8d"
+    },
+    "deb:e2fsprogs": {
+      "copyright": "2041b5febdc110151ca3372d01b16b85dda1888e33f3f60fce0f59940eed7d19"
+    },
+    "deb:fdisk": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:findutils": {
+      "copyright": "f51541fbdfe15c01cd3fd3a06ad3b74478902d36a958d95b1756434979d97ed5"
+    },
+    "deb:gcc-14-base:arm64": {
+      "copyright": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "deb:gettext-base": {
+      "copyright": "520038c2d0a990ba26f5216348f2e65bd5134f6608b853fd7a61d855749f1dd4"
+    },
+    "deb:grep": {
+      "copyright": "42d9b4d610396b1e8d1303dcb9487af3f5a2d2709623cf03a04cf76acdf6c5e3"
+    },
+    "deb:gzip": {
+      "copyright": "02c197fa26ad056ed2382bb8c3e6323d47edfda4539f727b4ab3f4dbf64ac413"
+    },
+    "deb:hostname": {
+      "copyright": "94189fc5a9a7b7224d96e1a0cfdfe9be0df2018b04bf21d591627ab96b30cad1"
+    },
+    "deb:init": {
+      "copyright": "7534601cc4fa513804d16490359f5831e7b6a1212da3bbf948bebdd4c8799783"
+    },
+    "deb:init-system-helpers": {
+      "copyright": "7534601cc4fa513804d16490359f5831e7b6a1212da3bbf948bebdd4c8799783"
+    },
+    "deb:initramfs-tools": {
+      "copyright": "9a51427cff4993449b9999c7ee0ba32d6c22c6d454b6bde8bd176d5034fd32e9"
+    },
+    "deb:initramfs-tools-bin": {
+      "copyright": "9a51427cff4993449b9999c7ee0ba32d6c22c6d454b6bde8bd176d5034fd32e9"
+    },
+    "deb:initramfs-tools-core": {
+      "copyright": "9a51427cff4993449b9999c7ee0ba32d6c22c6d454b6bde8bd176d5034fd32e9"
+    },
+    "deb:klibc-utils": {
+      "copyright": "d0f580bd7629b15b6bb1b36468b51182545a8002612a030fca39fec2e3203707"
+    },
+    "deb:kmod": {
+      "copyright": "86ed604b818ec1e47ad0e364b6261b8a11e2544af6f833c625dcf2311c1c8f13"
+    },
+    "deb:libacl1:arm64": {
+      "copyright": "9a2dfb4a5abc7e84be2cc41f1089be665519c9409549296f6c19de57ab1d37c2"
+    },
+    "deb:libapparmor1:arm64": {
+      "copyright": "52b7cf37d674ca47296cf6270a95ecda0ecbef976cc090d702acbd741e36b3b4"
+    },
+    "deb:libapt-pkg7.0:arm64": {
+      "copyright": "77ab918ade9bce20b07524572fc8eab3f8c0cab4d246f282043892aaa9538803"
+    },
+    "deb:libasound2-data": {
+      "copyright": "28615d5f059d212259b6a82f6326daf8753349df8dfbdcd108310460ed2ec04f"
+    },
+    "deb:libasound2t64:arm64": {
+      "copyright": "28615d5f059d212259b6a82f6326daf8753349df8dfbdcd108310460ed2ec04f"
+    },
+    "deb:libatomic1:arm64": {
+      "copyright": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "deb:libatopology2t64:arm64": {
+      "copyright": "28615d5f059d212259b6a82f6326daf8753349df8dfbdcd108310460ed2ec04f"
+    },
+    "deb:libattr1:arm64": {
+      "copyright": "0cbec745d85ea775450b2d54fac55277197f429e52d611f72852ed420450620e"
+    },
+    "deb:libaudit-common": {
+      "copyright": "6c7011e93f643b112c4cc3622131e28a30477afad6c4f5efe466b13aa7f603cc"
+    },
+    "deb:libaudit1:arm64": {
+      "copyright": "6c7011e93f643b112c4cc3622131e28a30477afad6c4f5efe466b13aa7f603cc"
+    },
+    "deb:libblkid1:arm64": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:libbsd0:arm64": {
+      "copyright": "47eaa031b1741a33a93e7cc8909bfe153acaec7ddff12e4dc7377d0e2ec10e91"
+    },
+    "deb:libbz2-1.0:arm64": {
+      "copyright": "832ed535ff3c3d025a8d2348eb1b697b89addcf2eaadbc17650262040b9145e2"
+    },
+    "deb:libc-bin": {
+      "copyright": "f5788886720a2605a946e81d571e6c8162b09f58d2e2ceb8d36e5768fccd850d"
+    },
+    "deb:libc6:arm64": {
+      "copyright": "f5788886720a2605a946e81d571e6c8162b09f58d2e2ceb8d36e5768fccd850d"
+    },
+    "deb:libcap-ng0:arm64": {
+      "copyright": "567997de097e3738564c90e6fe13343b2daae21a7926d6fb161df41322c1840b"
+    },
+    "deb:libcap2:arm64": {
+      "copyright": "04f9fb974e10f6ca0cd226811f72b3855f8383daad0e5de7adac8d5b0b7796c3"
+    },
+    "deb:libcom-err2:arm64": {
+      "copyright": "2041b5febdc110151ca3372d01b16b85dda1888e33f3f60fce0f59940eed7d19"
+    },
+    "deb:libcrypt1:arm64": {
+      "copyright": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16"
+    },
+    "deb:libdb5.3t64:arm64": {
+      "copyright": "8b53da37d73289d9df7317b3a2dbe16491f1fa9fec8b77b86d69704b40ce2c26"
+    },
+    "deb:libdbus-1-3:arm64": {
+      "copyright": "f5fd0bfcceb21f4c23a517368abcbfe8a4c1cfb3b521757b50fae4898840fe35"
+    },
+    "deb:libdconf1:arm64": {
+      "copyright": "a9d427b6a6e5cb665da3b4115039750c9d1092f558d6dee391d20800fb5c850e"
+    },
+    "deb:libdebconfclient0:arm64": {
+      "copyright": "cf63099896d1c0f6529c41b8d95738e6fea342ffba609187d339c4f38ce36ecc"
+    },
+    "deb:libdevmapper1.02.1:arm64": {
+      "copyright": "85275778bfeeb4461375e42feb6a52343e521286ef7ba073e98a37a8c6f5143c"
+    },
+    "deb:libedit2:arm64": {
+      "copyright": "2b53671050f6319be6fcdcafa434e8ccb8af629359b4afc83185867204f3927d"
+    },
+    "deb:libexpat1:arm64": {
+      "copyright": "60919fe1a156395ff14511bb6ff79756c50ade2fff59ac60c9bae1d8a7fe6292"
+    },
+    "deb:libext2fs2t64:arm64": {
+      "copyright": "2041b5febdc110151ca3372d01b16b85dda1888e33f3f60fce0f59940eed7d19"
+    },
+    "deb:libfdisk1:arm64": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:libffi8:arm64": {
+      "copyright": "25ee86cfccc2b7eb9a156a127f1e1b38c46c231f516ff201912223eaf62ee186"
+    },
+    "deb:libfftw3-single3:arm64": {
+      "copyright": "8da846cb9e375187ccee28953159c233ba788ec1e74b2089a63c27e75f5795d3"
+    },
+    "deb:libgcc-s1:arm64": {
+      "copyright": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "deb:libglib2.0-0t64:arm64": {
+      "copyright": "b9fe78c8a0720c051c9ac8e8c6f25663b54f228e501d24fc0ba89c66cec7f7c1"
+    },
+    "deb:libgmp10:arm64": {
+      "copyright": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601"
+    },
+    "deb:libgomp1:arm64": {
+      "copyright": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "deb:libgpiolib0:arm64": {
+      "copyright": "78655fe96fc3a30a9d538ec209a597077aa2342a134c2dc1d5217f39763a65be"
+    },
+    "deb:libhogweed6t64:arm64": {
+      "copyright": "344396197142cd506468b20029ea5722d507c980129bb3db4af02424ed6f39c6"
+    },
+    "deb:libjansson4:arm64": {
+      "copyright": "29347e2528ab31d20e8582b09aa89cd878d306c59a273541141c9aede1903cb8"
+    },
+    "deb:libklibc:arm64": {
+      "copyright": "d0f580bd7629b15b6bb1b36468b51182545a8002612a030fca39fec2e3203707"
+    },
+    "deb:libkmod2:arm64": {
+      "copyright": "86ed604b818ec1e47ad0e364b6261b8a11e2544af6f833c625dcf2311c1c8f13"
+    },
+    "deb:liblastlog2-2:arm64": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:liblz4-1:arm64": {
+      "copyright": "8dce0cb8c5a4486e4aac00466e4dd4b0b5b28d70efe3b3256ea4594099a8509c"
+    },
+    "deb:liblzma5:arm64": {
+      "copyright": "d755588e2d89d7845d0d4e718ac45d49ae9fc53cec4540af105963c20598f9d7"
+    },
+    "deb:libmd0:arm64": {
+      "copyright": "4365ef6255ad553fce69dd4bc0e093472c5d0e41b8ea493a545cc926ce171aa6"
+    },
+    "deb:libmnl0:arm64": {
+      "copyright": "9fff1fa73055f485adf40e4e9138f73a9b61bafed5d62e64284503dcaef280da"
+    },
+    "deb:libmount1:arm64": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:libncurses6:arm64": {
+      "copyright": "f838d6048fbc59356b7e56c207a7cb32dc6bf4adea95514a002596bde8f6e1e7"
+    },
+    "deb:libncursesw6:arm64": {
+      "copyright": "f838d6048fbc59356b7e56c207a7cb32dc6bf4adea95514a002596bde8f6e1e7"
+    },
+    "deb:libnettle8t64:arm64": {
+      "copyright": "344396197142cd506468b20029ea5722d507c980129bb3db4af02424ed6f39c6"
+    },
+    "deb:libnewt0.52:arm64": {
+      "copyright": "ccb582abd7b511b64b011726587d0c934374c4e0cdb5d67b8809190434006305"
+    },
+    "deb:libnftables1:arm64": {
+      "copyright": "ede1a9831433483bf9ce57f46af958ff7591799aff8fdff1368a8a4cf2323996"
+    },
+    "deb:libnftnl11:arm64": {
+      "copyright": "04504e56793a5499dbb92a072196d2c4f6cc70e8514747543df19774e46bcc6c"
+    },
+    "deb:libossp-uuid16:arm64": {
+      "copyright": "96c73c2b00e0322a505bda0d754090d50a18852c829ecbe87b6de171bd5ba728"
+    },
+    "deb:libpam-modules-bin": {
+      "copyright": "6b11ef9ab5429d9618cc72e8dfd4efefde363165ef174be0549918e0c44f5dcb"
+    },
+    "deb:libpam-modules:arm64": {
+      "copyright": "6b11ef9ab5429d9618cc72e8dfd4efefde363165ef174be0549918e0c44f5dcb"
+    },
+    "deb:libpam-runtime": {
+      "copyright": "6b11ef9ab5429d9618cc72e8dfd4efefde363165ef174be0549918e0c44f5dcb"
+    },
+    "deb:libpam0g:arm64": {
+      "copyright": "6b11ef9ab5429d9618cc72e8dfd4efefde363165ef174be0549918e0c44f5dcb"
+    },
+    "deb:libparted2t64:arm64": {
+      "copyright": "0fb2e32455d5c2812c0b08535b695d2905648b9e82837040c0d1095da7934a47"
+    },
+    "deb:libpcre2-8-0:arm64": {
+      "copyright": "e915cde4251f96ec6af107ecd2e194440a4e69440893b0c982802f8a1e4ae40a"
+    },
+    "deb:libpopt0:arm64": {
+      "copyright": "d4df144f2f9da9165a60e67c5f3f8cfcbacafdcfb96adcdee5d6717baa2d4a81"
+    },
+    "deb:libproc2-0:arm64": {
+      "copyright": "90a66617c36d83068b52bbb77cbfef1234f526bfa287156d9d05f7df4d339539"
+    },
+    "deb:libpython3-stdlib:arm64": {
+      "copyright": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d"
+    },
+    "deb:libpython3.13-minimal:arm64": {
+      "copyright": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+    },
+    "deb:libpython3.13-stdlib:arm64": {
+      "copyright": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+    },
+    "deb:libreadline8t64:arm64": {
+      "copyright": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866"
+    },
+    "deb:libsamplerate0:arm64": {
+      "copyright": "870b641e1bbc7459889f632a691d410e8be634cdd1d33e187b27bcbb2290ea73"
+    },
+    "deb:libseccomp2:arm64": {
+      "copyright": "6da0653a365b80ab31478dbfe9e7c358e80d58b6d2b52b4e16b4dbb42d7d9f5c"
+    },
+    "deb:libselinux1:arm64": {
+      "copyright": "864f1bb189f609075d580b8c4aada16d85a44546884f1687989e1cacc8c56751"
+    },
+    "deb:libsemanage-common": {
+      "copyright": "fe5876a94047cafbeb8b164fd98304912d94b6028e19415f08b7a8a2f90645fe"
+    },
+    "deb:libsemanage2:arm64": {
+      "copyright": "fe5876a94047cafbeb8b164fd98304912d94b6028e19415f08b7a8a2f90645fe"
+    },
+    "deb:libsepol2:arm64": {
+      "copyright": "78d2a34606a0302057ec499a3b3c07bcbc43ca334064ce4c80891a0f69c8f6c6"
+    },
+    "deb:libslang2:arm64": {
+      "copyright": "4dd1b22c5be50fb61c6722022392d6259fdcd3e0f9e5d2e16d8fa7cf4bdaf3e0"
+    },
+    "deb:libsmartcols1:arm64": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:libsqlite3-0:arm64": {
+      "copyright": "7b1679aaa97e6e49ec12460eefa85a82b432053bc468dd89dbdb50f2326589f3"
+    },
+    "deb:libss2:arm64": {
+      "copyright": "2041b5febdc110151ca3372d01b16b85dda1888e33f3f60fce0f59940eed7d19"
+    },
+    "deb:libssl3t64:arm64": {
+      "copyright": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    "deb:libstdc++6:arm64": {
+      "copyright": "20390f8a6f3b1e4d7cb45dd8652dabb259bbef688cbad839bcdb0b9ba7252f79"
+    },
+    "deb:libsystemd-shared:arm64": {
+      "copyright": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    "deb:libsystemd0:arm64": {
+      "copyright": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    "deb:libtext-charwidth-perl:arm64": {
+      "copyright": "a8b977da6e759fe80e5669f3624394b989f5693976a44c71d661ff00de081885"
+    },
+    "deb:libtext-wrapi18n-perl": {
+      "copyright": "04670c33e3250932ba698b12e609fe6a7c7eb847c2fa5d05baaf2782e5935375"
+    },
+    "deb:libtinfo6:arm64": {
+      "copyright": "f838d6048fbc59356b7e56c207a7cb32dc6bf4adea95514a002596bde8f6e1e7"
+    },
+    "deb:libudev1:arm64": {
+      "copyright": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    "deb:libuuid1:arm64": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:libxtables12:arm64": {
+      "copyright": "1f222344466008db3d978986ddf49e088473c807073d5d36a0d0768c54effd95"
+    },
+    "deb:libxxhash0:arm64": {
+      "copyright": "81affefe3047c8a88a9e4c94c8c698f51a7e0787e75b58e901bf1f8fcd433f58"
+    },
+    "deb:libzstd1:arm64": {
+      "copyright": "5cec9fef4d3fa7e0371fbef4ec3fc416e0105dc2a9922117f84e825cb11f50f8"
+    },
+    "deb:linux-base": {
+      "copyright": "1f2e4a8e9b20deda1a26a81b84421837b05d6fa056f6ee9017ab5e6bdadecf9b"
+    },
+    "deb:linux-base-6.18.65+rpt-rpi-v8": {
+      "copyright": "d02abb70a124b5d8fa524fb861004373aded3ae51bc9f04bd3c8096d0eb5ef62"
+    },
+    "deb:linux-base-rpi-v8": {
+      "copyright": "d02abb70a124b5d8fa524fb861004373aded3ae51bc9f04bd3c8096d0eb5ef62"
+    },
+    "deb:linux-image-6.18.65+rpt-rpi-v8": {
+      "copyright": "d02abb70a124b5d8fa524fb861004373aded3ae51bc9f04bd3c8096d0eb5ef62"
+    },
+    "deb:linux-image-rpi-v8": {
+      "copyright": "d02abb70a124b5d8fa524fb861004373aded3ae51bc9f04bd3c8096d0eb5ef62"
+    },
+    "deb:login": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:login.defs": {
+      "copyright": "305494b6f5f6bb65ead9160077d4fdf45ccdf06de7c958ff96f27a632b8729a3"
+    },
+    "deb:logsave": {
+      "copyright": "2041b5febdc110151ca3372d01b16b85dda1888e33f3f60fce0f59940eed7d19"
+    },
+    "deb:lsb-release": {
+      "copyright": "281c08689e01c34bd697c2b1def24a90bc165952b8db04e740164bf0bc8db106"
+    },
+    "deb:mawk": {
+      "copyright": "f6b94f461b09398ef192207356d89d7bf59833fe03082a14b910b3c740f2a318"
+    },
+    "deb:media-types": {
+      "copyright": "5ded7c53199b6a1d089b0b7e231d77e5c84081c7156b372b3f11ad9c1c2c5cc7"
+    },
+    "deb:mount": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:ncurses-base": {
+      "copyright": "f838d6048fbc59356b7e56c207a7cb32dc6bf4adea95514a002596bde8f6e1e7"
+    },
+    "deb:ncurses-bin": {
+      "copyright": "f838d6048fbc59356b7e56c207a7cb32dc6bf4adea95514a002596bde8f6e1e7"
+    },
+    "deb:netbase": {
+      "copyright": "795b66147ea5ad692991caa7008ece551fb0fa88b9c53656223bd1518dc58ab2"
+    },
+    "deb:nftables": {
+      "copyright": "ede1a9831433483bf9ce57f46af958ff7591799aff8fdff1368a8a4cf2323996"
+    },
+    "deb:openssl": {
+      "copyright": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    "deb:openssl-provider-legacy": {
+      "copyright": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35"
+    },
+    "deb:parted": {
+      "copyright": "0fb2e32455d5c2812c0b08535b695d2905648b9e82837040c0d1095da7934a47"
+    },
+    "deb:passwd": {
+      "copyright": "305494b6f5f6bb65ead9160077d4fdf45ccdf06de7c958ff96f27a632b8729a3"
+    },
+    "deb:perl-base": {
+      "copyright": "8adf04cb72ca0719dee8fdb8d711768548d10373905eac21e8a640881c230257"
+    },
+    "deb:procps": {
+      "copyright": "90a66617c36d83068b52bbb77cbfef1234f526bfa287156d9d05f7df4d339539"
+    },
+    "deb:psmisc": {
+      "copyright": "3982fcc4028d354adb33086d8f39401e03e7fdbe9f1d41dbd9d46d0499ab3ac2"
+    },
+    "deb:python-apt-common": {
+      "copyright": "f8054a37ca31a383d6a6c51a3ccf2f1ea7d3b52350a5e9142ea7e900da4b3186"
+    },
+    "deb:python3": {
+      "copyright": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d"
+    },
+    "deb:python3-apt": {
+      "copyright": "f8054a37ca31a383d6a6c51a3ccf2f1ea7d3b52350a5e9142ea7e900da4b3186"
+    },
+    "deb:python3-dbus": {
+      "copyright": "4cade2f33b4f1671622d128f12f408f7e709fe65fe2f3b753b21b6d517904870"
+    },
+    "deb:python3-distro-info": {
+      "copyright": "fb9a7a338d39dd6c4495ca659f6427bf87fecc5def34805dd8b0ba1650e03cff"
+    },
+    "deb:python3-minimal": {
+      "copyright": "5b274dbb44b28a54b795b9471c07ab045054d6b8a86273cb9feb632b6fd2760d"
+    },
+    "deb:python3.13": {
+      "copyright": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+    },
+    "deb:python3.13-minimal": {
+      "copyright": "f1cbf908e1daa8789b389fdcf17811ed36b675d736b39a103591399861350382"
+    },
+    "deb:raspberrypi-archive-keyring": {
+      "copyright": "8f918c0bebd1454a084698a95c09d9a03cec8453dad1fc6eab9e6427da9d33a9"
+    },
+    "deb:raspberrypi-sys-mods": {
+      "copyright": "05c0a1daf1a0980a65e6488e1df1e50081aa3e0ad97e02b98558c6c5db9b1cfc"
+    },
+    "deb:raspi-config": {
+      "copyright": "97d59b9ebd3aae0149a456c41f5c52a0e74f75702615189811c3e1a35a0b8f55"
+    },
+    "deb:raspi-config-core": {
+      "copyright": "97d59b9ebd3aae0149a456c41f5c52a0e74f75702615189811c3e1a35a0b8f55"
+    },
+    "deb:raspi-firmware": {
+      "copyright": "f283a84ac2f91162a71352be96a52db01c0a8cede3895cd12982972402d177dc"
+    },
+    "deb:raspi-utils-core": {
+      "copyright": "78655fe96fc3a30a9d538ec209a597077aa2342a134c2dc1d5217f39763a65be"
+    },
+    "deb:readline-common": {
+      "copyright": "854c6f5f249a109a913e1e58528445c4fec96f063ae8ba496bfb2b460bcc6866"
+    },
+    "deb:rsync": {
+      "copyright": "33a819986929079808c4e85cde279d7f980cbf6e70951cc376f022e8c279159a"
+    },
+    "deb:sed": {
+      "copyright": "719320e425e8e6da53a55e0fcfa2f2ed9b1332cea16abd65321bd651b2a88568"
+    },
+    "deb:sensible-utils": {
+      "copyright": "cedd6fcbc166321e6792b0161dd387d9ad4de72aa1e8fd4ec6da9f252dba2543"
+    },
+    "deb:sqv": {
+      "copyright": "b7ae2cde83ad585eae83cded853d125b034fcef480f6c4cee6d9ddd63327181a"
+    },
+    "deb:systemd": {
+      "copyright": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    "deb:systemd-resolved": {
+      "copyright": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    "deb:systemd-sysv": {
+      "copyright": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    "deb:systemd-timesyncd": {
+      "copyright": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    "deb:sysvinit-utils": {
+      "copyright": "53c7ef3839f64b24cc25a0937d11ce228517a48be0cc794f0d67b7e209b2a9ba"
+    },
+    "deb:tar": {
+      "copyright": "a0a44d41b2a045eb5946a8952487151cfa6ff0cd080bbf4b2eec220751d23024"
+    },
+    "deb:tzdata": {
+      "copyright": "cb61132bc0fc7b26ef5a82ee18b2fb644a1362f4f286ed980ff22e408471f59a"
+    },
+    "deb:ucf": {
+      "copyright": "b14f660653d37c8bf828ded913e517e2833e4e3d4dc3ae39d4e31038656040cd"
+    },
+    "deb:udev": {
+      "copyright": "a79e4b379cabbd960bb44f6cc1a069081a3778c59a25ee529b68df5a2cb7d27d"
+    },
+    "deb:unattended-upgrades": {
+      "copyright": "a165483340a60ca6184b53b77c431870d06142b8b142966dfc8493f606853d4c"
+    },
+    "deb:util-linux": {
+      "copyright": "56b67e2eb8bac5a15d91e261d558d73f1f029113cced229753138194997366b6"
+    },
+    "deb:uuid": {
+      "copyright": "96c73c2b00e0322a505bda0d754090d50a18852c829ecbe87b6de171bd5ba728"
+    },
+    "deb:whiptail": {
+      "copyright": "ccb582abd7b511b64b011726587d0c934374c4e0cdb5d67b8809190434006305"
+    },
+    "deb:xz-utils": {
+      "copyright": "d755588e2d89d7845d0d4e718ac45d49ae9fc53cec4540af105963c20598f9d7"
+    },
+    "deb:zlib1g:arm64": {
+      "copyright": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6"
+    },
+    "deb:zstd": {
+      "copyright": "5cec9fef4d3fa7e0371fbef4ec3fc416e0105dc2a9922117f84e825cb11f50f8"
+    },
+    "go:filippo.io/edwards25519": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+        }
+      ],
+      "source_headers": "2dfef5351e95280b0ddaaafd1d2eae9ef68f4f143a8255be85b551f4aaf5e604"
+    },
+    "go:github.com/0xERR0R/blocky": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/0xERR0R/expiration-cache": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/Masterminds/semver/v3": {
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "2db9097f7b3750c1c9426996d21fe443d339131fb758c2167d2d5fabe8e6cbf9"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/ThinkChaos/parcour": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/apapsch/go-jsonmerge/v2": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "80c0c1f258e2364312f46c5f6dc1a6ced27593f889d2146369e0b1ae033ecff6"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/asaskevich/EventBus": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "55f0c0643f4c9a196085a80a0778d94a48a64a0bf965e38571a76fccd8b985b3"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/avast/retry-go/v5": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "2fc9e8c374cacc9c0e0c7214911cc2f90f1ade45af2cef646460de278042d930"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/beorn7/perks": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "0db7c9ebb3717e526f34f87dd1ee8bc77d36846e29cb0cec9246f7138fbe962b"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/breml/rootcerts": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "eb859a2136434be345ac1a5b73d42111e729059423b5006986bddb92be192c24"
+        },
+        {
+          "path": "LICENSE.certificates",
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/cespare/xxhash/v2": {
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "f566a9f97bacdaf00d9f21dd991e81dc11201c4e016c86b470799429a1c9a79c"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/creasty/defaults": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "d3643168484d9cfebc76129ae6ed22605035cab9d6308b069caeb025f5870fcb"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/dnstap/golang-dnstap": {
+      "notices": [
+        {
+          "path": "COPYRIGHT",
+          "sha256": "4d0628a727e8695bd44ec70080a74cc4255c32674164632659104b387f52543c"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "dnstap.pb/LICENSE",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        }
+      ],
+      "source_headers": "3eaee4346f8dfb86e695691418576821d11831966302379098615088d2d80474"
+    },
+    "go:github.com/dustin/go-humanize": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "a973b4498c13eb74baa2a8e5c351426a6826f2fcdd909916dbe53ee2e755fd71"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/farsightsec/golang-framestream": {
+      "notices": [
+        {
+          "path": "COPYRIGHT",
+          "sha256": "ef757f51b2fa9ba562fdaa23ecba8961a1a26aae509c4a97baee9791887246a7"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "source_headers": "0281a24d62d356c53d3034bc05c66683889f4a2378ad5f7436a20ecba706d6f9"
+    },
+    "go:github.com/glebarez/go-sqlite": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822"
+        }
+      ],
+      "source_headers": "819510ddfb7adfcf04c992813722dceea3c244ecf4352646834cd7401c47a460"
+    },
+    "go:github.com/glebarez/sqlite": {
+      "notices": [
+        {
+          "path": "License",
+          "sha256": "59f62caa972078dc1664ce928b5e5d51b78633fc43b78894d2dab83bc504edee"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/go-chi/chi/v5": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "a2d51b7515acfaff2f7a88688650f2fc4fd99561383e72bba2305e3db59a1647"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/go-logr/logr": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        }
+      ],
+      "source_headers": "bdbdb9245275b87028719891a99b4cad925b56774ab25dcfb679b624dc41cb0d"
+    },
+    "go:github.com/go-sql-driver/mysql": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+        }
+      ],
+      "source_headers": "a00c3e0938684f01f482a03c2ee0e24223ba01bf2891f2b3efc347972973f09a"
+    },
+    "go:github.com/google/uuid": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d"
+        }
+      ],
+      "source_headers": "9bf98d8e938dbcfc14d69a163e9290a3447fa503ad63b8f850a77341c7c1f38a"
+    },
+    "go:github.com/hako/durafmt": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "6f4f97e75351255bbb1162aaf4006ba130ba681435577c22491359b48cec8a0a"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/hashicorp/errwrap": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "bef1747eda88b9ed46e94830b0d978c3499dad5dfe38d364971760881901dadd"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/hashicorp/go-multierror": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "a830016911a348a54e89bd54f2f8b0d8fffdeac20aecfba8e36ebbf38a03f5ff"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/hashicorp/golang-lru/v2": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "6c7088eb877b5d7e6e0e9d27e822ea25fcda2e83f9eba59bb5f1418a656796e0"
+        },
+        {
+          "path": "simplelru/LICENSE_list",
+          "sha256": "6d462371baa8649492b06f51f154dba9b25d2ac9548369b8b4fdbbbb85f2f75d"
+        }
+      ],
+      "source_headers": "d2b98803c675d534abae4290c6adbcf43232a110fecc36ba45da9f3f957e16af"
+    },
+    "go:github.com/jackc/pgpassfile": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "adb1663fda031df8f4344aa68f299fd87d80353e31339406742ded21dae65702"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/jackc/pgservicefile": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "fc505773403fe869ed64cc2235cdd13988a427bb7e3a7e7004a3f4b27420f8fc"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/jackc/pgx/v5": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "467f95e074fe23079a5623ed652619682692041b8551da27e3c2ddb9659a1507"
+        },
+        {
+          "path": "pgproto3/notice_response.go",
+          "sha256": "4b9071daf5f9975eb936c370200709bb7433862c5d4a32d21db65620133f4a8e"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/jackc/puddle/v2": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "2d50e98a4900b4d6457a38d39c1432fdc156fc2f7b365f2e33ec9344acbb0057"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/jedib0t/go-pretty/v6": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "3bae97d2a030c19562fab307f791630ce40a90052a51df83d16ed9cfebd49a07"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/jedisct1/go-dnsstamps": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "880f689e6137e0189402167e78ddf21edb3ae56c03a094062778ce3fa52d681c"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/jinzhu/inflection": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "a2e27d9b06edb292d37f31504b59a9f56f5211db26e21873fa060b1184801129"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/jinzhu/now": {
+      "notices": [
+        {
+          "path": "License",
+          "sha256": "59f62caa972078dc1664ce928b5e5d51b78633fc43b78894d2dab83bc504edee"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/mattn/go-colorable": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "88a2379b3ca34bf5c57127aff9dcb802bbb60ece0805cdbda65b3bd115f971d9"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/mattn/go-isatty": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "08eab1118c80885fa1fa6a6dd7303f65a379fcb3733e063d20d1bbc2c76e6fa1"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/mattn/go-runewidth": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "88a2379b3ca34bf5c57127aff9dcb802bbb60ece0805cdbda65b3bd115f971d9"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/mgutz/ansi": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "66e8a6491399ee36b111ba6df0af68ee82b375fb6fbfd54c8382c9dc3fbd9c9a"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/miekg/dns": {
+      "notices": [
+        {
+          "path": "COPYRIGHT",
+          "sha256": "66550c0ad5ca7ec1e08683e5f872cc45c741f311eee3b8ee484206ecbf9c740d"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "f200ff9bad73385db2ed81e23ee2c1fe069eb5776e17fae4ee85ad0a9e1361a5"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/munnerz/goautoneg": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "aa1376b9bc5dea6f30cdefde40c176a254f247d2814d0a9929395138631b2ae0"
+        }
+      ],
+      "source_headers": "3f8e295b1f9948a64a8cf149a1a5a617b66470c8460733031832d29aef2d6486"
+    },
+    "go:github.com/ncruces/go-strftime": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "38ae43959daf953a393a585b2988672cb65a5a541aca0d0be5e72595a0a16883"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/oapi-codegen/runtime": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "source_headers": "7b7327304416083c0524f31c661aa63e40a3e044aae9909b693604a2e1ba9e1c"
+    },
+    "go:github.com/onsi/ginkgo/v2": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "3da40f6328f42cbc970672f8129e0ecb6e2cc4f5117a072593ba247276354454"
+        }
+      ],
+      "source_headers": "b1b976dc148df963a18a1791d37b0451fc069894dfde84a88451e2b2ee700694"
+    },
+    "go:github.com/pires/go-proxyproto": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "666f1951be1d543e744818d232bb311a4a310fd1d344288642c796fca39af3c7"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/prometheus/client_golang": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "8548bfb2bc1913396df38c548a6ec60b8dbcac3b0800485a40569c8bdd184471"
+        },
+        {
+          "path": "internal/github.com/golang/gddo/LICENSE",
+          "sha256": "dfffb9ec737eaba985243e95a549bd8c3a4d462032cfe603e2a6704c346427b6"
+        }
+      ],
+      "source_headers": "fa11f32925d2e74405f0bf6e321244961e94b72072a5ddd25c1c2dec8f9ef93d"
+    },
+    "go:github.com/prometheus/client_model": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "6c79faa15168885fb88a316ae0df18f486deafddefdc16826cdc56dfbd421e24"
+        }
+      ],
+      "source_headers": "73dabb2124b84e7ac4762cd16dcd1a088954c2bbf8ce48b9c236b6d8b706e123"
+    },
+    "go:github.com/prometheus/common": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "600244c8052c8c1d307043fafacbc83b429c171dd8e08f5a537c0a54014585ee"
+        }
+      ],
+      "source_headers": "da6f3f8d79c9eee46654c03f6686b8857e2a0b3d137b9462d4644347dc73b705"
+    },
+    "go:github.com/prometheus/procfs": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "497fcdb9fae55924c12f55f05cbe83a096662e5c591d79b74e4a8f23bab5ffee"
+        }
+      ],
+      "source_headers": "a4441d4b71a1fd7347a9c2439d814dd95e52acc2ba2af663f94cf54d1771e28b"
+    },
+    "go:github.com/quic-go/qpack": {
+      "notices": [
+        {
+          "path": "LICENSE.md",
+          "sha256": "1b6a897efd39b20b3cdce8cd306160d115dbded39d855ceeffe21dc11e4d53df"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/quic-go/quic-go": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "77d0b7b53e8abb84cf4dd3f9945a7fdf27044240d2e8023966a721a9a46fe96e"
+        },
+        {
+          "path": "assets/LICENSE.md",
+          "sha256": "2c8d4ff4244edf09d99dcd428d278e47a059d24f0030b38c1ab38e93b1c8030c"
+        }
+      ],
+      "source_headers": "5d9e0eb569cc6c8782e9be1e8cbbbbb3882f6b385bb04ecf2b75278bd93886ab"
+    },
+    "go:github.com/ramr/go-reaper": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c8bc4f83cfc09eda1ea5b4333a58556c366cb9f74822fa7d991ea032934e6aa5"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/redis/go-redis/v9": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "a3a7dff87da3927db65cb4c87b1cfbc96ca2755704461a485d457be7ae300a86"
+        }
+      ],
+      "source_headers": "395841766d2e1d10b12e4ddbd4dcd5c14e7e2abe27ff877d938fb1cd48452c30"
+    },
+    "go:github.com/remyoudompheng/bigfft": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d"
+        }
+      ],
+      "source_headers": "5720cc6df0bab49f6803d2e6782b6ecca42ec9c35b722f5df22648656d59fe64"
+    },
+    "go:github.com/rivo/uniseg": {
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "a59885f5f0f3b3c07cf9444db5fe399b6f0791eac82055f7b85cc65500551039"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/rs/cors": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c21f3b628875c093885ba085d13959b5e78841d64a8fe76c10ba7293aec32fc7"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/santhosh-tekuri/jsonschema/v6": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c8858a5a76440bbca484e134cf7df46385d090dd18b2c58e650f939258802e5b"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/sirupsen/logrus": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "51a0c9ec7f8b7634181b8d4c03e5b5d204ac21d6e72f46c313973424664b2e6b"
+        }
+      ],
+      "source_headers": "b9a182762194b42cd5217132542e41bf36435e6a934fffdceb727a92d78ea0cc"
+    },
+    "go:github.com/spf13/cobra": {
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "5e3400b93bbb099e83e52bab885e7441750673c21f97988ca3f1240639b63283"
+        }
+      ],
+      "source_headers": "5127dc24f6baed7b21469ce4619dec8e05171f6220955cfd3eef18f2a0306f60"
+    },
+    "go:github.com/spf13/pflag": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "b8514c577c1c4b46cee454d5a882b15fa411e72c5bd7f801f241591789fce61a"
+        }
+      ],
+      "source_headers": "db9e13907d8e1028c903364015ac756a790a9f56c47227ed92c7ec975180b4d5"
+    },
+    "go:github.com/stretchr/objx": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "b2663894033a05fd80261176cd8da1d72546e25842d5c1abcc852ca23b6b61b0"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:github.com/stretchr/testify": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "f8e536c1c7b695810427095dc85f5f80d44ff7c10535e8a9486cf393e2599189"
+        },
+        {
+          "path": "internal/difflib/LICENSE",
+          "sha256": "c615fb76b7891c9b36b0e352c111d5a2fe77c0111e4129a23659b25b26c3fdd2"
+        },
+        {
+          "path": "internal/spew/LICENSE",
+          "sha256": "1b93a317849ee09d3d7e4f1d20c2b78ddb230b4becb12d7c224c927b9d470251"
+        }
+      ],
+      "source_headers": "b67686849bf0ff6f68178a15e21742a66714bc5ac5ce94349d4ccd849c666131"
+    },
+    "go:github.com/x-cray/logrus-prefixed-formatter": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "e29ca2252724031cb6280d2aeafddd58c7d5fd9efb42d89f543952daced3307c"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:go.uber.org/atomic": {
+      "notices": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "edbb5a4d165ac69376c765b551c0662ff42bea87e1f1eda85f42ac90c34b09d0"
+        }
+      ],
+      "source_headers": "b4cfb0886179d30523c6d141d9213315f35494f01859b03e48a4a1a83632f239"
+    },
+    "go:go.yaml.in/yaml/v3": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "d18f6323b71b0b768bb5e9616e36da390fbd39369a81807cca352de4e4e6aa0b"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "f6c2dd3a67b576eafb89b80200b8b1627230bf3821a0c14cb99a22ac19107d00"
+        }
+      ],
+      "source_headers": "6f6814b38306167cd4350cb02840e8e30f19ac1980b0e6a33c39b3662184b557"
+    },
+    "go:golang.org/x/crypto": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "source_headers": "d076f493cc8d31ef0d67ec79919a5d3a5329df3b05d603993c2c9ed672c90bd5"
+    },
+    "go:golang.org/x/mod": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "source_headers": "ae4261a8c17046e80e0d680c703e8332c247b67830e447cc8d0d5cd7fdf1ed1b"
+    },
+    "go:golang.org/x/net": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "source_headers": "1ca58151526ecb3028811f708509868a94b1454c8a8154820f7308e616a77aae"
+    },
+    "go:golang.org/x/sync": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "source_headers": "94a36d54ca4076b9a87f232104c963201c9448bc3614a0609d40aa30f63ca23b"
+    },
+    "go:golang.org/x/sys": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "source_headers": "710eeb930e53c302ceec6727525a64db4de7d7105872ab0350c4b4de0cc4b175"
+    },
+    "go:golang.org/x/term": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "source_headers": "c2ae4cc9488d1fcbeeb4f3662744984eacecb3040108c5034fc8bf518edf73ad"
+    },
+    "go:golang.org/x/text": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "source_headers": "6c528d94bef939c2387401fe8d3ca09dbb2af9f9db2e9a4068f3da7a88bb0c0d"
+    },
+    "go:golang.org/x/time": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "source_headers": "1ac7847c781905069de733b01e07e816788e1e8ab28ac1624895f07b32e50232"
+    },
+    "go:golang.org/x/tools": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        },
+        {
+          "path": "copyright/copyright.go",
+          "sha256": "9160e93ef0a14f58772d8ba5eafa4949ea2a3b43ca3aef0351328910cbecd6c8"
+        },
+        {
+          "path": "copyright/copyright_test.go",
+          "sha256": "4496ed3ad571fb90f8abd650c6973565c834d650cff2d2c57cb970ff462dc4bf"
+        }
+      ],
+      "source_headers": "0f76a2adf2bc204c2c85d25665a7bec7afb4ef272cfa70d74142b7bae518547c"
+    },
+    "go:google.golang.org/protobuf": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "4835612df0098ca95f8e7d9e3bffcb02358d435dbb38057c844c99d7f725eb20"
+        },
+        {
+          "path": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+        }
+      ],
+      "source_headers": "5083741cceafdc7a1d4632518de09c56cd89f0633c3691bef9b15db017cb0a48"
+    },
+    "go:gopkg.in/yaml.v2": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+        },
+        {
+          "path": "LICENSE.libyaml",
+          "sha256": "a94710b55e03b5285f77d048c5ba61bb9d6ee04a06c0eb90e68821e11b0c707a"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "f6c2dd3a67b576eafb89b80200b8b1627230bf3821a0c14cb99a22ac19107d00"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:gopkg.in/yaml.v3": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "d18f6323b71b0b768bb5e9616e36da390fbd39369a81807cca352de4e4e6aa0b"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "f6c2dd3a67b576eafb89b80200b8b1627230bf3821a0c14cb99a22ac19107d00"
+        }
+      ],
+      "source_headers": "6f6814b38306167cd4350cb02840e8e30f19ac1980b0e6a33c39b3662184b557"
+    },
+    "go:gorm.io/driver/mysql": {
+      "notices": [
+        {
+          "path": "License",
+          "sha256": "59f62caa972078dc1664ce928b5e5d51b78633fc43b78894d2dab83bc504edee"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:gorm.io/driver/postgres": {
+      "notices": [
+        {
+          "path": "License",
+          "sha256": "59f62caa972078dc1664ce928b5e5d51b78633fc43b78894d2dab83bc504edee"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:gorm.io/gorm": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "a7535fe9fee1f534b47846eee31be7492c73fb766e6f4fe9433a427e16e147c3"
+        }
+      ],
+      "source_headers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "go:modernc.org/libc": {
+      "notices": [
+        {
+          "path": "COPYRIGHT-MUSL",
+          "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "95ff867eb55a56935fa7492406cfa953fb7c13ca73f4c0a86ae05756b4605600"
+        },
+        {
+          "path": "LICENSE-GO",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+        },
+        {
+          "path": "honnef.co/go/netdb/LICENSE",
+          "sha256": "657707d00e00d3077e4ccfac2d6a123ad908c3f503370798eb2cb52e68e135a6"
+        },
+        {
+          "path": "testdata/nsz.repo.hu/libc-test/COPYRIGHT",
+          "sha256": "41b8f2e2706012eb534f89e72ff547308cb81dcb9acf077c40a9058a7c06088d"
+        },
+        {
+          "path": "testdata/nsz.repo.hu/libc-test/src/math/crlibm/COPYING",
+          "sha256": "dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa"
+        }
+      ],
+      "source_headers": "14ae8b2884e4f08642beb970c4f2c03d60888a0e1be8abc6cd75cc19db03f85c"
+    },
+    "go:modernc.org/mathutil": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "bfa9bf72a72ca009fd62a8f84fca3dca67e51d93af96352723646599898b6cf5"
+        },
+        {
+          "path": "mersenne/LICENSE",
+          "sha256": "c05630f9ca899ea094620d37daea6ba66f99adbf9268ea5fea9db607e1102bd9"
+        }
+      ],
+      "source_headers": "85befa92739984429b4bade1e24576c5c5224a5acd277749f5e68115204f665b"
+    },
+    "go:modernc.org/memory": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "59895e669f48f168b6b858358f6005779cdf40a265f7828813061b56af67b496"
+        },
+        {
+          "path": "LICENSE-GO",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+        },
+        {
+          "path": "LICENSE-MMAP-GO",
+          "sha256": "c2eba69f20d05414538c3a5df7694dde392e065ff70882e1625e90f5d6659fff"
+        }
+      ],
+      "source_headers": "189a0659fa56d886984e688d265637889dc67900b9e14cfbef0b4fc0be094cac"
+    },
+    "go:modernc.org/sqlite": {
+      "notices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822"
+        }
+      ],
+      "source_headers": "957c838f7b1d4b44cd88140df843dc0716da820cedd3fdee63e4877b9a8be486"
+    },
+    "go:stdlib": {
+      "LICENSE": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "PATENTS": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc"
+    },
+    "notices:debian-common-licenses": {
+      "AGPL-3.0": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+      "Apache-2.0": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "Artistic": "dd90d4f42e4dcadf5a7c09eea0189d93c7b37ae560c91f0f6d5233ed3b9292a2",
+      "Artistic-2.0": "5c29658b80a9cbb016dfe238ece8b86b5e63761355df8b872126d35bebce4303",
+      "BSD": "5d588eb3b157d52112afea935c88a7ff9efddc1e2d95a42c25d3b96ad9055008",
+      "BSL-1.0": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+      "CC-BY-3.0": "e6bc9e9c474700b708f568bac9e5a8a9bcb2b1dad53442f5ba449fcb848b8e76",
+      "CC-BY-4.0": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+      "CC-BY-SA-3.0": "3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f",
+      "CC-BY-SA-4.0": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "CC0-1.0": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "GFDL": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+      "GFDL-1.1": "1040f0fffcf5a73398512aaa3f7cf89b7e4bb8feb13c661ad71184e015c7fcb6",
+      "GFDL-1.2": "2652c22ba086f92e55ae4a9f9c890ad4766ffd7814a73d318e22a597edf857a4",
+      "GFDL-1.3": "110535522396708cea37c72a802c5e7e81391139f5f7985631c93ef242b206a4",
+      "GPL": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "GPL-1": "49c007bafb5ad6dd9f9d4dae4d3ac0461975498150c05d684c551f0914ab486c",
+      "GPL-2": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+      "GPL-3": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "LGPL": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "LGPL-2": "cc535c21133c895b56b374c8a1dc1eb948d99003ed2b47372069456b62f42b24",
+      "LGPL-2.1": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "LGPL-3": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "MPL-1.1": "f849fc26a7a99981611a3a370e83078deb617d12a45776d6c4cada4d338be469",
+      "MPL-2.0": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "OFL-1.1": "1d361a8f8e8ce6e68457dcd93fb56e162e6baa3bbb7e7573a290d44399f6b57e"
+    }
+  },
+  "versions": {
+    "deb:adduser": {
+      "source": "adduser",
+      "source_version": "3.152",
+      "version": "3.152"
+    },
+    "deb:alsa-utils": {
+      "source": "alsa-utils",
+      "source_version": "1.2.14-1+rpt1",
+      "version": "1.2.14-1+rpt1"
+    },
+    "deb:apt": {
+      "source": "apt",
+      "source_version": "3.0.4",
+      "version": "3.0.4"
+    },
+    "deb:base-files": {
+      "source": "base-files",
+      "source_version": "13.8+deb13u8",
+      "version": "13.8+deb13u8"
+    },
+    "deb:base-passwd": {
+      "source": "base-passwd",
+      "source_version": "3.6.7",
+      "version": "3.6.7"
+    },
+    "deb:bash": {
+      "source": "bash",
+      "source_version": "5.2.37-2",
+      "version": "5.2.37-2+b10"
+    },
+    "deb:bsdextrautils": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:bsdutils": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "1:2.41.5-0+deb13u1"
+    },
+    "deb:ca-certificates": {
+      "source": "ca-certificates",
+      "source_version": "20250419+deb13u1",
+      "version": "20250419+deb13u1"
+    },
+    "deb:coreutils": {
+      "source": "coreutils",
+      "source_version": "9.7-3",
+      "version": "9.7-3"
+    },
+    "deb:cpio": {
+      "source": "cpio",
+      "source_version": "2.15+dfsg-2",
+      "version": "2.15+dfsg-2"
+    },
+    "deb:dash": {
+      "source": "dash",
+      "source_version": "0.5.12-12",
+      "version": "0.5.12-12"
+    },
+    "deb:dbus": {
+      "source": "dbus",
+      "source_version": "1.16.6-0+deb13u1",
+      "version": "1.16.6-0+deb13u1"
+    },
+    "deb:dbus-bin": {
+      "source": "dbus",
+      "source_version": "1.16.6-0+deb13u1",
+      "version": "1.16.6-0+deb13u1"
+    },
+    "deb:dbus-daemon": {
+      "source": "dbus",
+      "source_version": "1.16.6-0+deb13u1",
+      "version": "1.16.6-0+deb13u1"
+    },
+    "deb:dbus-session-bus-common": {
+      "source": "dbus",
+      "source_version": "1.16.6-0+deb13u1",
+      "version": "1.16.6-0+deb13u1"
+    },
+    "deb:dbus-system-bus-common": {
+      "source": "dbus",
+      "source_version": "1.16.6-0+deb13u1",
+      "version": "1.16.6-0+deb13u1"
+    },
+    "deb:dconf-cli": {
+      "source": "dconf",
+      "source_version": "0.40.0-5",
+      "version": "0.40.0-5"
+    },
+    "deb:debconf": {
+      "source": "debconf",
+      "source_version": "1.5.91",
+      "version": "1.5.91"
+    },
+    "deb:debian-archive-keyring": {
+      "source": "debian-archive-keyring",
+      "source_version": "2025.1",
+      "version": "2025.1"
+    },
+    "deb:debianutils": {
+      "source": "debianutils",
+      "source_version": "5.23.2",
+      "version": "5.23.2"
+    },
+    "deb:diffutils": {
+      "source": "diffutils",
+      "source_version": "1:3.10-4",
+      "version": "1:3.10-4"
+    },
+    "deb:distro-info-data": {
+      "source": "distro-info-data",
+      "source_version": "0.66+deb13u2",
+      "version": "0.66+deb13u2"
+    },
+    "deb:dmsetup": {
+      "source": "lvm2",
+      "source_version": "2.03.31-2",
+      "version": "2:1.02.205-2"
+    },
+    "deb:dosfstools": {
+      "source": "dosfstools",
+      "source_version": "4.2-1.2",
+      "version": "4.2-1.2"
+    },
+    "deb:dpkg": {
+      "source": "dpkg",
+      "source_version": "1.22.22",
+      "version": "1.22.22"
+    },
+    "deb:dracut-install": {
+      "source": "dracut",
+      "source_version": "106-6",
+      "version": "106-6"
+    },
+    "deb:e2fsprogs": {
+      "source": "e2fsprogs",
+      "source_version": "1.47.2-3",
+      "version": "1.47.2-3+b12"
+    },
+    "deb:fdisk": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:findutils": {
+      "source": "findutils",
+      "source_version": "4.10.0-3",
+      "version": "4.10.0-3"
+    },
+    "deb:gcc-14-base:arm64": {
+      "source": "gcc-14",
+      "source_version": "14.2.0-19",
+      "version": "14.2.0-19"
+    },
+    "deb:gettext-base": {
+      "source": "gettext",
+      "source_version": "0.23.1-2",
+      "version": "0.23.1-2"
+    },
+    "deb:grep": {
+      "source": "grep",
+      "source_version": "3.11-4",
+      "version": "3.11-4+b1"
+    },
+    "deb:gzip": {
+      "source": "gzip",
+      "source_version": "1.13-1+deb13u1",
+      "version": "1.13-1+deb13u1"
+    },
+    "deb:hostname": {
+      "source": "hostname",
+      "source_version": "3.25",
+      "version": "3.25"
+    },
+    "deb:init": {
+      "source": "init-system-helpers",
+      "source_version": "1.69~deb13u1",
+      "version": "1.69~deb13u1"
+    },
+    "deb:init-system-helpers": {
+      "source": "init-system-helpers",
+      "source_version": "1.69~deb13u1",
+      "version": "1.69~deb13u1"
+    },
+    "deb:initramfs-tools": {
+      "source": "initramfs-tools",
+      "source_version": "0.148.4+rpt2",
+      "version": "0.148.4+rpt2"
+    },
+    "deb:initramfs-tools-bin": {
+      "source": "initramfs-tools",
+      "source_version": "0.148.4+rpt2",
+      "version": "0.148.4+rpt2"
+    },
+    "deb:initramfs-tools-core": {
+      "source": "initramfs-tools",
+      "source_version": "0.148.4+rpt2",
+      "version": "0.148.4+rpt2"
+    },
+    "deb:klibc-utils": {
+      "source": "klibc",
+      "source_version": "2.0.14-1",
+      "version": "2.0.14-1"
+    },
+    "deb:kmod": {
+      "source": "kmod",
+      "source_version": "34.2-2",
+      "version": "34.2-2"
+    },
+    "deb:libacl1:arm64": {
+      "source": "acl",
+      "source_version": "2.3.2-2",
+      "version": "2.3.2-2+b1"
+    },
+    "deb:libapparmor1:arm64": {
+      "source": "apparmor",
+      "source_version": "4.1.0-1",
+      "version": "4.1.0-1"
+    },
+    "deb:libapt-pkg7.0:arm64": {
+      "source": "apt",
+      "source_version": "3.0.4",
+      "version": "3.0.4"
+    },
+    "deb:libasound2-data": {
+      "source": "alsa-lib",
+      "source_version": "1.2.14-1+rpt1+deb13u1",
+      "version": "1.2.14-1+rpt1+deb13u1"
+    },
+    "deb:libasound2t64:arm64": {
+      "source": "alsa-lib",
+      "source_version": "1.2.14-1+rpt1+deb13u1",
+      "version": "1.2.14-1+rpt1+deb13u1"
+    },
+    "deb:libatomic1:arm64": {
+      "source": "gcc-14",
+      "source_version": "14.2.0-19",
+      "version": "14.2.0-19"
+    },
+    "deb:libatopology2t64:arm64": {
+      "source": "alsa-lib",
+      "source_version": "1.2.14-1+rpt1+deb13u1",
+      "version": "1.2.14-1+rpt1+deb13u1"
+    },
+    "deb:libattr1:arm64": {
+      "source": "attr",
+      "source_version": "1:2.5.2-3",
+      "version": "1:2.5.2-3"
+    },
+    "deb:libaudit-common": {
+      "source": "audit",
+      "source_version": "1:4.0.2-2+deb13u1",
+      "version": "1:4.0.2-2+deb13u1"
+    },
+    "deb:libaudit1:arm64": {
+      "source": "audit",
+      "source_version": "1:4.0.2-2+deb13u1",
+      "version": "1:4.0.2-2+deb13u1"
+    },
+    "deb:libblkid1:arm64": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:libbsd0:arm64": {
+      "source": "libbsd",
+      "source_version": "0.12.2-2",
+      "version": "0.12.2-2"
+    },
+    "deb:libbz2-1.0:arm64": {
+      "source": "bzip2",
+      "source_version": "1.0.8-6",
+      "version": "1.0.8-6"
+    },
+    "deb:libc-bin": {
+      "source": "glibc",
+      "source_version": "2.41-12+rpt2+deb13u6",
+      "version": "2.41-12+rpt2+deb13u6"
+    },
+    "deb:libc6:arm64": {
+      "source": "glibc",
+      "source_version": "2.41-12+rpt2+deb13u6",
+      "version": "2.41-12+rpt2+deb13u6"
+    },
+    "deb:libcap-ng0:arm64": {
+      "source": "libcap-ng",
+      "source_version": "0.8.5-4",
+      "version": "0.8.5-4+b1"
+    },
+    "deb:libcap2:arm64": {
+      "source": "libcap2",
+      "source_version": "1:2.75-10+deb13u1",
+      "version": "1:2.75-10+deb13u1+b3"
+    },
+    "deb:libcom-err2:arm64": {
+      "source": "e2fsprogs",
+      "source_version": "1.47.2-3",
+      "version": "1.47.2-3+b12"
+    },
+    "deb:libcrypt1:arm64": {
+      "source": "libxcrypt",
+      "source_version": "1:4.4.38-1",
+      "version": "1:4.4.38-1"
+    },
+    "deb:libdb5.3t64:arm64": {
+      "source": "db5.3",
+      "source_version": "5.3.28+dfsg2-9",
+      "version": "5.3.28+dfsg2-9"
+    },
+    "deb:libdbus-1-3:arm64": {
+      "source": "dbus",
+      "source_version": "1.16.6-0+deb13u1",
+      "version": "1.16.6-0+deb13u1"
+    },
+    "deb:libdconf1:arm64": {
+      "source": "dconf",
+      "source_version": "0.40.0-5",
+      "version": "0.40.0-5"
+    },
+    "deb:libdebconfclient0:arm64": {
+      "source": "cdebconf",
+      "source_version": "0.280",
+      "version": "0.280"
+    },
+    "deb:libdevmapper1.02.1:arm64": {
+      "source": "lvm2",
+      "source_version": "2.03.31-2",
+      "version": "2:1.02.205-2"
+    },
+    "deb:libedit2:arm64": {
+      "source": "libedit",
+      "source_version": "3.1-20250104-1",
+      "version": "3.1-20250104-1"
+    },
+    "deb:libexpat1:arm64": {
+      "source": "expat",
+      "source_version": "2.9.0-1~deb13u1",
+      "version": "2.9.0-1~deb13u1"
+    },
+    "deb:libext2fs2t64:arm64": {
+      "source": "e2fsprogs",
+      "source_version": "1.47.2-3",
+      "version": "1.47.2-3+b12"
+    },
+    "deb:libfdisk1:arm64": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:libffi8:arm64": {
+      "source": "libffi",
+      "source_version": "3.4.8-2",
+      "version": "3.4.8-2"
+    },
+    "deb:libfftw3-single3:arm64": {
+      "source": "fftw3",
+      "source_version": "3.3.10-2",
+      "version": "3.3.10-2+b1"
+    },
+    "deb:libgcc-s1:arm64": {
+      "source": "gcc-14",
+      "source_version": "14.2.0-19",
+      "version": "14.2.0-19"
+    },
+    "deb:libglib2.0-0t64:arm64": {
+      "source": "glib2.0",
+      "source_version": "2.84.4-3~deb13u5",
+      "version": "2.84.4-3~deb13u5"
+    },
+    "deb:libgmp10:arm64": {
+      "source": "gmp",
+      "source_version": "2:6.3.0+dfsg-3",
+      "version": "2:6.3.0+dfsg-3"
+    },
+    "deb:libgomp1:arm64": {
+      "source": "gcc-14",
+      "source_version": "14.2.0-19",
+      "version": "14.2.0-19"
+    },
+    "deb:libgpiolib0:arm64": {
+      "source": "raspi-utils",
+      "source_version": "20261202-1",
+      "version": "20261202-1"
+    },
+    "deb:libhogweed6t64:arm64": {
+      "source": "nettle",
+      "source_version": "3.10.1-1",
+      "version": "3.10.1-1"
+    },
+    "deb:libjansson4:arm64": {
+      "source": "jansson",
+      "source_version": "2.14-2",
+      "version": "2.14-2+b3"
+    },
+    "deb:libklibc:arm64": {
+      "source": "klibc",
+      "source_version": "2.0.14-1",
+      "version": "2.0.14-1"
+    },
+    "deb:libkmod2:arm64": {
+      "source": "kmod",
+      "source_version": "34.2-2",
+      "version": "34.2-2"
+    },
+    "deb:liblastlog2-2:arm64": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:liblz4-1:arm64": {
+      "source": "lz4",
+      "source_version": "1.10.0-4",
+      "version": "1.10.0-4"
+    },
+    "deb:liblzma5:arm64": {
+      "source": "xz-utils",
+      "source_version": "5.8.1-1+deb13u2",
+      "version": "5.8.1-1+deb13u2"
+    },
+    "deb:libmd0:arm64": {
+      "source": "libmd",
+      "source_version": "1.1.0-2",
+      "version": "1.1.0-2+b1"
+    },
+    "deb:libmnl0:arm64": {
+      "source": "libmnl",
+      "source_version": "1.0.5-3",
+      "version": "1.0.5-3"
+    },
+    "deb:libmount1:arm64": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:libncurses6:arm64": {
+      "source": "ncurses",
+      "source_version": "6.5+20250216-2",
+      "version": "6.5+20250216-2"
+    },
+    "deb:libncursesw6:arm64": {
+      "source": "ncurses",
+      "source_version": "6.5+20250216-2",
+      "version": "6.5+20250216-2"
+    },
+    "deb:libnettle8t64:arm64": {
+      "source": "nettle",
+      "source_version": "3.10.1-1",
+      "version": "3.10.1-1"
+    },
+    "deb:libnewt0.52:arm64": {
+      "source": "newt",
+      "source_version": "0.52.25-1",
+      "version": "0.52.25-1"
+    },
+    "deb:libnftables1:arm64": {
+      "source": "nftables",
+      "source_version": "1.1.3-1",
+      "version": "1.1.3-1"
+    },
+    "deb:libnftnl11:arm64": {
+      "source": "libnftnl",
+      "source_version": "1.2.9-1",
+      "version": "1.2.9-1"
+    },
+    "deb:libossp-uuid16:arm64": {
+      "source": "ossp-uuid",
+      "source_version": "1.6.4-1",
+      "version": "1.6.4-1"
+    },
+    "deb:libpam-modules-bin": {
+      "source": "pam",
+      "source_version": "1.7.0-5",
+      "version": "1.7.0-5"
+    },
+    "deb:libpam-modules:arm64": {
+      "source": "pam",
+      "source_version": "1.7.0-5",
+      "version": "1.7.0-5"
+    },
+    "deb:libpam-runtime": {
+      "source": "pam",
+      "source_version": "1.7.0-5",
+      "version": "1.7.0-5"
+    },
+    "deb:libpam0g:arm64": {
+      "source": "pam",
+      "source_version": "1.7.0-5",
+      "version": "1.7.0-5"
+    },
+    "deb:libparted2t64:arm64": {
+      "source": "parted",
+      "source_version": "3.6-5+deb13u1",
+      "version": "3.6-5+deb13u1"
+    },
+    "deb:libpcre2-8-0:arm64": {
+      "source": "pcre2",
+      "source_version": "10.46-1~deb13u3",
+      "version": "10.46-1~deb13u3"
+    },
+    "deb:libpopt0:arm64": {
+      "source": "popt",
+      "source_version": "1.19+dfsg-2",
+      "version": "1.19+dfsg-2"
+    },
+    "deb:libproc2-0:arm64": {
+      "source": "procps",
+      "source_version": "2:4.0.4-9",
+      "version": "2:4.0.4-9"
+    },
+    "deb:libpython3-stdlib:arm64": {
+      "source": "python3-defaults",
+      "source_version": "3.13.5-1",
+      "version": "3.13.5-1"
+    },
+    "deb:libpython3.13-minimal:arm64": {
+      "source": "python3.13",
+      "source_version": "3.13.5-2+deb13u5",
+      "version": "3.13.5-2+deb13u5"
+    },
+    "deb:libpython3.13-stdlib:arm64": {
+      "source": "python3.13",
+      "source_version": "3.13.5-2+deb13u5",
+      "version": "3.13.5-2+deb13u5"
+    },
+    "deb:libreadline8t64:arm64": {
+      "source": "readline",
+      "source_version": "8.2-6",
+      "version": "8.2-6"
+    },
+    "deb:libsamplerate0:arm64": {
+      "source": "libsamplerate",
+      "source_version": "0.2.2-4",
+      "version": "0.2.2-4+b2"
+    },
+    "deb:libseccomp2:arm64": {
+      "source": "libseccomp",
+      "source_version": "2.6.0-2",
+      "version": "2.6.0-2"
+    },
+    "deb:libselinux1:arm64": {
+      "source": "libselinux",
+      "source_version": "3.8.1-1",
+      "version": "3.8.1-1"
+    },
+    "deb:libsemanage-common": {
+      "source": "libsemanage",
+      "source_version": "3.8.1-1",
+      "version": "3.8.1-1"
+    },
+    "deb:libsemanage2:arm64": {
+      "source": "libsemanage",
+      "source_version": "3.8.1-1",
+      "version": "3.8.1-1"
+    },
+    "deb:libsepol2:arm64": {
+      "source": "libsepol",
+      "source_version": "3.8.1-1",
+      "version": "3.8.1-1"
+    },
+    "deb:libslang2:arm64": {
+      "source": "slang2",
+      "source_version": "2.3.3-5",
+      "version": "2.3.3-5+b2"
+    },
+    "deb:libsmartcols1:arm64": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:libsqlite3-0:arm64": {
+      "source": "sqlite3",
+      "source_version": "3.46.1-7+deb13u2",
+      "version": "3.46.1-7+deb13u2"
+    },
+    "deb:libss2:arm64": {
+      "source": "e2fsprogs",
+      "source_version": "1.47.2-3",
+      "version": "1.47.2-3+b12"
+    },
+    "deb:libssl3t64:arm64": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+rpt1",
+      "version": "3.5.10-1~deb13u1+rpt1"
+    },
+    "deb:libstdc++6:arm64": {
+      "source": "gcc-14",
+      "source_version": "14.2.0-19",
+      "version": "14.2.0-19"
+    },
+    "deb:libsystemd-shared:arm64": {
+      "source": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "version": "257.13-1~deb13u1"
+    },
+    "deb:libsystemd0:arm64": {
+      "source": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "version": "257.13-1~deb13u1"
+    },
+    "deb:libtext-charwidth-perl:arm64": {
+      "source": "libtext-charwidth-perl",
+      "source_version": "0.04-11",
+      "version": "0.04-11+b4"
+    },
+    "deb:libtext-wrapi18n-perl": {
+      "source": "libtext-wrapi18n-perl",
+      "source_version": "0.06-10",
+      "version": "0.06-10"
+    },
+    "deb:libtinfo6:arm64": {
+      "source": "ncurses",
+      "source_version": "6.5+20250216-2",
+      "version": "6.5+20250216-2"
+    },
+    "deb:libudev1:arm64": {
+      "source": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "version": "257.13-1~deb13u1"
+    },
+    "deb:libuuid1:arm64": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:libxtables12:arm64": {
+      "source": "iptables",
+      "source_version": "1.8.11-2",
+      "version": "1.8.11-2"
+    },
+    "deb:libxxhash0:arm64": {
+      "source": "xxhash",
+      "source_version": "0.8.3-2",
+      "version": "0.8.3-2"
+    },
+    "deb:libzstd1:arm64": {
+      "source": "libzstd",
+      "source_version": "1.5.7+dfsg-1+deb13u1",
+      "version": "1.5.7+dfsg-1+deb13u1"
+    },
+    "deb:linux-base": {
+      "source": "linux-base",
+      "source_version": "4.12.1",
+      "version": "4.12.1"
+    },
+    "deb:linux-base-6.18.65+rpt-rpi-v8": {
+      "source": "linux",
+      "source_version": "1:6.18.65-1+rpt1",
+      "version": "1:6.18.65-1+rpt1"
+    },
+    "deb:linux-base-rpi-v8": {
+      "source": "linux",
+      "source_version": "1:6.18.65-1+rpt1",
+      "version": "1:6.18.65-1+rpt1"
+    },
+    "deb:linux-image-6.18.65+rpt-rpi-v8": {
+      "source": "linux",
+      "source_version": "1:6.18.65-1+rpt1",
+      "version": "1:6.18.65-1+rpt1"
+    },
+    "deb:linux-image-rpi-v8": {
+      "source": "linux",
+      "source_version": "1:6.18.65-1+rpt1",
+      "version": "1:6.18.65-1+rpt1"
+    },
+    "deb:login": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1"
+    },
+    "deb:login.defs": {
+      "source": "shadow",
+      "source_version": "1:4.17.5-0+deb13u1",
+      "version": "1:4.17.5-0+deb13u1"
+    },
+    "deb:logsave": {
+      "source": "e2fsprogs",
+      "source_version": "1.47.2-3",
+      "version": "1.47.2-3+b12"
+    },
+    "deb:lsb-release": {
+      "source": "lsb-release-minimal",
+      "source_version": "12.1-1",
+      "version": "12.1-1"
+    },
+    "deb:mawk": {
+      "source": "mawk",
+      "source_version": "1.3.4.20250131-1",
+      "version": "1.3.4.20250131-1"
+    },
+    "deb:media-types": {
+      "source": "media-types",
+      "source_version": "13.0.0",
+      "version": "13.0.0"
+    },
+    "deb:mount": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:ncurses-base": {
+      "source": "ncurses",
+      "source_version": "6.5+20250216-2",
+      "version": "6.5+20250216-2"
+    },
+    "deb:ncurses-bin": {
+      "source": "ncurses",
+      "source_version": "6.5+20250216-2",
+      "version": "6.5+20250216-2"
+    },
+    "deb:netbase": {
+      "source": "netbase",
+      "source_version": "6.5",
+      "version": "6.5"
+    },
+    "deb:nftables": {
+      "source": "nftables",
+      "source_version": "1.1.3-1",
+      "version": "1.1.3-1"
+    },
+    "deb:openssl": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+rpt1",
+      "version": "3.5.10-1~deb13u1+rpt1"
+    },
+    "deb:openssl-provider-legacy": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+rpt1",
+      "version": "3.5.10-1~deb13u1+rpt1"
+    },
+    "deb:parted": {
+      "source": "parted",
+      "source_version": "3.6-5+deb13u1",
+      "version": "3.6-5+deb13u1"
+    },
+    "deb:passwd": {
+      "source": "shadow",
+      "source_version": "1:4.17.5-0+deb13u1",
+      "version": "1:4.17.5-0+deb13u1"
+    },
+    "deb:perl-base": {
+      "source": "perl",
+      "source_version": "5.40.1-6+deb13u1",
+      "version": "5.40.1-6+deb13u1"
+    },
+    "deb:procps": {
+      "source": "procps",
+      "source_version": "2:4.0.4-9",
+      "version": "2:4.0.4-9"
+    },
+    "deb:psmisc": {
+      "source": "psmisc",
+      "source_version": "23.7-2",
+      "version": "23.7-2"
+    },
+    "deb:python-apt-common": {
+      "source": "python-apt",
+      "source_version": "3.0.0",
+      "version": "3.0.0"
+    },
+    "deb:python3": {
+      "source": "python3-defaults",
+      "source_version": "3.13.5-1",
+      "version": "3.13.5-1"
+    },
+    "deb:python3-apt": {
+      "source": "python-apt",
+      "source_version": "3.0.0",
+      "version": "3.0.0"
+    },
+    "deb:python3-dbus": {
+      "source": "dbus-python",
+      "source_version": "1.4.0-1",
+      "version": "1.4.0-1"
+    },
+    "deb:python3-distro-info": {
+      "source": "distro-info",
+      "source_version": "1.13",
+      "version": "1.13"
+    },
+    "deb:python3-minimal": {
+      "source": "python3-defaults",
+      "source_version": "3.13.5-1",
+      "version": "3.13.5-1"
+    },
+    "deb:python3.13": {
+      "source": "python3.13",
+      "source_version": "3.13.5-2+deb13u5",
+      "version": "3.13.5-2+deb13u5"
+    },
+    "deb:python3.13-minimal": {
+      "source": "python3.13",
+      "source_version": "3.13.5-2+deb13u5",
+      "version": "3.13.5-2+deb13u5"
+    },
+    "deb:raspberrypi-archive-keyring": {
+      "source": "raspberrypi-archive-keyring",
+      "source_version": "2025.1+rpt1",
+      "version": "2025.1+rpt1"
+    },
+    "deb:raspberrypi-sys-mods": {
+      "source": "raspberrypi-sys-mods",
+      "source_version": "1:20260914",
+      "version": "1:20260914"
+    },
+    "deb:raspi-config": {
+      "source": "raspi-config",
+      "source_version": "20261026+2",
+      "version": "20261026+2"
+    },
+    "deb:raspi-config-core": {
+      "source": "raspi-config",
+      "source_version": "20261026+2",
+      "version": "20261026+2"
+    },
+    "deb:raspi-firmware": {
+      "source": "raspi-firmware",
+      "source_version": "1:1.20260915-1",
+      "version": "1:1.20260915-1"
+    },
+    "deb:raspi-utils-core": {
+      "source": "raspi-utils",
+      "source_version": "20261202-1",
+      "version": "20261202-1"
+    },
+    "deb:readline-common": {
+      "source": "readline",
+      "source_version": "8.2-6",
+      "version": "8.2-6"
+    },
+    "deb:rsync": {
+      "source": "rsync",
+      "source_version": "3.5.0+ds1-0+deb13u2",
+      "version": "3.5.0+ds1-0+deb13u2"
+    },
+    "deb:sed": {
+      "source": "sed",
+      "source_version": "4.9-2+deb13u1",
+      "version": "4.9-2+deb13u1"
+    },
+    "deb:sensible-utils": {
+      "source": "sensible-utils",
+      "source_version": "0.0.25",
+      "version": "0.0.25"
+    },
+    "deb:sqv": {
+      "source": "rust-sequoia-sqv",
+      "source_version": "1.3.0-3",
+      "version": "1.3.0-3+b2"
+    },
+    "deb:systemd": {
+      "source": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "version": "257.13-1~deb13u1"
+    },
+    "deb:systemd-resolved": {
+      "source": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "version": "257.13-1~deb13u1"
+    },
+    "deb:systemd-sysv": {
+      "source": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "version": "257.13-1~deb13u1"
+    },
+    "deb:systemd-timesyncd": {
+      "source": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "version": "257.13-1~deb13u1"
+    },
+    "deb:sysvinit-utils": {
+      "source": "sysvinit",
+      "source_version": "3.14-4",
+      "version": "3.14-4"
+    },
+    "deb:tar": {
+      "source": "tar",
+      "source_version": "1.35+dfsg-3.1",
+      "version": "1.35+dfsg-3.1"
+    },
+    "deb:tzdata": {
+      "source": "tzdata",
+      "source_version": "2026f-0+deb13u1",
+      "version": "2026f-0+deb13u1"
+    },
+    "deb:ucf": {
+      "source": "ucf",
+      "source_version": "3.0052",
+      "version": "3.0052"
+    },
+    "deb:udev": {
+      "source": "systemd",
+      "source_version": "257.13-1~deb13u1",
+      "version": "257.13-1~deb13u1"
+    },
+    "deb:unattended-upgrades": {
+      "source": "unattended-upgrades",
+      "source_version": "2.12",
+      "version": "2.12"
+    },
+    "deb:util-linux": {
+      "source": "util-linux",
+      "source_version": "2.41.5-0+deb13u1",
+      "version": "2.41.5-0+deb13u1"
+    },
+    "deb:uuid": {
+      "source": "ossp-uuid",
+      "source_version": "1.6.4-1",
+      "version": "1.6.4-1"
+    },
+    "deb:whiptail": {
+      "source": "newt",
+      "source_version": "0.52.25-1",
+      "version": "0.52.25-1"
+    },
+    "deb:xz-utils": {
+      "source": "xz-utils",
+      "source_version": "5.8.1-1+deb13u2",
+      "version": "5.8.1-1+deb13u2"
+    },
+    "deb:zlib1g:arm64": {
+      "source": "zlib",
+      "source_version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+      "version": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+    },
+    "deb:zstd": {
+      "source": "libzstd",
+      "source_version": "1.5.7+dfsg-1+deb13u1",
+      "version": "1.5.7+dfsg-1+deb13u1"
+    },
+    "go:filippo.io/edwards25519": {
+      "version": "v1.2.0"
+    },
+    "go:github.com/0xERR0R/blocky": {
+      "version": "v0.38.0"
+    },
+    "go:github.com/0xERR0R/expiration-cache": {
+      "version": "v0.2.0"
+    },
+    "go:github.com/Masterminds/semver/v3": {
+      "version": "v3.4.0"
+    },
+    "go:github.com/ThinkChaos/parcour": {
+      "version": "v0.0.0-20230710171753-fbf917c9eaef"
+    },
+    "go:github.com/apapsch/go-jsonmerge/v2": {
+      "version": "v2.0.0"
+    },
+    "go:github.com/asaskevich/EventBus": {
+      "version": "v0.0.0-20200907212545-49d423059eef"
+    },
+    "go:github.com/avast/retry-go/v5": {
+      "version": "v5.1.1"
+    },
+    "go:github.com/beorn7/perks": {
+      "version": "v1.0.1"
+    },
+    "go:github.com/breml/rootcerts": {
+      "version": "v0.3.9"
+    },
+    "go:github.com/cespare/xxhash/v2": {
+      "version": "v2.3.0"
+    },
+    "go:github.com/creasty/defaults": {
+      "version": "v1.11.0"
+    },
+    "go:github.com/dnstap/golang-dnstap": {
+      "version": "v0.4.0"
+    },
+    "go:github.com/dustin/go-humanize": {
+      "version": "v1.0.1"
+    },
+    "go:github.com/farsightsec/golang-framestream": {
+      "version": "v0.3.0"
+    },
+    "go:github.com/glebarez/go-sqlite": {
+      "version": "v1.21.2"
+    },
+    "go:github.com/glebarez/sqlite": {
+      "version": "v1.11.0"
+    },
+    "go:github.com/go-chi/chi/v5": {
+      "version": "v5.5.0"
+    },
+    "go:github.com/go-logr/logr": {
+      "version": "v1.4.4"
+    },
+    "go:github.com/go-sql-driver/mysql": {
+      "version": "v1.11.0"
+    },
+    "go:github.com/google/uuid": {
+      "version": "v1.6.0"
+    },
+    "go:github.com/hako/durafmt": {
+      "version": "v0.0.0-20210608085754-5c1018a4e16b"
+    },
+    "go:github.com/hashicorp/errwrap": {
+      "version": "v1.1.0"
+    },
+    "go:github.com/hashicorp/go-multierror": {
+      "version": "v1.1.1"
+    },
+    "go:github.com/hashicorp/golang-lru/v2": {
+      "version": "v2.0.7"
+    },
+    "go:github.com/jackc/pgpassfile": {
+      "version": "v1.0.0"
+    },
+    "go:github.com/jackc/pgservicefile": {
+      "version": "v0.0.0-20240606120523-5a60cdf6a761"
+    },
+    "go:github.com/jackc/pgx/v5": {
+      "version": "v5.13.0"
+    },
+    "go:github.com/jackc/puddle/v2": {
+      "version": "v2.2.3"
+    },
+    "go:github.com/jedib0t/go-pretty/v6": {
+      "version": "v6.9.3"
+    },
+    "go:github.com/jedisct1/go-dnsstamps": {
+      "version": "v0.0.0-20260518121737-6579dc73e4a2"
+    },
+    "go:github.com/jinzhu/inflection": {
+      "version": "v1.0.0"
+    },
+    "go:github.com/jinzhu/now": {
+      "version": "v1.1.5"
+    },
+    "go:github.com/mattn/go-colorable": {
+      "version": "v0.1.16"
+    },
+    "go:github.com/mattn/go-isatty": {
+      "version": "v0.0.20"
+    },
+    "go:github.com/mattn/go-runewidth": {
+      "version": "v0.0.16"
+    },
+    "go:github.com/mgutz/ansi": {
+      "version": "v0.0.0-20200706080929-d51e80ef957d"
+    },
+    "go:github.com/miekg/dns": {
+      "version": "v1.1.73"
+    },
+    "go:github.com/munnerz/goautoneg": {
+      "version": "v0.0.0-20191010083416-a7dc8b61c822"
+    },
+    "go:github.com/ncruces/go-strftime": {
+      "version": "v0.1.9"
+    },
+    "go:github.com/oapi-codegen/runtime": {
+      "version": "v1.9.1"
+    },
+    "go:github.com/onsi/ginkgo/v2": {
+      "version": "v2.34.0"
+    },
+    "go:github.com/pires/go-proxyproto": {
+      "version": "v0.16.0"
+    },
+    "go:github.com/prometheus/client_golang": {
+      "version": "v1.25.0"
+    },
+    "go:github.com/prometheus/client_model": {
+      "version": "v0.6.3"
+    },
+    "go:github.com/prometheus/common": {
+      "version": "v0.72.0"
+    },
+    "go:github.com/prometheus/procfs": {
+      "version": "v0.22.0"
+    },
+    "go:github.com/quic-go/qpack": {
+      "version": "v0.6.0"
+    },
+    "go:github.com/quic-go/quic-go": {
+      "version": "v0.66.0"
+    },
+    "go:github.com/ramr/go-reaper": {
+      "version": "v0.3.1"
+    },
+    "go:github.com/redis/go-redis/v9": {
+      "version": "v9.24.1"
+    },
+    "go:github.com/remyoudompheng/bigfft": {
+      "version": "v0.0.0-20230129092748-24d4a6f8daec"
+    },
+    "go:github.com/rivo/uniseg": {
+      "version": "v0.4.7"
+    },
+    "go:github.com/rs/cors": {
+      "version": "v1.11.1"
+    },
+    "go:github.com/santhosh-tekuri/jsonschema/v6": {
+      "version": "v6.0.3"
+    },
+    "go:github.com/sirupsen/logrus": {
+      "version": "v1.10.2"
+    },
+    "go:github.com/spf13/cobra": {
+      "version": "v1.10.2"
+    },
+    "go:github.com/spf13/pflag": {
+      "version": "v1.0.10"
+    },
+    "go:github.com/stretchr/objx": {
+      "version": "v0.5.3"
+    },
+    "go:github.com/stretchr/testify": {
+      "version": "v1.12.1"
+    },
+    "go:github.com/x-cray/logrus-prefixed-formatter": {
+      "version": "v0.5.2"
+    },
+    "go:go.uber.org/atomic": {
+      "version": "v1.12.0"
+    },
+    "go:go.yaml.in/yaml/v3": {
+      "version": "v3.0.5"
+    },
+    "go:golang.org/x/crypto": {
+      "version": "v0.59.0"
+    },
+    "go:golang.org/x/mod": {
+      "version": "v0.42.0"
+    },
+    "go:golang.org/x/net": {
+      "version": "v0.63.0"
+    },
+    "go:golang.org/x/sync": {
+      "version": "v0.25.0"
+    },
+    "go:golang.org/x/sys": {
+      "version": "v0.50.0"
+    },
+    "go:golang.org/x/term": {
+      "version": "v0.48.0"
+    },
+    "go:golang.org/x/text": {
+      "version": "v0.44.0"
+    },
+    "go:golang.org/x/time": {
+      "version": "v0.16.0"
+    },
+    "go:golang.org/x/tools": {
+      "version": "v0.52.0"
+    },
+    "go:google.golang.org/protobuf": {
+      "version": "v1.36.12"
+    },
+    "go:gopkg.in/yaml.v2": {
+      "version": "v2.4.0"
+    },
+    "go:gopkg.in/yaml.v3": {
+      "version": "v3.0.1"
+    },
+    "go:gorm.io/driver/mysql": {
+      "version": "v1.6.0"
+    },
+    "go:gorm.io/driver/postgres": {
+      "version": "v1.6.3"
+    },
+    "go:gorm.io/gorm": {
+      "version": "v1.31.2"
+    },
+    "go:modernc.org/libc": {
+      "version": "v1.49.3"
+    },
+    "go:modernc.org/mathutil": {
+      "version": "v1.6.0"
+    },
+    "go:modernc.org/memory": {
+      "version": "v1.8.0"
+    },
+    "go:modernc.org/sqlite": {
+      "version": "v1.23.1"
+    },
+    "go:stdlib": {
+      "version": "go1.27.1"
+    }
+  }
+}

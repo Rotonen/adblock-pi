@@ -43,6 +43,8 @@ jobs:
           sudo env GOTOOLCHAIN=local bash "$GITHUB_WORKSPACE/generate-sources.sh" "$1" "$(command -v go)"
           tar -tJf "$1.sources.tar.xz" > /dev/null
           sha256sum "$1.sources.tar.xz" > "$1.sources.tar.xz.sha256"
+          sha256sum "$1.licenses.json" > "$1.licenses.json.sha256"
+          sha256sum "$1.notices.tar.xz" > "$1.notices.tar.xz.sha256"
       - name: Read Syft version
         id: versions
         run: |
@@ -90,9 +92,20 @@ jobs:
           path: |
             ${{ runner.temp }}/image/*.img.xz.sources.tar.xz
             ${{ runner.temp }}/image/*.img.xz.sources.tar.xz.sha256
+            ${{ runner.temp }}/image/*.img.xz.licenses.json
+            ${{ runner.temp }}/image/*.img.xz.licenses.json.sha256
+            ${{ runner.temp }}/image/*.img.xz.notices.tar.xz
+            ${{ runner.temp }}/image/*.img.xz.notices.tar.xz.sha256
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
+      - name: Check reviewed license evidence
+        run: |
+          cd "$RUNNER_TEMP/image"
+          set -- ./*.img.xz.licenses.json
+          test "$#" -eq 1
+          test -f "$1"
+          python3 "$GITHUB_WORKSPACE/license-policy.py" check "$GITHUB_WORKSPACE/license-policy.json" "$1"
 
   image-build:
     if: always()
@@ -127,6 +140,8 @@ jobs:
           test "$#" -eq 1
           test -f "$1.spdx.json"
           test -f "$1.sources.tar.xz"
+          test -f "$1.licenses.json"
+          test -f "$1.notices.tar.xz"
           echo "image=$RUNNER_TEMP/attest/${1#./}" >> "$GITHUB_OUTPUT"
           echo "sbom=$RUNNER_TEMP/attest/${1#./}.spdx.json" >> "$GITHUB_OUTPUT"
       - name: Attest build provenance
@@ -139,6 +154,8 @@ jobs:
             ${{ steps.artifacts.outputs.image }}
             ${{ steps.artifacts.outputs.sbom }}
             ${{ steps.artifacts.outputs.image }}.sources.tar.xz
+            ${{ steps.artifacts.outputs.image }}.licenses.json
+            ${{ steps.artifacts.outputs.image }}.notices.tar.xz
       - name: Attest image SBOM
         if: >-
           ${{ needs.build-image.result == 'success' && (github.event_name != 'pull_request' ||
@@ -155,7 +172,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           IMAGE: ${{ steps.artifacts.outputs.image }}
         run: |
-          for file in "$IMAGE" "$IMAGE.spdx.json" "$IMAGE.sources.tar.xz"; do
+          for file in "$IMAGE" "$IMAGE.spdx.json" "$IMAGE.sources.tar.xz" "$IMAGE.licenses.json" \
+            "$IMAGE.notices.tar.xz"; do
             gh attestation verify "$file" --repo "$GITHUB_REPOSITORY" --source-ref "$GITHUB_REF"
           done
           gh attestation verify "$IMAGE" --repo "$GITHUB_REPOSITORY" \

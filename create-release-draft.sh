@@ -1,10 +1,11 @@
 #!/bin/bash
-# Create an unpublished release from verified image artifacts.
+# Publish a verified image release using an incomplete-marked draft.
 set -euo pipefail
 
 ASSETS="$(realpath "${1:?usage: create-release-draft.sh <artifact-dir>}")"
 : "${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is required}"
 : "${GITHUB_SHA:?GITHUB_SHA is required}"
+: "${GITHUB_OUTPUT:?GITHUB_OUTPUT is required}"
 cd "$ASSETS"
 
 shopt -s nullglob
@@ -15,6 +16,8 @@ files=(
   "$image" "$image.sha256"
   "$image.spdx.json" "$image.spdx.json.sha256"
   "$image.sources.tar.xz" "$image.sources.tar.xz.sha256"
+  "$image.licenses.json" "$image.licenses.json.sha256"
+  "$image.notices.tar.xz" "$image.notices.tar.xz.sha256"
 )
 for file in "${files[@]}"; do
   [ -s "$file" ] || { echo "error: missing or empty $file" >&2; exit 1; }
@@ -23,7 +26,8 @@ for file in "${files[@]}"; do
     exit 1
   }
 done
-sha256sum --check "$image.sha256" "$image.spdx.json.sha256" "$image.sources.tar.xz.sha256"
+sha256sum --check "$image.sha256" "$image.spdx.json.sha256" \
+  "$image.sources.tar.xz.sha256" "$image.licenses.json.sha256" "$image.notices.tar.xz.sha256"
 
 day="$(date -u +%Y.%m.%d)"
 releases="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')"
@@ -34,8 +38,9 @@ while IFS= read -r tag; do
   case "$tag" in
     "$day".*)
       suffix="${tag#"$day".}"
-      if [[ "$suffix" =~ ^[0-9]+$ ]] && (( 10#$suffix >= next )); then
-        next=$((10#$suffix + 1))
+      if [[ "$suffix" =~ ^[0-9]+$ ]]; then
+        [ "${#suffix}" -le 18 ] || { echo "error: release sequence is too large" >&2; exit 1; }
+        if (( 10#$suffix >= next )); then next=$((10#$suffix + 1)); fi
       fi
       ;;
   esac
@@ -60,6 +65,7 @@ actual="$(gh release view "$version" --repo "$GITHUB_REPOSITORY" --json isDraft,
     end' | LC_ALL=C sort)"
 [ "$actual" = "$expected" ] || { echo "error: uploaded assets do not match" >&2; exit 1; }
 
-gh release edit "$version" --repo "$GITHUB_REPOSITORY" --draft --title "$version" \
-  --notes "Built from $GITHUB_SHA. Review third-party licenses, notices and corresponding source before publishing."
-echo "==> Draft $version is ready for compliance review"
+gh release edit "$version" --repo "$GITHUB_REPOSITORY" --draft=false --title "$version" \
+  --notes "Built from $GITHUB_SHA. Corresponding sources and third-party notices are included in the release assets."
+echo "tag=$version" >> "$GITHUB_OUTPUT"
+echo "==> Published $version"

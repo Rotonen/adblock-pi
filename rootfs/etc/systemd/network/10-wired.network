@@ -1,0 +1,16 @@
+[Match]
+Type=ether
+
+[Link]
+RequiredForOnline=routable
+
+[Network]
+DHCP=ipv4
+
+[DHCPv4]
+# Identify by MAC, so a static lease on the router keeps working.
+ClientIdentifier=mac
+# DNS and NTP come from this image's own config, the hostname stays "adblock".
+UseDNS=no
+UseHostname=no
+UseNTP=no

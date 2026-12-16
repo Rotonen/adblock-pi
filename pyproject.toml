@@ -1,0 +1,17 @@
+[project]
+name = "adblock-pi"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "editorconfig-checker==3.11.1",
+    "pre-commit==4.3.0",
+    "rumdl==0.4.2",
+    "shellcheck-py==0.11.0.1",
+    "yamllint==1.37.1",
+]
+
+[tool.rumdl.MD013]
+line-length = 120

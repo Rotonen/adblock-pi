@@ -1,0 +1,8 @@
+// Keep our edited conffiles (e.g. /etc/nftables.conf) instead of holding the package back.
+Dpkg::Options { "--force-confdef"; "--force-confold"; };
+
+// Upgrade everything from every configured repository, reboot at 03:00 UTC when required.
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "03:00";
+Unattended-Upgrade::Origins-Pattern { "origin=*"; };
+Unattended-Upgrade::Remove-Unused-Dependencies "true";

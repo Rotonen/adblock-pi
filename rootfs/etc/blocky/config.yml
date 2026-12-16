@@ -1,0 +1,37 @@
+# Upstream: systemd-resolved on loopback, which forwards to Quad9 over DNS-over-TLS.
+upstreams:
+  groups:
+    default:
+      - 127.0.0.1:5053
+  init:
+    strategy: fast
+  timeout: 5s
+
+# Used to resolve the blocklist hosts.
+bootstrapDns:
+  - 127.0.0.1:5053
+
+# The Pi has no clock battery, and DoT certificate checks fail while the clock is wrong.
+# NTP server names therefore go to the same Quad9 servers over plain DNS, so time
+# sync, and with it DoT, always recovers. NTP itself is unauthenticated, so nothing is lost.
+conditional:
+  mapping:
+    ntp.org: 9.9.9.11,149.112.112.11
+
+blocking:
+  clientGroupsBlock:
+    default:
+      - ads
+  denylists:
+    ads:
+      - https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+      - https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.txt
+  # Answer queries while the lists download; keep the last good copy across reboots.
+  loading:
+    downloads:
+      cachePath: /var/cache/blocky/lists
+      timeout: 60s
+    strategy: fast
+
+queryLog:
+  type: none

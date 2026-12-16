@@ -1,0 +1,3 @@
+{
+  "Exclude": ["(^|/)(\\.git|\\.venv|\\.rumdl_cache)/"]
+}

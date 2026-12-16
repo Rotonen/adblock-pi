@@ -1,0 +1,142 @@
+# adblock-pi
+
+A minimal, headless alternative to [Pi-hole][pihole] for [Raspberry Pi 3][pi].
+It uses [Blocky][blocky] to filter ads and [Quad9][quad9] for malware-blocking
+DNS over TLS. Blocky serves DNS on the DHCP-assigned address, avoiding the fixed
+listener configuration used by some [systemd-resolved][resolved] and
+[hblock][hblock] setups.
+
+[Pi 4 and Zero 2 W][pi] may also work, but are untested. Ethernet is required;
+the Zero 2 W needs a compatible USB Ethernet adapter. Pi 4 EEPROM updates are
+not included, and Pi 5 is not supported.
+
+## Use
+
+Flash the `.img.xz` image with [balenaEtcher][etcher], connect Ethernet, and
+power on the Pi. Find its DHCP address on your router, reserve it, and configure
+your network to use it for DNS. The hostname is `adblock`.
+
+Only DNS and ping from private IPv4 networks are accepted. There is no SSH or
+web interface.
+
+## Build
+
+Build on [Linux][linux] with root access, network access, several gigabytes of
+free disk space, loop devices, and permission to mount filesystems and create a
+network namespace. The host needs `curl`, `xz`, `nft`, and standard GNU and
+util-linux tools, including `flock`, `losetup`, `unshare` and `fstrim`.
+
+On [Debian 13][debian], install the host tools with:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y bash coreutils curl findutils grep gzip mount nftables sed tar util-linux xz-utils
+```
+
+On a non-ARM64 host, install [QEMU][qemu] user-mode emulation and register
+`qemu-aarch64` with binfmt_misc. For Debian 13:
+
+```sh
+sudo apt-get install -y qemu-user-binfmt
+cat /proc/sys/fs/binfmt_misc/qemu-aarch64
+```
+
+The registration must be enabled and include `F` in its flags, so the
+interpreter remains available inside the image's chroot. Registration names
+and setup vary by distribution.
+
+Run the build with an existing output directory:
+
+```sh
+sudo bash build.sh /path/to/existing-output-directory
+```
+
+The script downloads [Raspberry Pi OS Lite][raspios] and Blocky, verifies
+their checksums, and produces a timestamped `.img.xz` and checksum. Existing
+images are not overwritten. Builds use `/var/tmp/adblock-pi`; a second build
+exits if one is already running.
+
+### macOS
+
+A [Podman][podman] machine provides a Linux VM. Create one with
+`podman machine init` if needed, start it with `podman machine start`, and enter
+it with `podman machine ssh`. Check the Linux prerequisites above inside the
+VM; the project and output directories must be shared into it.
+
+For example, inside the VM, replace the path with your shared project directory:
+
+```sh
+cd "/Users/YOUR_USER/path/to/adblock-pi"
+sudo bash build.sh .
+```
+
+## Operation
+
+The root filesystem expands on first boot. Wired Ethernet uses IPv4 DHCP;
+Wi-Fi and Bluetooth are disabled.
+
+Blocky applies [StevenBlack's hosts][stevenblack] and [HaGeZi Pro][hagezi] to
+all clients. Together they provide broad ad and tracker coverage, including
+device trackers, with a balance between filtering and breakage. They are not
+equivalent to hblock's default list.
+
+Other requests go to Quad9 over DNS over TLS. Blocky answers while lists download
+and caches them on disk; filtering may be unavailable on first boot until the
+lists load. [NTP pool][ntp] lookups use plaintext DNS so time can recover when
+the clock is wrong.
+
+[Unattended upgrades][unattended] cover all configured [APT][apt] repositories
+and remove unused dependencies. Package lists are scheduled to refresh between
+01:00 and 01:15 UTC, upgrades at 02:00, and a reboot at 03:00 if required.
+Existing configuration files are kept during package upgrades.
+
+Blocky is pinned to the version in `build.sh`; APT does not upgrade it. To
+change its version or configuration, update the source and rebuild, or edit
+the SD card offline. There is no remote administration interface.
+
+The build has been verified offline; real-hardware behavior remains untested.
+
+## Development
+
+Run the [rumdl][rumdl], [ShellCheck][shellcheck], [yamllint][yamllint] and
+[EditorConfig Checker][ec] checks with [uv][uv]:
+
+```sh
+uv run --locked rumdl check .
+uv run --locked shellcheck build.sh
+uv run --locked yamllint .yamllint .pre-commit-config.yaml rootfs
+uv run --locked ec .
+```
+
+After initializing Git, install the [pre-commit][pre-commit] hook with
+`uv run --locked pre-commit install`.
+
+## License
+
+This repository's original content is available for private, non-commercial
+use at your own risk; see [LICENSE](LICENSE). Issues are welcome; contributions
+are not accepted.
+
+[pihole]: https://pi-hole.net/
+[pi]: https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
+[blocky]: https://0xerr0r.github.io/blocky/
+[quad9]: https://quad9.net/
+[resolved]: https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html
+[hblock]: https://github.com/hectorm/hblock
+[etcher]: https://etcher.balena.io/
+[linux]: https://www.kernel.org/
+[debian]: https://www.debian.org/
+[qemu]: https://www.qemu.org/
+[podman]: https://podman.io/
+[raspios]: https://www.raspberrypi.com/software/operating-systems/
+[ntp]: https://www.ntppool.org/
+[apt]: https://wiki.debian.org/Apt
+[unattended]: https://wiki.debian.org/UnattendedUpgrades
+[stevenblack]: https://github.com/StevenBlack/hosts
+[hagezi]: https://github.com/hagezi/dns-blocklists
+[uv]: https://docs.astral.sh/uv/
+[rumdl]: https://github.com/rvben/rumdl
+[shellcheck]: https://www.shellcheck.net/
+[yamllint]: https://yamllint.readthedocs.io/
+[ec]: https://github.com/editorconfig-checker/editorconfig-checker
+[pre-commit]: https://pre-commit.com/

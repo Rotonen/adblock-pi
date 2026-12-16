@@ -96,7 +96,7 @@ and remove unused dependencies. Package lists are scheduled to refresh between
 01:00 and 01:15 UTC, upgrades at 02:00, and a reboot at 03:00 if required.
 Existing configuration files are kept during package upgrades.
 
-Blocky is pinned to the version in `build.sh`; APT does not upgrade it. To
+Blocky is pinned to the version in `versions.txt`; APT does not upgrade it. To
 change its version or configuration, update the source and rebuild, or edit
 the SD card offline. There is no remote administration interface.
 
@@ -105,13 +105,15 @@ The build has been verified offline; real-hardware behavior remains untested.
 ## Development
 
 Run the [rumdl][rumdl], [ShellCheck][shellcheck], [yamllint][yamllint] and
-[EditorConfig Checker][ec] checks with [uv][uv]:
+[EditorConfig Checker][ec] checks with [uv][uv], and validate Renovate with npm:
 
 ```sh
 uv run --locked rumdl check .
-uv run --locked shellcheck build.sh tests/test-image.sh
+uv run --locked shellcheck -x build.sh tests/test-image.sh
 uv run --locked yamllint .yamllint .pre-commit-config.yaml .github rootfs
 uv run --locked ec .
+npm ci
+npm run renovate:validate
 ```
 
 After initializing Git, install the [pre-commit][pre-commit] hook with
@@ -121,6 +123,17 @@ Use a pull request for each self-contained change. Sign commits and keep them
 atomic, without WIP or snapshot commits; rebase the branch as needed. Pull
 requests are squash-merged without a required approval; GitHub signs the
 resulting commit.
+
+Renovate runs nightly at 02:00 UTC and can also be started manually. It needs a
+GitHub App installed on this repository with [Renovate's permissions][renovate-app],
+the `RENOVATE_APP_CLIENT_ID` Actions variable, and the `RENOVATE_APP_PRIVATE_KEY`
+Actions secret. Its configuration is checked on pull requests; GitHub auto-merges
+Renovate PRs after required checks pass.
+Routine updates have a 14-day release-age hold; vulnerability fixes from GitHub
+alerts or experimental OSV alerts bypass it. Package managers can resolve newer
+transitive packages during lockfile updates.
+Pi OS tracking sees only the latest image, so it must remain latest long enough
+to pass the hold.
 
 ## License
 
@@ -151,3 +164,4 @@ are not accepted.
 [yamllint]: https://yamllint.readthedocs.io/
 [ec]: https://github.com/editorconfig-checker/editorconfig-checker
 [pre-commit]: https://pre-commit.com/
+[renovate-app]: https://docs.renovatebot.com/modules/platform/github/#running-as-a-github-app

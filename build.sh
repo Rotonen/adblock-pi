@@ -7,9 +7,10 @@ OUT_DIR="$(realpath "${1:?usage: build.sh <output-dir>}")"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK=/var/tmp/adblock-pi
 
-BASE_URL="https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-12-16"
-BASE_IMG="2026-12-16-raspios-trixie-arm64-lite.img"
-BLOCKY_VER="v0.38.0"
+# shellcheck source=versions.txt
+source "$HERE/versions.txt"
+BASE_URL="https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-${RASPI_OS_IMAGE%/*}"
+BASE_IMG="${RASPI_OS_IMAGE##*/}"
 
 # What the appliance is for. Everything else not required by these is removed.
 KEEP=(

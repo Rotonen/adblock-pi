@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices"],
+  "ignorePresets": ["security:minimumReleaseAgeNpm"],
+  "automerge": false,
+  "minimumReleaseAge": "14 days",
+  "osvVulnerabilityAlerts": true,
+  "separateMajorMinor": false,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^versions\\.txt$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[A-Z_]+=\"(?<currentValue>[^\"]+)\""
+      ]
+    }
+  ],
+  "customDatasources": {
+    "raspi-os": {
+      "defaultRegistryUrlTemplate": "https://downloads.raspberrypi.com/os_list_imagingutility_v4.json",
+      "transformTemplates": [
+        "os_list.subitems[name = 'Raspberry Pi OS Lite (64-bit)' and release_date]",
+        "{'path': $substringAfter(url, '/raspios_lite_arm64-'), 'date': release_date}",
+        "{'v': $substringBefore(path, '.xz'), 'date': $sort([date, $substring(path, 0, 10)])[-1]}",
+        "{'releases': [{'version': v, 'releaseTimestamp': date & 'T23:59:59Z'}]}"
+      ]
+    }
+  },
+  "packageRules": [
+    {
+      "matchDatasources": ["custom.raspi-os"],
+      "versioning": "regex:^(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})/.*$"
+    },
+    {
+      "matchDatasources": ["npm", "pypi"],
+      "groupName": "{{{depName}}}"
+    }
+  ],
+  "platformCommit": "enabled"
+}

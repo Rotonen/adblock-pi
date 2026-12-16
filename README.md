@@ -122,6 +122,11 @@ atomic, without WIP or snapshot commits; rebase the branch as needed. Pull
 requests are squash-merged without a required approval; GitHub signs the
 resulting commit.
 
+Renovate runs nightly at 02:00 UTC and can also be started manually. It needs a
+GitHub App installed on this repository with [Renovate's permissions][renovate-app],
+the `RENOVATE_APP_ID` Actions variable, and the `RENOVATE_APP_PRIVATE_KEY`
+Actions secret. Its configuration is checked on pull requests; automerge is off.
+
 ## License
 
 This repository's original content is available for private, non-commercial
@@ -151,3 +156,4 @@ are not accepted.
 [yamllint]: https://yamllint.readthedocs.io/
 [ec]: https://github.com/editorconfig-checker/editorconfig-checker
 [pre-commit]: https://pre-commit.com/
+[renovate-app]: https://docs.renovatebot.com/modules/platform/github/#running-as-a-github-app

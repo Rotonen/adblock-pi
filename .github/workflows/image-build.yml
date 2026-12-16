@@ -42,6 +42,7 @@ jobs:
           set -- ./*.img.xz
           sudo env GOTOOLCHAIN=local bash "$GITHUB_WORKSPACE/generate-sources.sh" "$1" "$(command -v go)"
           tar -tJf "$1.sources.tar.xz" > /dev/null
+          tar -tJf "$1.notices.tar.xz" > /dev/null
           sha256sum "$1.sources.tar.xz" > "$1.sources.tar.xz.sha256"
           sha256sum "$1.licenses.json" > "$1.licenses.json.sha256"
           sha256sum "$1.notices.tar.xz" > "$1.notices.tar.xz.sha256"

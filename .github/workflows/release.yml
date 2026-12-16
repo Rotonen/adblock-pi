@@ -17,9 +17,10 @@ jobs:
     uses: ./.github/workflows/image-build.yml
     permissions:
       actions: read
-      contents: read
+      contents: write
       attestations: write
       id-token: write
+      pull-requests: write
 
   publish:
     if: github.event_name != 'pull_request'

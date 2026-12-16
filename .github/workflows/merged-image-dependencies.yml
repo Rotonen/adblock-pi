@@ -1,0 +1,84 @@
+name: merged-image-dependencies
+
+"on":
+  pull_request:
+    types: [closed]
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  submit:
+    if: >-
+      ${{ github.event.pull_request.merged &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch &&
+      github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-slim
+    steps:
+      - name: Download the merged image SBOM
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          MERGE_SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          head_tree="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$HEAD_SHA" --jq .tree.sha)"
+          merge_tree="$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$MERGE_SHA" --jq .tree.sha)"
+          test "$head_tree" = "$merge_tree"
+          for _ in {1..12}; do
+            run_id="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow image-build.yml \
+              --branch "$HEAD_REF" --event pull_request --limit 100 \
+              --json databaseId,headSha,status,conclusion \
+              --jq "[.[] | select(.headSha == \"$HEAD_SHA\" and .status == \"completed\" and
+                .conclusion == \"success\")][0].databaseId")"
+            if [ -n "$run_id" ] && [ "$run_id" != null ]; then break; fi
+            sleep 10
+          done
+          test -n "$run_id" && test "$run_id" != null
+          gh run download "$run_id" --repo "$GITHUB_REPOSITORY" \
+            --name image-sbom --dir "$RUNNER_TEMP/sbom"
+      - name: Read Syft version
+        id: versions
+        run: |
+          cd "$RUNNER_TEMP/sbom"
+          sha256sum --check ./*.spdx.json.sha256
+          set -- ./*.spdx.json
+          test "$#" -eq 1
+          test -f "$1"
+          version="$(jq -er '[.creationInfo.creators[] | select(startswith("Tool: syft-")) |
+            ltrimstr("Tool: syft-")] | first | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' "$1")"
+          echo "syft=v$version" >> "$GITHUB_OUTPUT"
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
+        id: syft
+        with:
+          syft-version: ${{ steps.versions.outputs.syft }}
+      - name: Submit merged image dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYFT: ${{ steps.syft.outputs.cmd }}
+          SYFT_CHECK_FOR_APP_UPDATE: "false"
+          SHA: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          cd "$RUNNER_TEMP/sbom"
+          set -- ./*.spdx.json
+          "$SYFT" convert "$1" -o "github-json=$RUNNER_TEMP/dependencies.json"
+          jq --slurpfile sbom "$1" --arg sha "$SHA" --arg id "$GITHUB_RUN_ID" '
+            .job = {id: $id, correlator: "released-image"} |
+            .sha = $sha |
+            .ref = "refs/heads/main" |
+            .scanned = $sbom[0].creationInfo.created |
+            .detector = {
+              name: "syft",
+              version: ([$sbom[0].creationInfo.creators[] | select(startswith("Tool: syft-")) |
+                ltrimstr("Tool: syft-")] | first // error("missing Syft version")),
+              url: "https://github.com/anchore/syft"
+            } |
+            .manifests = (.manifests | to_entries |
+              if length == 1 then
+                {"image.spdx.json": (.[0].value | .name = "image.spdx.json" |
+                  .file = {source_location: "versions.txt"})}
+              else error("expected one manifest") end)
+          ' "$RUNNER_TEMP/dependencies.json" > "$RUNNER_TEMP/snapshot.json"
+          gh api "repos/$GITHUB_REPOSITORY/dependency-graph/snapshots" \
+            --input "$RUNNER_TEMP/snapshot.json" | jq -e '.result == "SUCCESS" or .result == "ACCEPTED"'

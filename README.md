@@ -182,7 +182,13 @@ resulting commit.
 
 The image workflow's `build-and-test-image` job creates and tests the image.
 The required `verify-image-and-attestations` check verifies its artifacts and
-attestations. The required `release-tests` check runs the publication and
+attestations. For same-repository PRs, image dependencies are submitted before
+the required dependency reviews; the branch must be up to date for the image
+to match its head commit. On merge, the same SBOM is submitted for the merge
+commit as the baseline for later PRs, without rebuilding. The dependency graph
+therefore tracks the latest merged build until the next release. Forked PRs
+cannot submit image dependencies with their restricted token. The required
+`release-tests` check runs the publication and
 license-policy tests on every pull request. The release workflow reuses these
 checks for releases, but does not run on pull requests.
 

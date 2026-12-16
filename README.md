@@ -111,6 +111,11 @@ uv run --locked ec .
 After initializing Git, install the [pre-commit][pre-commit] hook with
 `uv run --locked pre-commit install`.
 
+Use a pull request for each self-contained change. Sign commits and keep them
+atomic, without WIP or snapshot commits; rebase the branch as needed. Pull
+requests are squash-merged without a required approval; GitHub signs the
+resulting commit.
+
 ## License
 
 This repository's original content is available for private, non-commercial

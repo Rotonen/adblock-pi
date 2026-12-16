@@ -104,7 +104,7 @@ Run the [rumdl][rumdl], [ShellCheck][shellcheck], [yamllint][yamllint] and
 ```sh
 uv run --locked rumdl check .
 uv run --locked shellcheck build.sh
-uv run --locked yamllint .yamllint .pre-commit-config.yaml rootfs
+uv run --locked yamllint .yamllint .pre-commit-config.yaml .github rootfs
 uv run --locked ec .
 ```
 

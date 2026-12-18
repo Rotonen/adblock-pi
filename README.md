@@ -23,14 +23,14 @@ accepted. There is no SSH or web interface.
 
 Blocky applies [StevenBlack's hosts][stevenblack] and [HaGeZi Pro][hagezi].
 Queries go to Quad9 over DNS over TLS. Filtering may be unavailable on first
-boot while blocklists download. [NTP pool][ntp] lookups use plaintext DNS so
-the clock can recover when it is wrong.
+boot while blocklists download. [NTP pool][ntp] lookups use plaintext DNS to
+recover an incorrect clock.
 
 [Unattended upgrades][unattended] install updates from configured [APT][apt]
 repositories. Package lists refresh between 01:00 and 01:15 UTC; upgrades run
 at 02:00, with a reboot at 03:00 if needed. Existing configuration files are
-kept during upgrades. Blocky is pinned and is updated by rebuilding the image
-or editing the SD card offline.
+kept during upgrades. Blocky is pinned to the image: change its version in the
+source and rebuild, or edit its configuration on the SD card offline.
 
 ## Build
 
@@ -143,106 +143,46 @@ bash tests/test-publish-release.sh
 After initializing Git, install the [pre-commit][pre-commit] hook with
 `uv run --locked pre-commit install`.
 
-Use a pull request for each self-contained change. Sign commits and keep them
-atomic, without WIP or snapshot commits; rebase the branch as needed. Pull
-requests are squash-merged without a required approval; GitHub signs the
-resulting commit.
-
-The image workflow's `build-and-test-image` job creates and tests the image.
-The required `verify-image-and-attestations` check verifies its artifacts and
-attestations. For same-repository PRs, image dependencies are submitted before
-the required dependency reviews; the branch must be up to date for the image
-to match its head commit. On merge, the same SBOM is submitted for the merge
-commit as the baseline for later PRs, without rebuilding. The dependency graph
-therefore tracks the latest merged build until the next release. Forked PRs
-cannot submit image dependencies with their restricted token. The required
-`release-tests` check runs the publication and
-license-policy tests on every pull request. The release workflow reuses these
-checks for releases, but does not run on pull requests.
-
-Renovate runs hourly and can also be started manually. It needs a
-GitHub App installed on this repository with [Renovate's permissions][renovate-app],
-the `RENOVATE_APP_CLIENT_ID` Actions variable, and the `RENOVATE_APP_PRIVATE_KEY`
-Actions secret. Its configuration is checked on pull requests; GitHub auto-merges
-Renovate PRs after required checks pass.
-PRs must be up to date with `main` before merging. Without access to a merge
-queue, merging one PR leaves others needing a rebase and fresh checks. Hourly
-runs help Renovate keep those PRs moving; scheduled starts are best effort.
-Routine updates have a 14-day release-age hold; vulnerability fixes from GitHub
-alerts or experimental OSV alerts bypass it. Package managers can resolve newer
-transitive packages during lockfile updates.
-Pi OS tracking sees only the latest image, so it must remain latest long enough
-to pass the hold.
-
 ## Releases
 
-The release workflow starts a build each Sunday at 05:00 UTC and can also be
-started manually from `main`. Scheduled starts are best effort. It builds and
-tests a fresh image and verifies its attestations. After the reviewed license
-policy passes, it creates a draft with the image, SBOM, source and notice
-archives, license inventory and their checksums. It verifies every asset, then
-publishes the immutable release and submits the SBOM to GitHub's dependency
-graph. The version is `YYYY.MM.DD.N`, using the UTC date when the draft is
-created and a sequence starting at zero. Existing tags and releases reserve
-their sequence numbers.
-
-If the license policy is unapproved or its evidence changes, publication stops.
-If an asset is missing or at least 2 GiB, the workflow fails before creating a
-draft. If uploading or verification fails, an `incomplete` draft remains; do
-not publish it. Correct the problem and run the workflow again. If dependency
-submission fails after publication, rerun the `release-dependencies` workflow
-manually with the published tag.
+Releases build a fresh image each Sunday at 05:00 UTC or can be started
+manually from `main`. Each immutable release includes the image, SBOM, source
+and notice archives, license inventory, checksums and attestations. The version
+format is `YYYY.MM.DD.N`, using the UTC date and a sequence starting at zero.
+Published image SBOMs are submitted to GitHub's dependency graph for alerts in
+supported ecosystems.
 
 ## Third-party compliance
 
-The image includes software and firmware under their own licenses. The SBOM is
-an inventory, not proof of compliance. Before approving or updating the release
-license policy:
+The image contains software and firmware under third-party licenses. Its SBOM
+is an inventory, not a compliance determination. Raspberry Pi firmware has its
+own terms; Blocky's dependencies include the AGPL-3.0-licensed
+`github.com/ThinkChaos/parcour`, and the SBOM does not identify most embedded
+Go modules' licenses.
 
-1. Review the SBOM's detected and unknown licenses against the installed
-   packages, firmware, Blocky and its embedded Go modules.
-2. Check redistribution terms and retain all required copyright notices,
-   license texts and `NOTICE` files. The source archive includes installed
-   package documentation and Go module archives; check them for gaps.
-3. Confirm that the archive contains the exact required corresponding source,
-   patches and build and installation information. Resolve missing material
-   before publishing; upstream links may stop serving older versions.
+The release gate compares collected evidence with the reviewed
+`license-policy.json`. It inventories Debian copyright and common license
+files, Go module and toolchain notices, and recognizable source headers. New
+components, missing notices or changed evidence require review; version changes
+alone do not. The scan cannot detect every license obligation.
 
-The source archive includes installed package notices under `notices/` and Go
-module source archives under `go/modules/`. The smaller notice archive contains
-Debian, Go module and Go toolchain notices directly. Blocky's dependencies include
-`github.com/ThinkChaos/parcour`, which is AGPL-3.0-licensed. The current SBOM
-does not identify most embedded Go modules' licenses. Review the combined
-binary's obligations and downstream rights; do not rely on the SBOM alone.
-Raspberry Pi firmware also has its own redistribution and hardware-use terms.
+Before approving a policy change, review detected and unknown licenses against
+the corresponding source, notices and redistribution terms. The source archive
+contains package notices under `notices/` and Go module sources under
+`go/modules/`; the notice archive contains Debian, Go module and Go toolchain
+notices. Check for missing license texts, corresponding source, patches, and
+build or installation information.
 
-The release build inventories installed Debian copyright and common license
-files and license and notice files in every embedded Go module and the Go
-toolchain, plus recognizable source headers. Pull request image builds enforce
-the same policy. To prepare a policy for review, download the `image-sources`
-artifact from a build and use its `.img.xz.licenses.json` file:
+To prepare evidence for review, download the `image-sources` artifact from a
+build and create a draft policy:
 
 ```sh
 jq '{schema, approved: false, evidence, versions}' image.img.xz.licenses.json > license-policy.json
 ```
 
-Review the corresponding source archive and obligations above, then set
-`approved` to `true` in a reviewed pull request. Builds publish automatically
-only if component names, collected notice hashes and recognizable source headers
-match the approved policy; version changes alone do not block release. New
-components, missing notices or changed evidence require another policy review.
-The header scan covers only recognizable declarations near the start of Go, C
-and assembly files; it cannot detect every license obligation and does not
-replace legal review.
-
-The repository license applies only to original content and does not restrict
-rights granted by third-party licenses. Firmware and binary-only components need
-particular review.
-
-Published releases submit their image SBOM to GitHub's dependency graph for
-Dependabot alerts in supported ecosystems. Alerts do not cover every component.
-The release workflow explicitly calls the release-dependencies workflow:
-releases published using `GITHUB_TOKEN` do not trigger the `release` event.
+Review the evidence and corresponding sources before setting `approved` to
+`true` in a reviewed change. The repository license covers only original
+content; it does not change rights under third-party licenses.
 
 ## License
 
@@ -272,7 +212,6 @@ are not accepted.
 [yamllint]: https://yamllint.readthedocs.io/
 [ec]: https://github.com/editorconfig-checker/editorconfig-checker
 [pre-commit]: https://pre-commit.com/
-[renovate-app]: https://docs.renovatebot.com/modules/platform/github/#running-as-a-github-app
 [syft]: https://github.com/anchore/syft
 [go]: https://go.dev/
 [gh]: https://cli.github.com/

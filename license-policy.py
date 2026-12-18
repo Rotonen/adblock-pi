@@ -8,6 +8,7 @@ import re
 import sys
 import tarfile
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 
@@ -153,8 +154,70 @@ def inventory(root, notice_dir=None):
     return {"schema": 1, "evidence": dict(sorted(evidence.items())), "versions": dict(sorted(versions.items()))}
 
 
-def check(policy, current):
-    if policy.get("schema") != 1 or current.get("schema") != 1:
+def sbom_inventory(sbom):
+    if not isinstance(sbom, dict):
+        raise ValueError("invalid SBOM")
+    if sbom.get("spdxVersion") != "SPDX-2.3":
+        raise ValueError("unsupported SBOM version")
+    packages = sbom.get("packages")
+    if not isinstance(packages, list):
+        raise ValueError("missing SBOM packages")
+
+    components = []
+    for package in packages:
+        if not isinstance(package, dict):
+            raise ValueError("invalid SBOM package")
+        if package.get("primaryPackagePurpose") == "FILE":
+            continue
+        refs = package.get("externalRefs", [])
+        if not isinstance(refs, list) or not all(isinstance(ref, dict) for ref in refs):
+            raise ValueError(f"invalid SBOM external references: {package.get('name', 'unnamed')}")
+        purls = [
+            ref.get("referenceLocator")
+            for ref in refs
+            if ref.get("referenceType") == "purl"
+        ]
+        if len(purls) != 1 or not isinstance(purls[0], str) or not purls[0].startswith("pkg:"):
+            raise ValueError(f"SBOM component has no unique purl: {package.get('name', 'unnamed')}")
+        license_declared = package.get("licenseDeclared") or "NOASSERTION"
+        license_concluded = package.get("licenseConcluded") or "NOASSERTION"
+        license_info = package.get("licenseInfoInFiles", [])
+        if not isinstance(license_declared, str) or not isinstance(license_concluded, str):
+            raise ValueError(f"invalid SBOM license: {package.get('name', 'unnamed')}")
+        if not isinstance(license_info, list) or not all(isinstance(item, str) for item in license_info):
+            raise ValueError(f"invalid SBOM license information: {package.get('name', 'unnamed')}")
+        name = package.get("name")
+        version = package.get("versionInfo")
+        source = package.get("sourceInfo", "")
+        if any(value is not None and not isinstance(value, str) for value in (name, version, source)):
+            raise ValueError(f"invalid SBOM component metadata: {package.get('name', 'unnamed')}")
+        components.append({
+            "purl": purls[0],
+            "name": name,
+            "version": version,
+            "license_declared": license_declared,
+            "license_concluded": license_concluded,
+            "license_info_in_files": sorted(set(license_info)),
+            "source": source,
+        })
+
+    if not components:
+        raise ValueError("no SBOM components")
+    components.sort(key=lambda item: json.dumps(item, sort_keys=True, separators=(",", ":")))
+    serialized = json.dumps(components, sort_keys=True, separators=(",", ":")).encode()
+    licenses = Counter(item["license_declared"] for item in components)
+    return {
+        "component_count": len(components),
+        "components_sha256": digest(serialized),
+        "distinct_declared_licenses": len(licenses),
+        "noassertion_declared_count": licenses.get("NOASSERTION", 0),
+    }
+
+
+def check(policy, current, sbom):
+    if not isinstance(policy, dict) or not isinstance(current, dict):
+        raise ValueError("invalid license policy or evidence")
+    if policy.get("schema") != 2 or current.get("schema") != 1:
         raise ValueError("unsupported license evidence schema")
     if policy.get("approved") is not True:
         raise ValueError("license policy has not been approved")
@@ -165,6 +228,16 @@ def check(policy, current):
     if expected != actual:
         changed = sorted(key for key in expected.keys() | actual.keys() if expected.get(key) != actual.get(key))
         raise ValueError("license evidence changed: " + ", ".join(changed))
+    expected_versions = policy.get("versions")
+    actual_versions = current.get("versions")
+    if not isinstance(expected_versions, dict) or not isinstance(actual_versions, dict):
+        raise ValueError("missing component versions")
+    if expected_versions != actual_versions:
+        changed = sorted(expected_versions.keys() | actual_versions.keys())
+        changed = [key for key in changed if expected_versions.get(key) != actual_versions.get(key)]
+        raise ValueError("component versions changed: " + ", ".join(changed))
+    if policy.get("sbom") != sbom_inventory(sbom):
+        raise ValueError("SBOM component or license inventory changed")
 
 
 def main():
@@ -173,17 +246,27 @@ def main():
     collect = subparsers.add_parser("inventory")
     collect.add_argument("sources", type=Path)
     collect.add_argument("--notices", type=Path)
+    summarize = subparsers.add_parser("sbom")
+    summarize.add_argument("file", type=Path)
     verify = subparsers.add_parser("check")
     verify.add_argument("policy", type=Path)
     verify.add_argument("inventory", type=Path)
+    verify.add_argument("sbom", type=Path)
     args = parser.parse_args()
     try:
         if args.command == "inventory":
             json.dump(inventory(args.sources, args.notices), sys.stdout, indent=2, sort_keys=True)
             print()
+        elif args.command == "sbom":
+            json.dump(sbom_inventory(json.loads(args.file.read_text())), sys.stdout, indent=2, sort_keys=True)
+            print()
         else:
-            check(json.loads(args.policy.read_text()), json.loads(args.inventory.read_text()))
-            print("License evidence matches the reviewed policy.")
+            check(
+                json.loads(args.policy.read_text()),
+                json.loads(args.inventory.read_text()),
+                json.loads(args.sbom.read_text()),
+            )
+            print("Release component and license evidence matches the reviewed policy.")
     except (OSError, ValueError, KeyError, zipfile.BadZipFile, tarfile.TarError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1

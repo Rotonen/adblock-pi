@@ -105,8 +105,11 @@ jobs:
           cd "$RUNNER_TEMP/image"
           set -- ./*.img.xz.licenses.json
           test "$#" -eq 1
-          test -f "$1"
-          python3 "$GITHUB_WORKSPACE/license-policy.py" check "$GITHUB_WORKSPACE/license-policy.json" "$1"
+          licenses="$1"
+          set -- ./*.img.xz.spdx.json
+          test "$#" -eq 1
+          test -f "$licenses" && test -f "$1"
+          python3 "$GITHUB_WORKSPACE/license-policy.py" check "$GITHUB_WORKSPACE/license-policy.json" "$licenses" "$1"
 
   verify-image-and-attestations:
     if: always()

@@ -158,21 +158,29 @@ supported ecosystems.
 
 ## Licenses and source
 
-Each release includes an SBOM, corresponding source, and notices. The source
-archive contains source packages for the installed Debian packages, Blocky,
-its Go modules, the Go toolchain, and this project.
+The image redistributes software from Debian and other upstream projects.
+Their licenses determine whether and under what conditions we can ship it,
+including any requirements to provide source or notices. Reviewing those
+terms helps us avoid releasing components we cannot redistribute and gives
+image users the materials they need to understand and meet those terms.
 
-The SBOM leaves most Go module license fields as `NOASSERTION`; their source
-and collected notices are included in the release archives. For example,
-Blocky depends on [`parcour`][parcour-license], licensed under AGPL-3.0. The
-image also includes precompiled Raspberry Pi boot and GPU firmware. Its
+Each release includes an SBOM, corresponding source where available, and
+notices. The source archive contains source packages for the installed Debian
+packages, Blocky, its Go modules, the Go toolchain, and this project.
+
+The SBOM leaves many Go module license fields as `NOASSERTION`, so it is an
+inventory rather than a complete license conclusion. Their source and
+collected notices are included in the release archives. The image also
+includes precompiled Raspberry Pi boot and GPU firmware. Its
 [upstream license][rpi-firmware-license] permits binary redistribution only
 for use with Raspberry Pi devices; the release notice archive includes its
 copyright and license terms.
 
-Before publication, CI compares collected copyright and license-notice
-evidence with the reviewed policy and blocks changes for review. This detects
-changes in collected evidence; it does not determine license compatibility.
+Before publication, CI compares the collected notices, package versions, and
+the SPDX component and license snapshot with the reviewed policy. A new
+component, version, or license declaration blocks publication until reviewed
+and approved. This catches changes; it does not itself determine license
+compatibility or whether every condition has been met.
 
 ## License
 
@@ -205,5 +213,4 @@ are not accepted.
 [syft]: https://github.com/anchore/syft
 [go]: https://go.dev/
 [gh]: https://cli.github.com/
-[parcour-license]: https://github.com/ThinkChaos/parcour/blob/fbf917c9eaef/LICENSE
 [rpi-firmware-license]: https://github.com/raspberrypi/firmware/blob/master/boot/LICENCE.broadcom

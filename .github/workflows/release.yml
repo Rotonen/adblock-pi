@@ -45,8 +45,11 @@ jobs:
         run: |
           set -- "$RUNNER_TEMP"/release/*.img.xz.licenses.json
           test "$#" -eq 1
-          test -f "$1"
-          python3 license-policy.py check license-policy.json "$1"
+          licenses="$1"
+          set -- "$RUNNER_TEMP"/release/*.img.xz.spdx.json
+          test "$#" -eq 1
+          test -f "$licenses" && test -f "$1"
+          python3 license-policy.py check license-policy.json "$licenses" "$1"
       - name: Publish release
         id: release
         env:

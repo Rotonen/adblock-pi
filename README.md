@@ -16,6 +16,11 @@ to use it for DNS. The hostname is `adblock`.
 
 ## Operation
 
+> [!NOTE]
+> Most users only need to configure their router to use this Pi for DNS. The
+> appliance runs headless and handles routine OS upgrades and reboots
+> automatically.
+
 The root filesystem expands on first boot. Ethernet uses IPv4 DHCP; Wi-Fi and
 Bluetooth are disabled. Only DNS and ping from private IPv4 networks are
 accepted. There is no SSH or web interface.
@@ -33,9 +38,10 @@ source and rebuild, or edit its configuration on the SD card offline.
 
 ## Build
 
-> [!NOTE]
-> Only follow this section if you want to build or modify the image. Otherwise,
-> download the [latest release][releases] and follow [Use](#use).
+> [!WARNING]
+> Building requires a Linux host and root access. If you do not want to develop
+> or modify the image, skip this section, download the [latest release][releases]
+> and follow [Use](#use).
 
 Build on [Linux][linux] with root access, network access, several gigabytes of
 free disk space, loop devices, and permission to mount filesystems and create a

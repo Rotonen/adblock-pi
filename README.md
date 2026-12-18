@@ -7,12 +7,21 @@ DNS over TLS.
 Tested on Raspberry Pi 3. Raspberry Pi 4 is expected to work but is untested;
 Raspberry Pi 5 is known not to work.
 
-## Use
+## How to use
 
 Download the `.img.xz` image from the [latest release][releases] and flash it
 with [balenaEtcher][etcher]. Connect Ethernet and power on the Pi. Find its
 address in your router's DHCP leases, reserve it, then configure your network
 to use it for DNS. The hostname is `adblock`.
+
+## Releases
+
+Releases build a fresh image each Sunday at 05:00 UTC or can be started
+manually from `main`. Each immutable release includes the image, SBOM, source
+and notice archives, license inventory, checksums and attestations. The version
+format is `YYYY.MM.DD.N`, using the UTC date and a sequence starting at zero.
+Published image SBOMs are submitted to GitHub's dependency graph for alerts in
+supported ecosystems.
 
 ## Operation
 
@@ -41,7 +50,7 @@ source and rebuild, or edit its configuration on the SD card offline.
 > [!WARNING]
 > Building requires a Linux host and root access. If you do not want to develop
 > or modify the image, skip this section, download the [latest release][releases]
-> and follow [Use](#use).
+> and follow [How to use](#how-to-use).
 
 Build on [Linux][linux] with root access, network access, several gigabytes of
 free disk space, loop devices, and permission to mount filesystems and create a
@@ -151,15 +160,6 @@ bash tests/test-publish-release.sh
 
 After initializing Git, install the [pre-commit][pre-commit] hook with
 `uv run --locked pre-commit install`.
-
-## Releases
-
-Releases build a fresh image each Sunday at 05:00 UTC or can be started
-manually from `main`. Each immutable release includes the image, SBOM, source
-and notice archives, license inventory, checksums and attestations. The version
-format is `YYYY.MM.DD.N`, using the UTC date and a sequence starting at zero.
-Published image SBOMs are submitted to GitHub's dependency graph for alerts in
-supported ecosystems.
 
 ## Licenses and source
 

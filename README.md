@@ -52,6 +52,53 @@ source and rebuild, or edit its configuration on the SD card offline.
 > or modify the image, skip this section, download the [latest release][releases]
 > and follow [How to use](#how-to-use).
 
+### Build paths
+
+Local builds, pull-request checks, main pushes and releases use the same image
+builder. Only the release workflow publishes a downloadable GitHub release.
+
+| Path | Trigger | Work |
+| --- | --- | --- |
+| Local | `build.sh` | Build an image; tests and evidence are separate commands below. |
+| Pull request | PR update | Image and release tests; SBOM, source/notices, license and dependency checks. |
+| Main | Push to `main` | Build and test; attest artifacts; submit the main dependency snapshot. |
+| Manual recovery | Dispatch `image-build.yml` on `main` | Rebuild and refresh snapshot; no release. |
+| Release | Sunday 05:00 UTC / manual on `main` | Test, build, publish image/evidence, submit release SBOM. |
+
+```mermaid
+flowchart TD
+  local["Local build.sh"] --> local_image["Timestamped image and checksum"]
+  pr["Pull request"] --> image_build
+  main["Push to main"] --> image_build
+  recovery["Manual recovery on main"] --> image_build
+  release["Weekly or manual release"] --> release_tests["Release tests"]
+  release_tests --> image_build
+  image_build["Shared image-build workflow"] --> image["Build and test image"]
+  image --> evidence["Collect sources and notices<br/>Generate SPDX SBOM<br/>Check license policy"]
+  evidence --> attest["Attest image and SBOM"]
+  evidence --> trigger{"Trigger"}
+  trigger -->|"Same-repository PR"| pr_snapshot["Submit PR dependency snapshot"]
+  pr_snapshot --> review["Compare snapshots<br/>Review security and licenses"]
+  trigger -->|"Push or manual dispatch on main"| main_snapshot["Submit main dependency snapshot"]
+```
+
+Same-repository PRs submit a head snapshot and wait for GitHub's base/head
+comparison before dependency review. Missing snapshots fail CI; the base image
+is not rebuilt to repair them.
+
+```mermaid
+flowchart TD
+  weekly["Sunday 05:00 UTC"] --> tests["Release tests"]
+  manual["Manual dispatch on main"] --> tests
+  tests --> build["Call shared image-build workflow"]
+  build --> policy["Recheck reviewed license evidence"]
+  policy --> publish["Publish immutable image and evidence"]
+  publish --> dependencies["Submit published release SBOM"]
+```
+
+After a same-repository PR merges, `merged-image-dependencies.yml` submits the
+already-built SBOM for the merge commit; it does not rebuild the image.
+
 Build on [Linux][linux] with root access, network access, several gigabytes of
 free disk space, loop devices, and permission to mount filesystems and create a
 network namespace. The host also needs `curl`, `xz`, `nft`, and standard GNU and

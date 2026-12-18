@@ -4,9 +4,8 @@ A minimal, headless [Pi-hole][pihole] alternative for [Raspberry Pi 3][pi].
 [Blocky][blocky] filters DNS requests; [Quad9][quad9] provides malware-blocking
 DNS over TLS.
 
-The Raspberry Pi 3 has been tested on hardware. Pi 4 and Zero 2 W may work but
-are untested; the Zero 2 W needs a compatible USB Ethernet adapter. Pi 4 EEPROM
-updates are not included, and Pi 5 is not supported.
+Tested on Raspberry Pi 3. Raspberry Pi 4 is expected to work but is untested;
+Raspberry Pi 5 is known not to work.
 
 ## Use
 

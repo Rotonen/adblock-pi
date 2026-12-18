@@ -106,7 +106,7 @@ sudo bash generate-sources.sh /path/to/image.img.xz /path/to/go
 This writes source and notice archives and a license inventory beside the
 image. It needs network access and substantial temporary disk space. These
 artifacts support, but do not establish, license compliance; see
-[License and source review](#license-and-source-review).
+[Licenses and source](#licenses-and-source).
 
 ### macOS
 
@@ -156,39 +156,23 @@ format is `YYYY.MM.DD.N`, using the UTC date and a sequence starting at zero.
 Published image SBOMs are submitted to GitHub's dependency graph for alerts in
 supported ecosystems.
 
-## License and source review
+## Licenses and source
 
-The source archive collects the Debian source packages matching installed
-packages, Blocky's source, its embedded Go modules, the Go toolchain, and this
-project. The SBOM is an inventory, not a license determination: it does not
-identify most embedded Go modules' licenses, and Raspberry Pi firmware has
-separate terms.
+Each release includes an SBOM, corresponding source, and notices. The source
+archive contains source packages for the installed Debian packages, Blocky,
+its Go modules, the Go toolchain, and this project.
 
-The release gate compares collected evidence with the reviewed
-`license-policy.json`: installed Debian copyright files, Debian common-license
-texts, notices found in Go module and toolchain archives, and recognizable
-source headers. Missing or changed evidence blocks publication; version
-changes alone do not. This is a change detector, not a legal review, and it
-cannot detect every obligation.
+The SBOM leaves most Go module license fields as `NOASSERTION`; their source
+and collected notices are included in the release archives. For example,
+Blocky depends on [`parcour`][parcour-license], licensed under AGPL-3.0. The
+image also includes precompiled Raspberry Pi boot and GPU firmware. Its
+[upstream license][rpi-firmware-license] permits binary redistribution only
+for use with Raspberry Pi devices; the release notice archive includes its
+copyright and license terms.
 
-When reviewing a policy change, use the SBOM, source and notice archives to
-check the applicable licenses and redistribution terms, including any
-requirements for notices, patches, and build or installation information.
-One known example is Blocky's `github.com/ThinkChaos/parcour` dependency,
-licensed under AGPL-3.0. Firmware has its own redistribution terms. The
-evidence scan only recognizes selected notice filenames and source-header
-patterns; inspect the actual files.
-
-To prepare a proposed policy, download the `image-sources` artifact from a
-build and create an unapproved baseline:
-
-```sh
-jq '{schema, approved: false, evidence, versions}' image.img.xz.licenses.json > license-policy.json
-```
-
-Review the evidence and source before setting `approved` to `true` in a
-reviewed change. The repository license applies to original content only; it
-does not replace third-party license terms.
+Before publication, CI compares collected copyright and license-notice
+evidence with the reviewed policy and blocks changes for review. This detects
+changes in collected evidence; it does not determine license compatibility.
 
 ## License
 
@@ -221,3 +205,5 @@ are not accepted.
 [syft]: https://github.com/anchore/syft
 [go]: https://go.dev/
 [gh]: https://cli.github.com/
+[parcour-license]: https://github.com/ThinkChaos/parcour/blob/fbf917c9eaef/LICENSE
+[rpi-firmware-license]: https://github.com/raspberrypi/firmware/blob/master/boot/LICENCE.broadcom

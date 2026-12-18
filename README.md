@@ -1,31 +1,61 @@
 # adblock-pi
 
-A minimal, headless alternative to [Pi-hole][pihole] for [Raspberry Pi 3][pi].
-It uses [Blocky][blocky] to filter ads and [Quad9][quad9] for malware-blocking
-DNS over TLS. Blocky serves DNS on the DHCP-assigned address, avoiding the fixed
-listener configuration used by some [systemd-resolved][resolved] and
-[hblock][hblock] setups.
+A minimal, headless [Pi-hole][pihole] alternative for [Raspberry Pi 3][pi].
+[Blocky][blocky] filters DNS requests; [Quad9][quad9] provides malware-blocking
+DNS over TLS.
 
-[Pi 4 and Zero 2 W][pi] may also work, but are untested. Ethernet is required;
-the Zero 2 W needs a compatible USB Ethernet adapter. Pi 4 EEPROM updates are
-not included, and Pi 5 is not supported.
+Tested on Raspberry Pi 3. Raspberry Pi 4 is expected to work but is untested;
+Raspberry Pi 5 is known not to work.
 
-## Use
+## How to use
 
 Download the `.img.xz` image from the [latest release][releases] and flash it
-with [balenaEtcher][etcher]. Connect Ethernet and power on the Pi. Find its DHCP
-address on your router, reserve it, and configure your network to use it for
-DNS. The hostname is `adblock`.
+with [balenaEtcher][etcher]. Connect Ethernet and power on the Pi. Find its
+address in your router's DHCP leases, reserve it, then configure your network
+to use it for DNS. The hostname is `adblock`.
 
-Only DNS and ping from private IPv4 networks are accepted. There is no SSH or
-web interface.
+## Releases
+
+Releases build a fresh image each Sunday at 05:00 UTC or can be started
+manually from `main`. Each immutable release includes the image, SBOM, source
+and notice archives, license inventory, checksums and attestations. The version
+format is `YYYY.MM.DD.N`, using the UTC date and a sequence starting at zero.
+Published image SBOMs are submitted to GitHub's dependency graph for alerts in
+supported ecosystems.
+
+## Operation
+
+> [!NOTE]
+> Most users only need to configure their router to use this Pi for DNS. The
+> appliance runs headless and handles routine OS upgrades and reboots
+> automatically.
+
+The root filesystem expands on first boot. Ethernet uses IPv4 DHCP; Wi-Fi and
+Bluetooth are disabled. Only DNS and ping from private IPv4 networks are
+accepted. There is no SSH or web interface.
+
+Blocky applies [StevenBlack's hosts][stevenblack] and [HaGeZi Pro][hagezi].
+Queries go to Quad9 over DNS over TLS. Filtering may be unavailable on first
+boot while blocklists download. [NTP pool][ntp] lookups use plaintext DNS to
+recover an incorrect clock.
+
+[Unattended upgrades][unattended] install updates from configured [APT][apt]
+repositories. Package lists refresh between 01:00 and 01:15 UTC; upgrades run
+at 02:00, with a reboot at 03:00 if needed. Existing configuration files are
+kept during upgrades. Blocky is pinned to the image: change its version in the
+source and rebuild, or edit its configuration on the SD card offline.
 
 ## Build
 
+> [!WARNING]
+> Building requires a Linux host and root access. If you do not want to develop
+> or modify the image, skip this section, download the [latest release][releases]
+> and follow [How to use](#how-to-use).
+
 Build on [Linux][linux] with root access, network access, several gigabytes of
 free disk space, loop devices, and permission to mount filesystems and create a
-network namespace. The host needs `curl`, `xz`, `nft`, and standard GNU and
-util-linux tools, including `flock`, `losetup`, `unshare` and `fstrim`.
+network namespace. The host also needs `curl`, `xz`, `nft`, and standard GNU and
+util-linux tools.
 
 On [Debian 13][debian], install the host tools with:
 
@@ -52,10 +82,9 @@ Run the build with an existing output directory:
 sudo bash build.sh /path/to/existing-output-directory
 ```
 
-The script downloads [Raspberry Pi OS Lite][raspios] and Blocky, verifies
-their checksums, and produces a timestamped `.img.xz` and checksum. Existing
-images are not overwritten. Builds use `/var/tmp/adblock-pi`; a second build
-exits if one is already running.
+The build downloads [Raspberry Pi OS Lite][raspios] and Blocky, verifies their
+checksums, and produces a timestamped `.img.xz` and checksum. Existing images
+are not overwritten; concurrent builds are prevented.
 
 To inspect a finished image without modifying it:
 
@@ -64,51 +93,34 @@ sudo bash tests/test-image.sh /path/to/image.img.xz
 ```
 
 To inventory the installed packages and Blocky's embedded Go modules, install
-[Syft][syft] and generate an SPDX SBOM from the finished image:
+[Syft][syft] and generate an SPDX SBOM:
 
 ```sh
 sudo bash generate-sbom.sh /path/to/image.img.xz /path/to/syft
 ```
 
-The SBOM is written beside the image as `.img.xz.spdx.json`. Pull request image
-builds also upload the SBOM and image checksum as the `image-sbom` Actions
-artifact. The inventory describes the image at build time; unattended upgrades
-can change installed packages afterward.
-
-Pull request builds from this repository and release builds also publish signed
-build-provenance and SBOM attestations. Pull request artifacts are kept for seven
-days. Fork pull requests still build, but do not receive write permissions for
-attestations. Verify an attested image with [GitHub CLI][gh]:
+The SBOM is written beside the image as `.img.xz.spdx.json`. It describes the
+image at build time; unattended upgrades can change installed packages later.
+CI builds also produce signed build-provenance and SBOM attestations. Verify
+the image with [GitHub CLI][gh]:
 
 ```sh
 gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi
 gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi \
   --predicate-type https://spdx.dev/Document/v2.3
-gh attestation verify /path/to/image.img.xz.sources.tar.xz --repo Rotonen/adblock-pi
-gh attestation verify /path/to/image.img.xz.notices.tar.xz --repo Rotonen/adblock-pi
-gh attestation verify /path/to/image.img.xz.licenses.json --repo Rotonen/adblock-pi
 ```
 
-To restrict verification to a particular PR, add
-`--source-ref refs/pull/PR_NUMBER/merge`; for a release build, use
-`--source-ref refs/heads/main`.
-
-To collect the image's exact APT source packages, Blocky and its Go modules,
-Go's source, project source and installed package notices, use a clean checkout
-of the same commit that built the image. Install [Go][go], `git`, and `jq` on
-the Linux host, then run:
+To collect corresponding source and notices, use a clean checkout of the same
+commit that built the image. Install [Go][go], `git`, and `jq`, then run:
 
 ```sh
 sudo bash generate-sources.sh /path/to/image.img.xz /path/to/go
 ```
 
-This writes `.img.xz.sources.tar.xz`, `.img.xz.notices.tar.xz` and a
-`.img.xz.licenses.json` inventory beside the image. It fails if a required
-source version or license file cannot be retrieved, or a recorded Go module
-checksum differs. It needs network access and substantial temporary disk
-space. These files are inputs to the compliance review below, not a guarantee
-of compliance. Pull request builds upload them as the `image-sources` Actions
-artifact for seven days.
+This writes source and notice archives and a license inventory beside the
+image. It needs network access and substantial temporary disk space. These
+artifacts support, but do not establish, license compliance; see
+[Licenses and source](#licenses-and-source).
 
 ### macOS
 
@@ -123,32 +135,6 @@ For example, inside the VM, replace the path with your shared project directory:
 cd "/Users/YOUR_USER/path/to/adblock-pi"
 sudo bash build.sh .
 ```
-
-## Operation
-
-The root filesystem expands on first boot. Wired Ethernet uses IPv4 DHCP;
-Wi-Fi and Bluetooth are disabled.
-
-Blocky applies [StevenBlack's hosts][stevenblack] and [HaGeZi Pro][hagezi] to
-all clients. Together they provide broad ad and tracker coverage, including
-device trackers, with a balance between filtering and breakage. They are not
-equivalent to hblock's default list.
-
-Other requests go to Quad9 over DNS over TLS. Blocky answers while lists download
-and caches them on disk; filtering may be unavailable on first boot until the
-lists load. [NTP pool][ntp] lookups use plaintext DNS so time can recover when
-the clock is wrong.
-
-[Unattended upgrades][unattended] cover all configured [APT][apt] repositories
-and remove unused dependencies. Package lists are scheduled to refresh between
-01:00 and 01:15 UTC, upgrades at 02:00, and a reboot at 03:00 if required.
-Existing configuration files are kept during package upgrades.
-
-Blocky is pinned to the version in `versions.txt`; APT does not upgrade it. To
-change its version or configuration, update the source and rebuild, or edit
-the SD card offline. There is no remote administration interface.
-
-The build has been verified offline; real-hardware behavior remains untested.
 
 ## Development
 
@@ -175,106 +161,32 @@ bash tests/test-publish-release.sh
 After initializing Git, install the [pre-commit][pre-commit] hook with
 `uv run --locked pre-commit install`.
 
-Use a pull request for each self-contained change. Sign commits and keep them
-atomic, without WIP or snapshot commits; rebase the branch as needed. Pull
-requests are squash-merged without a required approval; GitHub signs the
-resulting commit.
+## Licenses and source
 
-The image workflow's `build-and-test-image` job creates and tests the image.
-The required `verify-image-and-attestations` check verifies its artifacts and
-attestations. For same-repository PRs, image dependencies are submitted before
-the required dependency reviews; the branch must be up to date for the image
-to match its head commit. On merge, the same SBOM is submitted for the merge
-commit as the baseline for later PRs, without rebuilding. The dependency graph
-therefore tracks the latest merged build until the next release. Forked PRs
-cannot submit image dependencies with their restricted token. The required
-`release-tests` check runs the publication and
-license-policy tests on every pull request. The release workflow reuses these
-checks for releases, but does not run on pull requests.
+The image redistributes software from Debian and other upstream projects.
+Their licenses determine whether and under what conditions we can ship it,
+including any requirements to provide source or notices. Reviewing those
+terms helps us avoid releasing components we cannot redistribute and gives
+image users the materials they need to understand and meet those terms.
 
-Renovate runs hourly and can also be started manually. It needs a
-GitHub App installed on this repository with [Renovate's permissions][renovate-app],
-the `RENOVATE_APP_CLIENT_ID` Actions variable, and the `RENOVATE_APP_PRIVATE_KEY`
-Actions secret. Its configuration is checked on pull requests; GitHub auto-merges
-Renovate PRs after required checks pass.
-PRs must be up to date with `main` before merging. Without access to a merge
-queue, merging one PR leaves others needing a rebase and fresh checks. Hourly
-runs help Renovate keep those PRs moving; scheduled starts are best effort.
-Routine updates have a 14-day release-age hold; vulnerability fixes from GitHub
-alerts or experimental OSV alerts bypass it. Package managers can resolve newer
-transitive packages during lockfile updates.
-Pi OS tracking sees only the latest image, so it must remain latest long enough
-to pass the hold.
+Each release includes an SBOM, corresponding source where available, and
+notices. The source archive contains source packages for the installed Debian
+packages, Blocky, its Go modules, the Go toolchain, and this project.
 
-## Releases
+The component set in the current release has been reviewed for redistribution
+in this Raspberry Pi image; no unmet license condition is currently known.
+Many Go module license fields are `NOASSERTION` in the SBOM, so we review
+those entries against the included source and notices. The image also includes
+precompiled Raspberry Pi boot and GPU firmware. Its
+[upstream license][rpi-firmware-license] permits binary redistribution only
+for use with Raspberry Pi devices; the release notice archive includes its
+copyright and license terms.
 
-The release workflow starts a build each Sunday at 05:00 UTC and can also be
-started manually from `main`. Scheduled starts are best effort. It builds and
-tests a fresh image and verifies its attestations. After the reviewed license
-policy passes, it creates a draft with the image, SBOM, source and notice
-archives, license inventory and their checksums. It verifies every asset, then
-publishes the immutable release and submits the SBOM to GitHub's dependency
-graph. The version is `YYYY.MM.DD.N`, using the UTC date when the draft is
-created and a sequence starting at zero. Existing tags and releases reserve
-their sequence numbers.
-
-If the license policy is unapproved or its evidence changes, publication stops.
-If an asset is missing or at least 2 GiB, the workflow fails before creating a
-draft. If uploading or verification fails, an `incomplete` draft remains; do
-not publish it. Correct the problem and run the workflow again. If dependency
-submission fails after publication, rerun the `release-dependencies` workflow
-manually with the published tag.
-
-## Third-party compliance
-
-The image includes software and firmware under their own licenses. The SBOM is
-an inventory, not proof of compliance. Before approving or updating the release
-license policy:
-
-1. Review the SBOM's detected and unknown licenses against the installed
-   packages, firmware, Blocky and its embedded Go modules.
-2. Check redistribution terms and retain all required copyright notices,
-   license texts and `NOTICE` files. The source archive includes installed
-   package documentation and Go module archives; check them for gaps.
-3. Confirm that the archive contains the exact required corresponding source,
-   patches and build and installation information. Resolve missing material
-   before publishing; upstream links may stop serving older versions.
-
-The source archive includes installed package notices under `notices/` and Go
-module source archives under `go/modules/`. The smaller notice archive contains
-Debian, Go module and Go toolchain notices directly. Blocky's dependencies include
-`github.com/ThinkChaos/parcour`, which is AGPL-3.0-licensed. The current SBOM
-does not identify most embedded Go modules' licenses. Review the combined
-binary's obligations and downstream rights; do not rely on the SBOM alone.
-Raspberry Pi firmware also has its own redistribution and hardware-use terms.
-
-The release build inventories installed Debian copyright and common license
-files and license and notice files in every embedded Go module and the Go
-toolchain, plus recognizable source headers. Pull request image builds enforce
-the same policy. To prepare a policy for review, download the `image-sources`
-artifact from a build and use its `.img.xz.licenses.json` file:
-
-```sh
-jq '{schema, approved: false, evidence, versions}' image.img.xz.licenses.json > license-policy.json
-```
-
-Review the corresponding source archive and obligations above, then set
-`approved` to `true` in a reviewed pull request. Builds publish automatically
-only if component names, collected notice hashes and recognizable source headers
-match the approved policy; version changes alone do not block release. New
-components, missing notices or changed evidence require another policy review.
-The header scan covers only recognizable declarations near the start of Go, C
-and assembly files; it cannot detect every license obligation and does not
-replace legal review.
-
-The repository license applies only to original content and does not restrict
-rights granted by third-party licenses. Firmware and binary-only components need
-particular review.
-
-Published releases submit their image SBOM to GitHub's dependency graph for
-Dependabot alerts in supported ecosystems. Alerts do not cover every component.
-The release workflow explicitly calls the release-dependencies workflow:
-releases published using `GITHUB_TOKEN` do not trigger the `release` event.
+Before publication, CI compares the collected notices, package versions, and
+the SPDX component and license snapshot with the reviewed policy. A new
+component, version, or license declaration blocks publication until reviewed
+and approved. The reviewed status applies to this release's pinned component
+set; it does not automatically clear future changes.
 
 ## License
 
@@ -286,8 +198,6 @@ are not accepted.
 [pi]: https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
 [blocky]: https://0xerr0r.github.io/blocky/
 [quad9]: https://quad9.net/
-[resolved]: https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html
-[hblock]: https://github.com/hectorm/hblock
 [etcher]: https://etcher.balena.io/
 [releases]: https://github.com/Rotonen/adblock-pi/releases/latest
 [linux]: https://www.kernel.org/
@@ -306,7 +216,7 @@ are not accepted.
 [yamllint]: https://yamllint.readthedocs.io/
 [ec]: https://github.com/editorconfig-checker/editorconfig-checker
 [pre-commit]: https://pre-commit.com/
-[renovate-app]: https://docs.renovatebot.com/modules/platform/github/#running-as-a-github-app
 [syft]: https://github.com/anchore/syft
 [go]: https://go.dev/
 [gh]: https://cli.github.com/
+[rpi-firmware-license]: https://github.com/raspberrypi/firmware/blob/master/boot/LICENCE.broadcom

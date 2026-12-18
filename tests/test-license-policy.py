@@ -46,38 +46,62 @@ class LicensePolicyTests(unittest.TestCase):
                 entry.size = len(data)
                 archive.addfile(entry, io.BytesIO(data))
 
+        self.sbom = {
+            "spdxVersion": "SPDX-2.3",
+            "packages": [{
+                "name": "example",
+                "versionInfo": "1.0.0",
+                "licenseDeclared": "MIT",
+                "externalRefs": [{
+                    "referenceType": "purl",
+                    "referenceLocator": "pkg:generic/example@1.0.0",
+                }],
+            }],
+        }
+
+    def approved_policy(self, current):
+        return {
+            "schema": 2,
+            "approved": True,
+            "evidence": current["evidence"],
+            "versions": current["versions"],
+            "sbom": policy.sbom_inventory(self.sbom),
+        }
+
     def test_requires_explicit_approval_and_matching_evidence(self):
         current = policy.inventory(self.root)
-        candidate = {"schema": 1, "approved": False, "evidence": current["evidence"]}
+        candidate = self.approved_policy(current)
+        candidate["approved"] = False
         with self.assertRaisesRegex(ValueError, "not been approved"):
-            policy.check(candidate, current)
+            policy.check(candidate, current, self.sbom)
         candidate["approved"] = True
-        policy.check(candidate, json.loads(json.dumps(current)))
+        policy.check(candidate, json.loads(json.dumps(current)), self.sbom)
         (self.root / "notices/usr/share/doc/example/copyright").write_text("Changed terms")
         with self.assertRaisesRegex(ValueError, "deb:example"):
-            policy.check(candidate, policy.inventory(self.root))
+            policy.check(candidate, policy.inventory(self.root), self.sbom)
 
-    def test_version_change_without_notice_change_is_accepted(self):
+    def test_component_version_change_requires_review(self):
         current = policy.inventory(self.root)
-        approved = {"schema": 1, "approved": True, "evidence": current["evidence"]}
+        approved = self.approved_policy(current)
         (self.root / "debian/installed-packages.tsv").write_text("example\t2\texample-source\t2\n")
-        policy.check(approved, policy.inventory(self.root))
+        with self.assertRaisesRegex(ValueError, "component versions changed: deb:example"):
+            policy.check(approved, policy.inventory(self.root), self.sbom)
 
     def test_new_component_and_changed_module_license_are_rejected(self):
         current = policy.inventory(self.root)
-        approved = {"schema": 1, "approved": True, "evidence": current["evidence"]}
+        approved = self.approved_policy(current)
         changed = json.loads(json.dumps(current))
         changed["evidence"]["go:new"] = {"LICENSE": "new"}
         with self.assertRaisesRegex(ValueError, "go:new"):
-            policy.check(approved, changed)
+            policy.check(approved, changed, self.sbom)
         with zipfile.ZipFile(self.root / "go/modules/example.org/module/@v/v1.0.0.zip", "w") as archive:
             archive.writestr("example.org/module@v1.0.0/LICENSE", "Changed Go terms")
         with self.assertRaisesRegex(ValueError, "go:example.org/module"):
-            policy.check(approved, policy.inventory(self.root))
+            policy.check(approved, policy.inventory(self.root), self.sbom)
 
     def test_changed_source_license_header_is_rejected(self):
         current = policy.inventory(self.root)
-        approved = {"schema": 1, "approved": True, "evidence": current["evidence"]}
+        approved = self.approved_policy(current)
         with zipfile.ZipFile(self.root / "go/modules/example.org/module/@v/v1.0.0.zip", "w") as archive:
             archive.writestr("example.org/module@v1.0.0/LICENSE", "Go module terms")
             archive.writestr("example.org/module@v1.0.0/THIRD_PARTY_NOTICES.md", "Third-party terms")
@@ -86,7 +110,49 @@ class LicensePolicyTests(unittest.TestCase):
                 "example.org/module@v1.0.0/code.go", "// SPDX-License-Identifier: AGPL-3.0\npackage example"
             )
         with self.assertRaisesRegex(ValueError, "go:example.org/module"):
-            policy.check(approved, policy.inventory(self.root))
+            policy.check(approved, policy.inventory(self.root), self.sbom)
+
+    def test_sbom_component_and_license_changes_require_review(self):
+        current = policy.inventory(self.root)
+        approved = self.approved_policy(current)
+        changed = json.loads(json.dumps(self.sbom))
+        changed["packages"].append({
+            "name": "new-component",
+            "versionInfo": "1.0.0",
+            "licenseDeclared": "MIT",
+            "externalRefs": [{
+                "referenceType": "purl",
+                "referenceLocator": "pkg:generic/new-component@1.0.0",
+            }],
+        })
+        with self.assertRaisesRegex(ValueError, "SBOM component or license inventory changed"):
+            policy.check(approved, current, changed)
+        reordered = json.loads(json.dumps(changed))
+        reordered["packages"].reverse()
+        self.assertEqual(policy.sbom_inventory(changed), policy.sbom_inventory(reordered))
+        changed = json.loads(json.dumps(self.sbom))
+        changed["packages"][0]["licenseDeclared"] = "AGPL-3.0-only"
+        with self.assertRaisesRegex(ValueError, "SBOM component or license inventory changed"):
+            policy.check(approved, current, changed)
+        changed["packages"][0]["licenseDeclared"] = "MIT"
+        changed["packages"][0]["versionInfo"] = "1.0.1"
+        with self.assertRaisesRegex(ValueError, "SBOM component or license inventory changed"):
+            policy.check(approved, current, changed)
+        changed = json.loads(json.dumps(self.sbom))
+        changed["packages"][0]["licenseConcluded"] = "AGPL-3.0-only"
+        with self.assertRaisesRegex(ValueError, "SBOM component or license inventory changed"):
+            policy.check(approved, current, changed)
+        changed = json.loads(json.dumps(self.sbom))
+        changed["packages"][0]["licenseInfoInFiles"] = ["MIT"]
+        with self.assertRaisesRegex(ValueError, "SBOM component or license inventory changed"):
+            policy.check(approved, current, changed)
+
+    def test_sbom_component_must_have_a_unique_purl(self):
+        with self.assertRaisesRegex(ValueError, "no unique purl"):
+            policy.sbom_inventory({
+                "spdxVersion": "SPDX-2.3",
+                "packages": [{"name": "missing-purl"}],
+            })
 
     def test_missing_notices_fail_closed(self):
         (self.root / "notices/usr/share/doc/example/copyright").unlink()
@@ -100,14 +166,14 @@ class LicensePolicyTests(unittest.TestCase):
 
     def test_changed_common_license_is_rejected(self):
         current = policy.inventory(self.root)
-        approved = {"schema": 1, "approved": True, "evidence": current["evidence"]}
+        approved = self.approved_policy(current)
         (self.root / "notices/usr/share/common-licenses/GPL-3").write_text("Changed GPL terms")
         with self.assertRaisesRegex(ValueError, "notices:debian-common-licenses"):
-            policy.check(approved, policy.inventory(self.root))
+            policy.check(approved, policy.inventory(self.root), self.sbom)
 
     def test_changed_vendored_toolchain_license_is_rejected(self):
         current = policy.inventory(self.root)
-        approved = {"schema": 1, "approved": True, "evidence": current["evidence"]}
+        approved = self.approved_policy(current)
         with tarfile.open(self.root / "go/go1.23.1.src.tar.gz", "w:gz") as archive:
             for name, data in (
                 ("go/LICENSE", b"Go toolchain terms"),
@@ -117,7 +183,7 @@ class LicensePolicyTests(unittest.TestCase):
                 entry.size = len(data)
                 archive.addfile(entry, io.BytesIO(data))
         with self.assertRaisesRegex(ValueError, "go:stdlib"):
-            policy.check(approved, policy.inventory(self.root))
+            policy.check(approved, policy.inventory(self.root), self.sbom)
 
     def test_notice_bundle_contains_module_and_toolchain_licenses(self):
         destination = self.root / "output-notices"

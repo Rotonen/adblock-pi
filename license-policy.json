@@ -1,6 +1,12 @@
 {
-  "schema": 1,
+  "schema": 2,
   "approved": true,
+  "sbom": {
+    "component_count": 2200,
+    "components_sha256": "fad822b32d57a95ac50c151444cb1fc1bb8a2dde23823423cc3c05757e9a2488",
+    "distinct_declared_licenses": 95,
+    "noassertion_declared_count": 104
+  },
   "evidence": {
     "deb:adduser": {
       "copyright": "46a62796c410dd88c0df99066519127a29ddca803078f7a8554fc779c30101bb"

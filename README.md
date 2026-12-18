@@ -62,6 +62,7 @@ builder. Only the release workflow publishes a downloadable GitHub release.
 | Local | `build.sh` | Build an image; tests and evidence are separate commands below. |
 | Pull request | PR update | Image and release tests; SBOM, source/notices, license and dependency checks. |
 | Main | Push to `main` | Build and test; attest artifacts; submit the main dependency snapshot. |
+| Manual recovery | Dispatch `image-build.yml` on `main` | Rebuild and refresh snapshot; no release. |
 | Release | Sunday 05:00 UTC / manual on `main` | Test, build, publish image/evidence, submit release SBOM. |
 
 ```mermaid
@@ -69,6 +70,7 @@ flowchart TD
   local["Local build.sh"] --> local_image["Timestamped image and checksum"]
   pr["Pull request"] --> image_build
   main["Push to main"] --> image_build
+  recovery["Manual recovery on main"] --> image_build
   release["Weekly or manual release"] --> release_tests["Release tests"]
   release_tests --> image_build
   image_build["Shared image-build workflow"] --> image["Build and test image"]
@@ -77,7 +79,7 @@ flowchart TD
   evidence --> trigger{"Trigger"}
   trigger -->|"Same-repository PR"| pr_snapshot["Submit PR dependency snapshot"]
   pr_snapshot --> review["Compare snapshots<br/>Review security and licenses"]
-  trigger -->|"Push to main"| main_snapshot["Submit main dependency snapshot"]
+  trigger -->|"Push or manual dispatch on main"| main_snapshot["Submit main dependency snapshot"]
 ```
 
 Same-repository PRs submit a head snapshot and wait for GitHub's base/head

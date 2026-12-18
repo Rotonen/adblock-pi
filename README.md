@@ -34,6 +34,10 @@ source and rebuild, or edit its configuration on the SD card offline.
 
 ## Build
 
+> [!NOTE]
+> Only follow this section if you want to build or modify the image. Otherwise,
+> download the [latest release][releases] and follow [Use](#use).
+
 Build on [Linux][linux] with root access, network access, several gigabytes of
 free disk space, loop devices, and permission to mount filesystems and create a
 network namespace. The host also needs `curl`, `xz`, `nft`, and standard GNU and

@@ -36,8 +36,8 @@ or editing the SD card offline.
 
 Build on [Linux][linux] with root access, network access, several gigabytes of
 free disk space, loop devices, and permission to mount filesystems and create a
-network namespace. The host needs `curl`, `xz`, `nft`, and standard GNU and
-util-linux tools, including `flock`, `losetup`, `unshare` and `fstrim`.
+network namespace. The host also needs `curl`, `xz`, `nft`, and standard GNU and
+util-linux tools.
 
 On [Debian 13][debian], install the host tools with:
 
@@ -64,10 +64,9 @@ Run the build with an existing output directory:
 sudo bash build.sh /path/to/existing-output-directory
 ```
 
-The script downloads [Raspberry Pi OS Lite][raspios] and Blocky, verifies
-their checksums, and produces a timestamped `.img.xz` and checksum. Existing
-images are not overwritten. Builds use `/var/tmp/adblock-pi`; a second build
-exits if one is already running.
+The build downloads [Raspberry Pi OS Lite][raspios] and Blocky, verifies their
+checksums, and produces a timestamped `.img.xz` and checksum. Existing images
+are not overwritten; concurrent builds are prevented.
 
 To inspect a finished image without modifying it:
 
@@ -76,51 +75,34 @@ sudo bash tests/test-image.sh /path/to/image.img.xz
 ```
 
 To inventory the installed packages and Blocky's embedded Go modules, install
-[Syft][syft] and generate an SPDX SBOM from the finished image:
+[Syft][syft] and generate an SPDX SBOM:
 
 ```sh
 sudo bash generate-sbom.sh /path/to/image.img.xz /path/to/syft
 ```
 
-The SBOM is written beside the image as `.img.xz.spdx.json`. Pull request image
-builds also upload the SBOM and image checksum as the `image-sbom` Actions
-artifact. The inventory describes the image at build time; unattended upgrades
-can change installed packages afterward.
-
-Pull request builds from this repository and release builds also publish signed
-build-provenance and SBOM attestations. Pull request artifacts are kept for seven
-days. Fork pull requests still build, but do not receive write permissions for
-attestations. Verify an attested image with [GitHub CLI][gh]:
+The SBOM is written beside the image as `.img.xz.spdx.json`. It describes the
+image at build time; unattended upgrades can change installed packages later.
+CI builds also produce signed build-provenance and SBOM attestations. Verify
+the image with [GitHub CLI][gh]:
 
 ```sh
 gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi
 gh attestation verify /path/to/image.img.xz --repo Rotonen/adblock-pi \
   --predicate-type https://spdx.dev/Document/v2.3
-gh attestation verify /path/to/image.img.xz.sources.tar.xz --repo Rotonen/adblock-pi
-gh attestation verify /path/to/image.img.xz.notices.tar.xz --repo Rotonen/adblock-pi
-gh attestation verify /path/to/image.img.xz.licenses.json --repo Rotonen/adblock-pi
 ```
 
-To restrict verification to a particular PR, add
-`--source-ref refs/pull/PR_NUMBER/merge`; for a release build, use
-`--source-ref refs/heads/main`.
-
-To collect the image's exact APT source packages, Blocky and its Go modules,
-Go's source, project source and installed package notices, use a clean checkout
-of the same commit that built the image. Install [Go][go], `git`, and `jq` on
-the Linux host, then run:
+To collect corresponding source and notices, use a clean checkout of the same
+commit that built the image. Install [Go][go], `git`, and `jq`, then run:
 
 ```sh
 sudo bash generate-sources.sh /path/to/image.img.xz /path/to/go
 ```
 
-This writes `.img.xz.sources.tar.xz`, `.img.xz.notices.tar.xz` and a
-`.img.xz.licenses.json` inventory beside the image. It fails if a required
-source version or license file cannot be retrieved, or a recorded Go module
-checksum differs. It needs network access and substantial temporary disk
-space. These files are inputs to the compliance review below, not a guarantee
-of compliance. Pull request builds upload them as the `image-sources` Actions
-artifact for seven days.
+This writes source and notice archives and a license inventory beside the
+image. It needs network access and substantial temporary disk space. These
+artifacts support, but do not guarantee, compliance; see [Third-party
+compliance](#third-party-compliance).
 
 ### macOS
 

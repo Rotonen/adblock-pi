@@ -2,6 +2,9 @@ name: image-build
 
 "on":
   pull_request:
+  push:
+    branches:
+      - main
   workflow_call:
 
 permissions:
@@ -185,8 +188,9 @@ jobs:
 
   submit-image-dependencies:
     if: >-
-      ${{ github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository }}
+      ${{ (github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
     needs: build-and-test-image
     runs-on: ubuntu-slim
     permissions:
@@ -194,10 +198,11 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - name: Require an up-to-date branch
+        if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -226,8 +231,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SYFT: ${{ steps.syft.outputs.cmd }}
           SYFT_CHECK_FOR_APP_UPDATE: "false"
-          SHA: ${{ github.event.pull_request.head.sha }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          REF: >-
+            ${{ github.event_name == 'pull_request' &&
+            format('refs/pull/{0}/head', github.event.pull_request.number) || github.ref }}
         run: |
           cd "$RUNNER_TEMP/sbom"
           set -- ./*.spdx.json
@@ -235,7 +242,7 @@ jobs:
           test -f "$1"
           "$SYFT" convert "$1" -o "github-json=$RUNNER_TEMP/dependencies.json"
           jq --slurpfile sbom "$1" --arg sha "$SHA" --arg id "$GITHUB_RUN_ID" \
-            --arg ref "refs/pull/$PR_NUMBER/head" '
+            --arg ref "$REF" '
             .job = {id: $id, correlator: "released-image"} |
             .sha = $sha |
             .ref = $ref |
@@ -261,8 +268,11 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository }}
     needs: submit-image-dependencies
     runs-on: ubuntu-slim
+    outputs:
+      base_snapshot_missing: ${{ steps.compare.outputs.base_snapshot_missing }}
     steps:
       - name: Require matching base and head snapshots
+        id: compare
         env:
           GH_TOKEN: ${{ github.token }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -271,7 +281,17 @@ jobs:
           for _ in {1..12}; do
             gh api -i "repos/$GITHUB_REPOSITORY/dependency-graph/compare/$BASE_SHA...$HEAD_SHA?per_page=1" \
               > "$RUNNER_TEMP/comparison"
-            if ! grep -qi '^x-github-dependency-graph-snapshot-warnings: [^[:space:]]' "$RUNNER_TEMP/comparison"; then
+            warning="$(awk 'tolower($1) == "x-github-dependency-graph-snapshot-warnings:" {print $2}' \
+              "$RUNNER_TEMP/comparison")"
+            if [ -z "$warning" ]; then
+              echo "base_snapshot_missing=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            message="$(printf '%s' "$warning" | base64 --decode)"
+            if [[ "$message" == *"base SHA (0) and the head SHA (1)"* ]]; then
+              echo "base_snapshot_missing=true" >> "$GITHUB_OUTPUT"
+              echo "::warning::No base dependency snapshot exists; the head snapshot is still submitted and checked" \
+                "against the reviewed license policy."
               exit 0
             fi
             sleep 10
@@ -293,8 +313,15 @@ jobs:
           (needs.submit-image-dependencies.result != 'success' ||
           needs.wait-for-dependency-snapshots.result != 'success') }}
         run: exit 1
+      - name: Explain missing base snapshot
+        if: needs.wait-for-dependency-snapshots.outputs.base_snapshot_missing == 'true'
+        run: |
+          echo "::notice::No base dependency snapshot exists; the submitted head snapshot" \
+            "is still available for alerts."
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: needs.wait-for-dependency-snapshots.outputs.base_snapshot_missing != 'true'
       - name: Report security vulnerabilities
+        if: needs.wait-for-dependency-snapshots.outputs.base_snapshot_missing != 'true'
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
         with:
           config-file: ./.github/dependency-review-security.yml
@@ -312,8 +339,15 @@ jobs:
           (needs.submit-image-dependencies.result != 'success' ||
           needs.wait-for-dependency-snapshots.result != 'success') }}
         run: exit 1
+      - name: Explain missing base snapshot
+        if: needs.wait-for-dependency-snapshots.outputs.base_snapshot_missing == 'true'
+        run: |
+          echo "::notice::No base dependency snapshot exists; the build job already checked" \
+            "the full head image against the reviewed license policy."
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: needs.wait-for-dependency-snapshots.outputs.base_snapshot_missing != 'true'
       - name: Enforce license policy
+        if: needs.wait-for-dependency-snapshots.outputs.base_snapshot_missing != 'true'
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
         with:
           config-file: ./.github/dependency-review-licenses.yml

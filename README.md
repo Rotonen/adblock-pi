@@ -1,24 +1,36 @@
 # adblock-pi
 
-A minimal, headless alternative to [Pi-hole][pihole] for [Raspberry Pi 3][pi].
-It uses [Blocky][blocky] to filter ads and [Quad9][quad9] for malware-blocking
-DNS over TLS. Blocky serves DNS on the DHCP-assigned address, avoiding the fixed
-listener configuration used by some [systemd-resolved][resolved] and
-[hblock][hblock] setups.
+A minimal, headless [Pi-hole][pihole] alternative for [Raspberry Pi 3][pi].
+[Blocky][blocky] filters DNS requests; [Quad9][quad9] provides malware-blocking
+DNS over TLS.
 
-[Pi 4 and Zero 2 W][pi] may also work, but are untested. Ethernet is required;
-the Zero 2 W needs a compatible USB Ethernet adapter. Pi 4 EEPROM updates are
-not included, and Pi 5 is not supported.
+The Raspberry Pi 3 has been tested on hardware. Pi 4 and Zero 2 W may work but
+are untested; the Zero 2 W needs a compatible USB Ethernet adapter. Pi 4 EEPROM
+updates are not included, and Pi 5 is not supported.
 
 ## Use
 
 Download the `.img.xz` image from the [latest release][releases] and flash it
-with [balenaEtcher][etcher]. Connect Ethernet and power on the Pi. Find its DHCP
-address on your router, reserve it, and configure your network to use it for
-DNS. The hostname is `adblock`.
+with [balenaEtcher][etcher]. Connect Ethernet and power on the Pi. Find its
+address in your router's DHCP leases, reserve it, then configure your network
+to use it for DNS. The hostname is `adblock`.
 
-Only DNS and ping from private IPv4 networks are accepted. There is no SSH or
-web interface.
+## Operation
+
+The root filesystem expands on first boot. Ethernet uses IPv4 DHCP; Wi-Fi and
+Bluetooth are disabled. Only DNS and ping from private IPv4 networks are
+accepted. There is no SSH or web interface.
+
+Blocky applies [StevenBlack's hosts][stevenblack] and [HaGeZi Pro][hagezi].
+Queries go to Quad9 over DNS over TLS. Filtering may be unavailable on first
+boot while blocklists download. [NTP pool][ntp] lookups use plaintext DNS so
+the clock can recover when it is wrong.
+
+[Unattended upgrades][unattended] install updates from configured [APT][apt]
+repositories. Package lists refresh between 01:00 and 01:15 UTC; upgrades run
+at 02:00, with a reboot at 03:00 if needed. Existing configuration files are
+kept during upgrades. Blocky is pinned and is updated by rebuilding the image
+or editing the SD card offline.
 
 ## Build
 
@@ -123,32 +135,6 @@ For example, inside the VM, replace the path with your shared project directory:
 cd "/Users/YOUR_USER/path/to/adblock-pi"
 sudo bash build.sh .
 ```
-
-## Operation
-
-The root filesystem expands on first boot. Wired Ethernet uses IPv4 DHCP;
-Wi-Fi and Bluetooth are disabled.
-
-Blocky applies [StevenBlack's hosts][stevenblack] and [HaGeZi Pro][hagezi] to
-all clients. Together they provide broad ad and tracker coverage, including
-device trackers, with a balance between filtering and breakage. They are not
-equivalent to hblock's default list.
-
-Other requests go to Quad9 over DNS over TLS. Blocky answers while lists download
-and caches them on disk; filtering may be unavailable on first boot until the
-lists load. [NTP pool][ntp] lookups use plaintext DNS so time can recover when
-the clock is wrong.
-
-[Unattended upgrades][unattended] cover all configured [APT][apt] repositories
-and remove unused dependencies. Package lists are scheduled to refresh between
-01:00 and 01:15 UTC, upgrades at 02:00, and a reboot at 03:00 if required.
-Existing configuration files are kept during package upgrades.
-
-Blocky is pinned to the version in `versions.txt`; APT does not upgrade it. To
-change its version or configuration, update the source and rebuild, or edit
-the SD card offline. There is no remote administration interface.
-
-The build has been verified offline; real-hardware behavior remains untested.
 
 ## Development
 
@@ -286,8 +272,6 @@ are not accepted.
 [pi]: https://www.raspberrypi.com/documentation/computers/raspberry-pi.html
 [blocky]: https://0xerr0r.github.io/blocky/
 [quad9]: https://quad9.net/
-[resolved]: https://www.freedesktop.org/software/systemd/man/latest/systemd-resolved.service.html
-[hblock]: https://github.com/hectorm/hblock
 [etcher]: https://etcher.balena.io/
 [releases]: https://github.com/Rotonen/adblock-pi/releases/latest
 [linux]: https://www.kernel.org/

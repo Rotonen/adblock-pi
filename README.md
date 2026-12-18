@@ -158,26 +158,26 @@ supported ecosystems.
 
 ## License and source review
 
-The image redistributes third-party software and firmware. The SPDX SBOM is an
-inventory, not a license determination: it does not identify most embedded Go
-modules' licenses, and Raspberry Pi firmware has separate terms. A passing
-build or an approved policy does not by itself establish that redistribution
-requirements are met.
+The source archive collects the Debian source packages matching installed
+packages, Blocky's source, its embedded Go modules, the Go toolchain, and this
+project. The SBOM is an inventory, not a license determination: it does not
+identify most embedded Go modules' licenses, and Raspberry Pi firmware has
+separate terms.
 
-Each release includes the SBOM, source and notice archives, and a license
-inventory. The release gate compares collected evidence with the reviewed
+The release gate compares collected evidence with the reviewed
 `license-policy.json`: installed Debian copyright files, Debian common-license
 texts, notices found in Go module and toolchain archives, and recognizable
 source headers. Missing or changed evidence blocks publication; version
 changes alone do not. This is a change detector, not a legal review, and it
 cannot detect every obligation.
 
-Before approving a policy change, review the SBOM and source archives, check
-the applicable license and redistribution terms, and verify any required
-notices, corresponding source, patches, and build or installation information.
+When reviewing a policy change, use the SBOM, source and notice archives to
+check the applicable licenses and redistribution terms, including any
+requirements for notices, patches, and build or installation information.
 One known example is Blocky's `github.com/ThinkChaos/parcour` dependency,
-licensed under AGPL-3.0. The evidence scan only recognizes selected notice
-filenames and source-header patterns; inspect the actual files.
+licensed under AGPL-3.0. Firmware has its own redistribution terms. The
+evidence scan only recognizes selected notice filenames and source-header
+patterns; inspect the actual files.
 
 To prepare a proposed policy, download the `image-sources` artifact from a
 build and create an unapproved baseline:

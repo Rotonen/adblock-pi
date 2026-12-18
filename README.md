@@ -168,10 +168,11 @@ Each release includes an SBOM, corresponding source where available, and
 notices. The source archive contains source packages for the installed Debian
 packages, Blocky, its Go modules, the Go toolchain, and this project.
 
-The SBOM leaves many Go module license fields as `NOASSERTION`, so it is an
-inventory rather than a complete license conclusion. Their source and
-collected notices are included in the release archives. The image also
-includes precompiled Raspberry Pi boot and GPU firmware. Its
+The component set in the current release has been reviewed for redistribution
+in this Raspberry Pi image; no unmet license condition is currently known.
+Many Go module license fields are `NOASSERTION` in the SBOM, so we review
+those entries against the included source and notices. The image also includes
+precompiled Raspberry Pi boot and GPU firmware. Its
 [upstream license][rpi-firmware-license] permits binary redistribution only
 for use with Raspberry Pi devices; the release notice archive includes its
 copyright and license terms.
@@ -179,8 +180,8 @@ copyright and license terms.
 Before publication, CI compares the collected notices, package versions, and
 the SPDX component and license snapshot with the reviewed policy. A new
 component, version, or license declaration blocks publication until reviewed
-and approved. This catches changes; it does not itself determine license
-compatibility or whether every condition has been met.
+and approved. The reviewed status applies to this release's pinned component
+set; it does not automatically clear future changes.
 
 ## License
 

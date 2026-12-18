@@ -105,8 +105,8 @@ sudo bash generate-sources.sh /path/to/image.img.xz /path/to/go
 
 This writes source and notice archives and a license inventory beside the
 image. It needs network access and substantial temporary disk space. These
-artifacts support, but do not guarantee, compliance; see [Third-party
-compliance](#third-party-compliance).
+artifacts support, but do not establish, license compliance; see
+[License and source review](#license-and-source-review).
 
 ### macOS
 
@@ -156,37 +156,39 @@ format is `YYYY.MM.DD.N`, using the UTC date and a sequence starting at zero.
 Published image SBOMs are submitted to GitHub's dependency graph for alerts in
 supported ecosystems.
 
-## Third-party compliance
+## License and source review
 
-The image contains software and firmware under third-party licenses. Its SBOM
-is an inventory, not a compliance determination. Raspberry Pi firmware has its
-own terms; Blocky's dependencies include the AGPL-3.0-licensed
-`github.com/ThinkChaos/parcour`, and the SBOM does not identify most embedded
-Go modules' licenses.
+The image redistributes third-party software and firmware. The SPDX SBOM is an
+inventory, not a license determination: it does not identify most embedded Go
+modules' licenses, and Raspberry Pi firmware has separate terms. A passing
+build or an approved policy does not by itself establish that redistribution
+requirements are met.
 
-The release gate compares collected evidence with the reviewed
-`license-policy.json`. It inventories Debian copyright and common license
-files, Go module and toolchain notices, and recognizable source headers. New
-components, missing notices or changed evidence require review; version changes
-alone do not. The scan cannot detect every license obligation.
+Each release includes the SBOM, source and notice archives, and a license
+inventory. The release gate compares collected evidence with the reviewed
+`license-policy.json`: installed Debian copyright files, Debian common-license
+texts, notices found in Go module and toolchain archives, and recognizable
+source headers. Missing or changed evidence blocks publication; version
+changes alone do not. This is a change detector, not a legal review, and it
+cannot detect every obligation.
 
-Before approving a policy change, review detected and unknown licenses against
-the corresponding source, notices and redistribution terms. The source archive
-contains package notices under `notices/` and Go module sources under
-`go/modules/`; the notice archive contains Debian, Go module and Go toolchain
-notices. Check for missing license texts, corresponding source, patches, and
-build or installation information.
+Before approving a policy change, review the SBOM and source archives, check
+the applicable license and redistribution terms, and verify any required
+notices, corresponding source, patches, and build or installation information.
+One known example is Blocky's `github.com/ThinkChaos/parcour` dependency,
+licensed under AGPL-3.0. The evidence scan only recognizes selected notice
+filenames and source-header patterns; inspect the actual files.
 
-To prepare evidence for review, download the `image-sources` artifact from a
-build and create a draft policy:
+To prepare a proposed policy, download the `image-sources` artifact from a
+build and create an unapproved baseline:
 
 ```sh
 jq '{schema, approved: false, evidence, versions}' image.img.xz.licenses.json > license-policy.json
 ```
 
-Review the evidence and corresponding sources before setting `approved` to
-`true` in a reviewed change. The repository license covers only original
-content; it does not change rights under third-party licenses.
+Review the evidence and source before setting `approved` to `true` in a
+reviewed change. The repository license applies to original content only; it
+does not replace third-party license terms.
 
 ## License
 

@@ -6,6 +6,6 @@
     "renovate:validate": "renovate-config-validator --strict"
   },
   "devDependencies": {
-    "renovate": "45.30.1"
+    "renovate": "45.30.2"
   }
 }
